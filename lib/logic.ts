@@ -7,6 +7,9 @@ export const whatsapp = (message: string) => `https://wa.me/${site.phone}?text=$
 /** Commission a cafe keeps when these orders come direct. */
 export const kept = (orders: number, average = 350, commission = 25) => (orders * average * commission) / 100;
 
+/** Money a cafe collects in advance in a month. It is owed to guests as food and coffee, so it is not profit. */
+export const upfront = (giftCards: number, passes: number, giftValue = 500, passPrice = 999) => giftCards * giftValue + passes * passPrice;
+
 /** Online payment opens only when a link is set and everything in the plan works today. Otherwise we book a setup. */
 export function planAction(plan: Plan) {
   if (plan.payLink?.startsWith("https://") && plan.includes.every((i) => i.status === "ready"))

@@ -151,6 +151,40 @@ dt { font-size: 1.3125rem; font-weight: 800; letter-spacing: -0.03em; line-heigh
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
 .steps b { display: block; font-size: 5rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--hot); margin-bottom: 1rem; }
 .steps p { color: var(--soft); margin-top: 0.4rem; max-width: 30ch; }
+/* Day, earnings, occasions */
+.day-times { display: flex; gap: 0.4rem; margin-block: 2.5rem 2rem; overflow-x: auto; scrollbar-width: none; }
+.day-times::-webkit-scrollbar { display: none; }
+.day-times button { flex: 1 0 auto; min-height: 3rem; padding: 0 1.1rem; border: 0; border-radius: 99px; background: #245040; font-weight: 700; }
+.day-times button:hover { background: #30614f; }
+.day-times [aria-pressed="true"], .day-times [aria-pressed="true"]:hover { background: #fff; color: var(--green); }
+.day-now { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center; min-height: 19rem; }
+.day-now .time { font-size: clamp(4rem, 12vw, 10.5rem); font-weight: 800; letter-spacing: -0.055em; line-height: 0.9; white-space: nowrap; }
+.day-now h3 { margin-top: 1.5rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.day-now .lead { margin-top: 0.5rem; max-width: 40ch; }
+.day-now .card { position: static; padding: 1.75rem; border-radius: 1.5rem; animation: pop 0.3s; }
+.day-now .card strong { font-size: 1.75rem; line-height: 1.1; margin-top: 1.5rem; }
+.earn { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.earn .lead { margin-block: 1.4rem 2rem; }
+.earn .slide { margin-bottom: 0.9rem; display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+.earn .slide input { grid-column: 1 / -1; }
+.earn .slide span { font-weight: 600; }
+.sum { background: var(--hot); color: #fff; border-radius: 2rem; padding: clamp(1.75rem, 3.5vw, 3rem); }
+.sum small { color: #fff; }
+.sum .big { font-size: clamp(3.4rem, 7vw, 6.25rem); line-height: 1; margin-block: 0.4rem 1.5rem; }
+.sum .big + p + .big { font-size: clamp(2.2rem, 4vw, 3.25rem); margin-bottom: 1.25rem; }
+.occ { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: 2.75rem; }
+.occ-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; min-height: 3.5rem; padding: 0.4rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 800; letter-spacing: -0.035em; color: #69736d; }
+.occ-list small { font-weight: 500; letter-spacing: 0; text-align: right; }
+.occ-list button:hover, .occ-list [aria-pressed="true"] { color: var(--ink); }
+.occ-list [aria-pressed="true"] { border-color: var(--ink); }
+.occ-card { background: #fff; border-radius: 1.75rem; padding: clamp(1.5rem, 3vw, 2.5rem); min-height: 20rem; display: flex; flex-direction: column; }
+.occ-card strong { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-block: 0.4rem auto; }
+.occ-card .bubble { font-size: 1.1875rem; padding: 0.9rem 1.1rem; margin-top: 2rem; animation: pop 0.3s; }
+.promises { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
+.promises dd { color: var(--soft); margin-top: 0.3rem; }
+#plans article { background: var(--bg); }
+#plans li { border-color: var(--line); }
+
 .band#plans h2 { max-width: 16ch; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3.25rem; }
 .plans article { display: flex; flex-direction: column; background: #fff; border-radius: 1.75rem; padding: 1.9rem 1.9rem 2rem; }
@@ -209,7 +243,9 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
   .feat .stage { order: 0; }
   .stage { height: 38rem; max-width: 40rem; width: 100%; margin-inline: auto; }
   .stage-pass, .stage-whatsapp { height: auto; padding-block: 1rem 4rem; }
-  .extras { grid-template-columns: 1fr 1fr; }
+  .extras, .promises { grid-template-columns: 1fr 1fr; }
+  .day-now, .earn, .occ { grid-template-columns: 1fr; align-items: start; }
+  .day-now { min-height: 27rem; align-content: start; }
   .plans, .signup, .faq { grid-template-columns: 1fr; }
 }
 @media (max-width: 47.5rem) {

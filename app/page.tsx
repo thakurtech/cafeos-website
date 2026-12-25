@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { ContactBar } from "@/components/contact-bar";
+import { Day, Earnings, Occasions } from "@/components/sell";
 import { FeatureCards } from "@/components/feature-cards";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
-import { extras, features, plans, questions, site, steps } from "@/content/site";
+import { extras, features, plans, promises, questions, site, steps } from "@/content/site";
 import { planAction, rupees, whatsapp } from "@/lib/logic";
 
 export default function Home() {
@@ -44,7 +46,11 @@ export default function Home() {
           ))}
         </div>
 
-        <section className="band">
+        <section className="band green"><Day /></section>
+        <section className="band white"><Earnings /></section>
+        <section className="band"><Occasions /></section>
+
+        <section className="band white">
           <div className="wrap">
             <h2>And the everyday things.</h2>
             <dl className="extras">
@@ -53,7 +59,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="band white">
+        <section className="band">
           <div className="wrap">
             <h2>We build it for your cafe.</h2>
             <ol className="steps">
@@ -62,7 +68,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="band" id="plans">
+        <section className="band white" id="plans">
           <div className="wrap">
             <h2>One price a month. No commission.</h2>
             <div className="plans">
@@ -80,6 +86,10 @@ export default function Home() {
               })}
             </div>
             <p className="note">Price per outlet. Some features are still being finished, so we agree your start date and what is included before you pay.</p>
+            <dl className="promises">
+              {promises.map((p) => <div key={p.name}><dt>{p.name}</dt><dd>{p.text}</dd></div>)}
+            </dl>
+            <p className="note"><Link href="/refunds">Read the refund policy</Link></p>
           </div>
         </section>
 

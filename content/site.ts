@@ -29,6 +29,34 @@ export const features: Feature[] = [
   { id: "bulk", name: "Office bulk orders", title: "Lunch for forty? Easy.", text: "Offices order ahead on one page and pay one bill. You cook knowing exactly how many." },
 ];
 
+/** One working day, hour by hour. */
+export const day: { time: string; title: string; text: string; card: [string, string] }[] = [
+  { time: "8:30 am", title: "Regulars walk past the queue", text: "They show their coffee pass, you tap once and hand over the cup.", card: ["Aditi's pass", "Coffee 8 of 10"] },
+  { time: "11 am", title: "An office orders lunch", text: "Forty meals for Friday, on one bill, before you have bought the vegetables.", card: ["Office order", "40 meals, ₹4,800"] },
+  { time: "1:30 pm", title: "Full house, calm kitchen", text: "Tables order from their phones and the kitchen works from one list.", card: ["Kitchen", "6 orders in line"] },
+  { time: "4 pm", title: "The quiet hour fills up", text: "One WhatsApp offer goes to guests who have not visited in a while.", card: ["Sent on WhatsApp", "Cold coffee, ₹50 off till 6"] },
+  { time: "7 pm", title: "Someone buys a birthday gift", text: "They pick a gift card on your page. You are paid today, and a new guest visits later.", card: ["Gift card sold", "₹1,000"] },
+  { time: "10 pm", title: "You close and go home", text: "The day's bills are already added up. No calculator and no pile of slips.", card: ["Today", "All bills in one place"] },
+];
+
+/** Occasions a cafe can sell for. Samples to copy, not forecasts. */
+export const occasions: { name: string; month: string; sell: string; message: string }[] = [
+  { name: "New Year", month: "January", sell: "A 10 coffee pass", message: "New year, same favourite table. Get 10 coffees on one pass." },
+  { name: "Valentine's Day", month: "February", sell: "A dinner for two gift card", message: "Sorted for the 14th? Send dinner for two in a minute." },
+  { name: "Holi", month: "March", sell: "Thandai and snack boxes, ordered ahead", message: "Holi boxes are open. Order by Thursday, pick up before the colours start." },
+  { name: "Friendship Day", month: "August", sell: "A treat a friend gift card", message: "Buy your best friend a coffee, even from another city." },
+  { name: "Diwali", month: "October or November", sell: "Gift cards and office hampers", message: "Diwali gifting for your team? Tell us how many and we will pack them." },
+  { name: "Christmas", month: "December", sell: "Plum cake pre-orders", message: "Plum cakes are baking. Reserve yours before they go." },
+];
+
+/** Shown beside the plans. Must match content/legal.ts. */
+export const promises: { name: string; text: string }[] = [
+  { name: "No lock-in", text: "Stop at the end of any month." },
+  { name: "Full refund before setup", text: "Change your mind before we start and get everything back." },
+  { name: "Agreed in writing", text: "You know what is included, and when, before you pay." },
+  { name: "Your guests stay yours", text: "Leave with a copy of your menu, orders and guest list." },
+];
+
 export const extras: { name: string; text: string }[] = [
   { name: "Loyalty points", text: "Every visit earns something towards the next one." },
   { name: "Google review requests", text: "Ask happy guests for a review at the right moment." },

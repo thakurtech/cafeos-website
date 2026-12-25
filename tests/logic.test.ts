@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { kept, planAction, whatsapp } from "../lib/logic.ts";
+import { kept, planAction, upfront, whatsapp } from "../lib/logic.ts";
 import { plans, site } from "../content/site.ts";
+
+test("money collected in advance", () => assert.equal(upfront(20, 15), 24985));
 
 test("commission kept", () => assert.equal(kept(60), 5250));
 
