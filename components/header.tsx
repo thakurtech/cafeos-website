@@ -7,11 +7,11 @@ export function Header() {
       <div className="wrap top-in">
         <Link className="logo" href="/">CafeOS</Link>
         <nav aria-label="Main">
-          <Link href="/#features">Features</Link>
+          <Link href="/#product">Product</Link>
           <Link href="/#plans">Plans</Link>
           <Link href="/#questions">Questions</Link>
         </nav>
-        <a className="btn btn-small btn-ink" href={whatsapp("Hi CafeOS, I'd like to know more.")} target="_blank" rel="noopener">
+        <a className="btn btn-small btn-main" href={whatsapp("Hi CafeOS, I'd like to know more.")} target="_blank" rel="noopener">
           WhatsApp us
         </a>
       </div>

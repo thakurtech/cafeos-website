@@ -33,7 +33,7 @@ export function DemoForm() {
           ))}
         </span>
       </fieldset>
-      <button className="btn btn-rani wide" type="submit">Book a demo on WhatsApp</button>
+      <button className="btn btn-light wide" type="submit">Book a demo on WhatsApp</button>
       <p role="status">
         {link ? (
           <>Press send in WhatsApp to finish. <a href={link} target="_blank" rel="noopener">Open WhatsApp again</a></>

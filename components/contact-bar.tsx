@@ -5,8 +5,8 @@ import { whatsapp } from "@/lib/logic";
 export function ContactBar() {
   return (
     <div className="contact-bar">
-      <a className="btn btn-rani" href={whatsapp("Hi CafeOS, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp us</a>
-      <a className="btn btn-paper" href={`tel:+${site.phone}`}>Call</a>
+      <a className="btn btn-main" href={whatsapp("Hi CafeOS, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp us</a>
+      <a className="btn btn-line" href={`tel:+${site.phone}`}>Call</a>
     </div>
   );
 }

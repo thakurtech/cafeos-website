@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkout, getPlan, isOnSale, savings, searchQuestions, suggestPlan, whatsapp } from "../lib/logic.ts";
-import { questions, site } from "../content/site.ts";
+import { features, questions, screens, site } from "../content/site.ts";
 
 test("savings only count orders that move to direct", () => {
   assert.deepEqual(savings({ orders: 300, average: 350, commission: 25, direct: 20 }), { moved: 60, kept: 5250, net: 4751 });
@@ -34,4 +34,8 @@ test("question search finds answers and admits when it has none", () => {
   assert.match(searchQuestions("cancel")[0].q, /stop my plan/);
   assert.equal(searchQuestions("").length, questions.length);
   assert.equal(searchQuestions("xylophone").length, 0);
+});
+
+test("every sample screen points at a real feature", () => {
+  for (const s of screens) assert.ok(features.some((f) => f.name === s.feature), s.feature);
 });

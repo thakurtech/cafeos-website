@@ -11,7 +11,7 @@ export function Questions() {
   return (
     <div className="wrap split">
       <div>
-        <h2>Ask us anything</h2>
+        <h2>Questions, answered</h2>
         <label className="ask-box">
           <span>Type your question</span>
           <input
@@ -21,7 +21,7 @@ export function Questions() {
           />
         </label>
         {asked && (
-          <a className="btn btn-paper" href={whatsapp(`Hi CafeOS, my question: ${asked}`)} target="_blank" rel="noopener">
+          <a className="btn btn-main" href={whatsapp(`Hi CafeOS, my question: ${asked}`)} target="_blank" rel="noopener">
             Send this question on WhatsApp
           </a>
         )}

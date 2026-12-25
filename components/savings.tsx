@@ -18,7 +18,7 @@ export function Savings() {
   return (
     <div className="wrap split">
       <div>
-        <h2>Keep more from the regulars you already have</h2>
+        <h2>What direct orders could save you</h2>
         <p className="lead">
           Delivery apps are good at finding new guests. For people who already love your place, a direct order
           saves the commission. Put in your own numbers.

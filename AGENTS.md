@@ -10,7 +10,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Prices, features, questions, phone number | `content/site.ts` |
 | Savings maths, plan suggestions, payment links, question search | `lib/logic.ts` |
 | Order of sections and hero text | `app/page.tsx` |
-| Main feature explanations | `stories` in `content/site.ts`, demos in `components/tour-demos.tsx` |
+| The working sample app | `screenGroups` in `content/site.ts`, `components/sample-app.tsx` |
 | One section | `components/<section>.tsx` |
 | Colours, type, layout | `app/globals.css` (tokens at the top) |
 | Tests | `tests/logic.test.ts` |
@@ -32,6 +32,6 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 
 ## Design
 
-Colours: haldi yellow, rani pink, pista green, cream paper, espresso ink. Use them as full blocks, without gradients or shadows.
-Bagel Fat One is for headings only and has no ₹ sign, so prices use Anek Latin. The awning and the order ticket are the signature shapes. Do not add more.
+Calm and professional: white, one deep green, neutral greys, one typeface (Hanken Grotesk). Thin borders, no shadows, no illustrations, no novelty fonts.
+The sample app is the centre of the page. Its screens share one state, so an order on one screen changes the others. Keep it that way.
 Write short, plain sentences in sentence case. Buttons say what happens.

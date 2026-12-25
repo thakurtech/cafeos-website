@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/bagel-fat-one/latin-400.css";
-import "@fontsource-variable/anek-latin/standard.css";
+import "@fontsource-variable/hanken-grotesk/index.css";
 import "./globals.css";
 import { site } from "@/content/site";
 
@@ -12,13 +11,13 @@ const url =
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
-  title: { default: "CafeOS: run your whole cafe on one ticket", template: "%s | CafeOS" },
+  title: { default: "CafeOS: one system for your whole cafe", template: "%s | CafeOS" },
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en_IN", description: site.description },
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffb81c" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

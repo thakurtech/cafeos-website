@@ -28,7 +28,7 @@ export function Plans() {
   return (
     <div className="wrap">
       <div className="head">
-        <h2>Pick a plan, check the bill</h2>
+        <h2>Simple monthly pricing</h2>
         <p className="lead head-side">
           One flat price per outlet, every month. No commission on direct orders. Try it free for {site.trialDays} days first.
         </p>
@@ -37,7 +37,7 @@ export function Plans() {
       <div className="finder">
         <div className="ask">
           <span id="outlets-label">How many outlets do you have?</span>
-          <span className="count" role="group" aria-labelledby="outlets-label">
+          <span className="step" role="group" aria-labelledby="outlets-label">
             <button type="button" onClick={() => answer(Math.max(1, outlets - 1), need)} aria-label="One outlet fewer" disabled={outlets === 1}>−</button>
             <b aria-live="polite">{outlets}</b>
             <button type="button" onClick={() => answer(Math.min(50, outlets + 1), need)} aria-label="One outlet more">+</button>
@@ -67,8 +67,8 @@ export function Plans() {
           ))}
         </fieldset>
 
-        <div className="slip bill" aria-live="polite">
-          <header><b>Your bill</b><span>{chosen.name}</span></header>
+        <div className="bill" aria-live="polite">
+          <header><b>Your plan</b><span>{chosen.name}</span></header>
           <ul className="bill-items">
             {included && <li><span>Everything in {included}</span></li>}
             {planFeatures(plan).map((f) => (
@@ -80,7 +80,7 @@ export function Plans() {
             <div><dt>Commission on direct orders</dt><dd>₹0</dd></div>
             <div className="total"><dt>Each month</dt><dd>{rupees(chosen.price * outlets)}</dd></div>
           </dl>
-          <a className="btn btn-rani wide" href={pay.href} target="_blank" rel="noopener">
+          <a className="btn btn-main wide" href={pay.href} target="_blank" rel="noopener">
             {pay.kind === "waitlist" ? `Tell me when ${chosen.name} is ready` : pay.kind === "pay" ? `Subscribe to ${chosen.name}` : `Subscribe on WhatsApp`}
           </a>
           <p className="bill-note">

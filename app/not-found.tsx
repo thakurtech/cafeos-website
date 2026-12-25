@@ -6,9 +6,9 @@ export default function NotFound() {
     <>
       <Header />
       <main id="main" className="wrap prose">
-        <h1>That page isn&rsquo;t on the menu</h1>
+        <h1>Page not found</h1>
         <p>The link may be old or mistyped.</p>
-        <Link className="btn btn-ink" href="/">Go to the home page</Link>
+        <Link className="btn btn-main" href="/">Go to the home page</Link>
       </main>
     </>
   );

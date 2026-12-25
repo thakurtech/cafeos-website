@@ -96,60 +96,46 @@ export const features: Feature[] = [
   { group: "guests", plan: "pro", status: "soon", name: "Spin the wheel", detail: "A daily game with prizes you choose." },
 ];
 
-/** The six main features, each explained with a small demo in components/tour-demos.tsx. All must be "ready". */
-export type StoryId = "page" | "pay" | "kitchen" | "menu" | "customers" | "orders";
-export type Story = { id: StoryId; feature: string; title: string; before: string; benefits: string[]; tryIt: string };
+/** Screens of the sample app on the home page. `feature` must match a name in `features`. */
+export type ScreenId =
+  | "tables" | "kitchen" | "billing" | "online" | "orders"
+  | "customers" | "loyalty" | "offers"
+  | "menu" | "stock" | "staff" | "reports" | "outlets";
 
-export const stories: Story[] = [
+export type Screen = { id: ScreenId; name: string; feature: string; does: string; benefit: string; tryIt: string };
+
+export const screenGroups: { name: string; screens: Screen[] }[] = [
   {
-    id: "page",
-    feature: "Your own ordering page",
-    title: "Regulars order from you directly",
-    before: "Today, a regular who wants your coffee opens a delivery app, and you pay commission on someone who already knew you.",
-    benefits: ["You keep the commission on every direct order", "Your name and colour, not a list of other cafes", "One link for Instagram, Google and WhatsApp"],
-    tryIt: "Type your cafe's name",
+    name: "Take orders",
+    screens: [
+      { id: "tables", name: "Table ordering", feature: "Table QR ordering", does: "Guests scan a code and order from their own phone.", benefit: "Nobody waits for a menu, and your staff spend their time serving.", tryIt: "Add an item and place the order." },
+      { id: "kitchen", name: "Kitchen", feature: "Kitchen screen", does: "Each order reaches the kitchen the moment it is placed.", benefit: "No shouting, no lost slips and no dish made twice.", tryIt: "Move an order from new to ready." },
+      { id: "billing", name: "Counter billing", feature: "Counter billing", does: "Tap items, choose how the guest pays and close the bill.", benefit: "The queue moves faster and the total is always right.", tryIt: "Build a bill and charge it." },
+      { id: "online", name: "Online ordering", feature: "Your own ordering page", does: "Your own page, with your name and menu, for pickup orders.", benefit: "Regulars order from you directly, so you keep the commission.", tryIt: "Type your cafe's name." },
+      { id: "orders", name: "All orders", feature: "Order history", does: "Table, counter and online orders in one searchable list.", benefit: "Settle any bill question in seconds.", tryIt: "Search for a table or order number." },
+    ],
   },
   {
-    id: "pay",
-    feature: "Table QR ordering and payments",
-    title: "Guests order and pay without waiting",
-    before: "Today, guests wait for a menu, wait to order, then wait again for the bill.",
-    benefits: ["Your staff serve instead of writing orders down", "Guests can add one more coffee without calling anyone", "UPI, card or cash at the counter, and no app to install"],
-    tryIt: "Tap the code to scan it",
+    name: "Bring guests back",
+    screens: [
+      { id: "customers", name: "Customers", feature: "Customer list", does: "See who visits, how often and how much they spend.", benefit: "Notice when a good regular stops coming.", tryIt: "Sort by who has gone quiet." },
+      { id: "loyalty", name: "Loyalty", feature: "Loyalty points", does: "Guests earn points on every order and spend them with you.", benefit: "Gives people a reason to choose you again.", tryIt: "Change the points, then redeem a reward." },
+      { id: "offers", name: "WhatsApp offers", feature: "WhatsApp campaigns", does: "Send an offer to the guests who agreed to hear from you.", benefit: "Fill a slow afternoon without paying for ads.", tryIt: "Pick a group and send the offer." },
+    ],
   },
   {
-    id: "kitchen",
-    feature: "Kitchen screen and live status",
-    title: "No shouted orders, no lost slips",
-    before: "Today, a slip goes missing or someone mishears, and a dish gets made twice.",
-    benefits: ["The kitchen reads exactly what the guest picked", "Everyone can see what is waiting and what is done", "Guests check their own phone instead of asking you"],
-    tryIt: "Move the order along and watch the guest's phone",
-  },
-  {
-    id: "menu",
-    feature: "Menu manager",
-    title: "Sold out? Switch it off in one tap",
-    before: "Today, a price change means a new print, and guests order things you ran out of an hour ago.",
-    benefits: ["No reprinting when a price changes", "Fewer apologies at the table", "Your QR menu and online page change together"],
-    tryIt: "Change a price or switch something off",
-  },
-  {
-    id: "customers",
-    feature: "Customer list",
-    title: "Know who your regulars are",
-    before: "Today, your best guest could stop coming and nobody would notice.",
-    benefits: ["See who visits most and who spends most", "Spot a regular who has gone quiet", "The list belongs to you, not to a delivery app"],
-    tryIt: "Sort the list, then tap a guest",
-  },
-  {
-    id: "orders",
-    feature: "Order history",
-    title: "Every order in one list",
-    before: "Today, a guest asks about their bill and someone digs through a pile of slips.",
-    benefits: ["Search for an order instead of digging for a slip", "See which orders came from a table and which came online", "Check orders from your phone, even when you are not there"],
-    tryIt: "Search for “online” or an order number",
+    name: "Run the cafe",
+    screens: [
+      { id: "menu", name: "Menu", feature: "Menu manager", does: "Change a price or mark an item sold out.", benefit: "Every table and your online page update at once. Nothing to reprint.", tryIt: "Switch an item off, then look at table ordering." },
+      { id: "stock", name: "Stock", feature: "Stock tracking", does: "Ingredients go down as dishes sell.", benefit: "Reorder before you run out, not after.", tryIt: "Refill what is running low." },
+      { id: "staff", name: "Staff", feature: "Staff roles and shifts", does: "Give each person only the screens they need.", benefit: "Your sales numbers stay with the people you choose.", tryIt: "Change someone's role." },
+      { id: "reports", name: "Reports", feature: "Sales summary", does: "Sales, average bill and best sellers, as they happen.", benefit: "Know how the day is going from anywhere.", tryIt: "Take an order and watch this change." },
+      { id: "outlets", name: "Outlets", feature: "All outlets in one view", does: "Compare every outlet side by side.", benefit: "See which one needs you today.", tryIt: "Tap an outlet to compare it." },
+    ],
   },
 ];
+
+export const screens = screenGroups.flatMap((g) => g.screens);
 
 export type Question = { q: string; a: string; words: string };
 
@@ -160,7 +146,7 @@ export const questions: Question[] = [
   { q: "Do my guests need to install an app?", a: "No. They scan the QR code and your menu opens in their phone's browser.", words: "download play store iphone android customer" },
   { q: "What do I need to get started?", a: "Your menu, an internet connection and any phone, tablet or laptop for the kitchen. You also need printed QR codes for your tables.", words: "hardware device machine printer tablet setup requirement kya chahiye wifi" },
   { q: "How does the free trial work?", a: "You get 14 days to use it in your cafe, and we don't ask for a card. If it isn't useful, don't subscribe.", words: "free demo test try card refund muft" },
-  { q: "How do I pay for a plan?", a: "Pick your plan above and press the button under your bill. If online payment isn't open for that plan, we send you a payment link on WhatsApp.", words: "buy subscribe purchase upi subscription payment price cost kaise" },
+  { q: "How do I pay for a plan?", a: "Pick your plan above and press the button under it. If online payment isn't open for that plan, we send you a payment link on WhatsApp.", words: "buy subscribe purchase upi subscription payment price cost kaise" },
   { q: "Can I change or stop my plan?", a: "Yes. Plans run month to month. Message us before your next renewal to move up, move down or stop.", words: "cancel upgrade downgrade contract lock yearly band" },
   { q: "What does “Coming soon” mean?", a: "That feature isn't available yet. Ask us where it stands before you subscribe, and choose your plan for what works today.", words: "ready available roadmap when launch kab" },
   { q: "What happens if the internet goes down?", a: "Table ordering and the kitchen screen need a connection. A phone hotspot is enough. Offline billing is coming soon.", words: "offline network wifi down power light" },

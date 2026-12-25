@@ -1,13 +1,11 @@
 import { ContactBar } from "@/components/contact-bar";
 import { DemoForm } from "@/components/demo-form";
-import { FeatureMenu } from "@/components/feature-menu";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { LiveCafe } from "@/components/live-cafe";
 import { Plans } from "@/components/plans";
 import { Questions } from "@/components/questions";
+import { SampleApp } from "@/components/sample-app";
 import { Savings } from "@/components/savings";
-import { Tour } from "@/components/tour";
 import { site } from "@/content/site";
 import { whatsapp } from "@/lib/logic";
 
@@ -18,40 +16,34 @@ export default function Home() {
       <main id="main">
         <section className="hero">
           <div className="wrap hero-copy">
-            <h1>Run your whole cafe on one ticket</h1>
-            <div className="hero-side">
+            <h1>One system for your whole cafe</h1>
+            <div>
               <p className="lead">
-                Guests order from their table. The kitchen sees it straight away. You see every order in
-                one list.
+                Tables, kitchen, menu and customers, connected. Take one order below and see everything
+                else update.
               </p>
               <div className="actions">
-                <a className="btn btn-ink" href="#demo">Book a demo</a>
+                <a className="btn btn-main" href="#demo">Book a demo</a>
                 <a className="btn btn-line" href="#plans">See plans from ₹499</a>
               </div>
             </div>
           </div>
-          <LiveCafe />
+          <SampleApp />
         </section>
-
-        <Tour />
 
         <section className="band" id="savings">
           <Savings />
         </section>
 
-        <section className="band pista" id="all-features">
-          <FeatureMenu />
-        </section>
-
-        <section className="band" id="plans">
+        <section className="band ruled" id="plans">
           <Plans />
         </section>
 
-        <section className="band rani" id="questions">
+        <section className="band tint" id="questions">
           <Questions />
         </section>
 
-        <section className="band ink" id="demo">
+        <section className="band deep" id="demo">
           <div className="wrap split">
             <div>
               <h2>See it with your own menu</h2>
@@ -60,7 +52,7 @@ export default function Home() {
                 your doubts.
               </p>
               <div className="actions">
-                <a className="btn btn-paper" href={whatsapp("Hi CafeOS, I have a question about my cafe.")} target="_blank" rel="noopener">
+                <a className="btn btn-light" href={whatsapp("Hi CafeOS, I have a question about my cafe.")} target="_blank" rel="noopener">
                   WhatsApp us
                 </a>
                 <a className="btn btn-line" href={`tel:+${site.phone}`}>Call {site.phoneDisplay}</a>

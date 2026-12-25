@@ -1,6 +1,6 @@
 # CafeOS website
 
-The marketing site for CafeOS: a live ordering demo, savings calculator, plans with a running bill, searchable questions and WhatsApp contact.
+The marketing site for CafeOS: a working sample app, savings calculator, plans, searchable questions and WhatsApp contact.
 
 ## Run it
 
