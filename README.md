@@ -30,7 +30,7 @@ The link is used only once every item in that plan is `ready`.
 
 ## Deploy
 
-Import the repo at https://vercel.com/new and keep the default settings. Every push to `main` then goes live.
+The site is hosted on Netlify, whose free plan allows business sites. Import the repo there and keep the settings from `netlify.toml`. Every push to `main` then goes live, but only if the types, tests and build pass.
 
 ## Before you advertise
 
