@@ -20,7 +20,7 @@ export function SignUp() {
       <label>Cafe name and area<input name="cafe" required maxLength={120} /></label>
       <label>Phone number<input name="phone" type="tel" required maxLength={16} pattern="[0-9+ \-]{10,16}" title="10 digits" autoComplete="tel" /></label>
       <button className="btn" type="submit">Sign up on WhatsApp</button>
-      <p role="status">{link ? <>Press send in WhatsApp to finish. <a href={link} target="_blank" rel="noopener">Open WhatsApp</a></> : "Opens WhatsApp with your details filled in. You press send."}</p>
+      <p role="status">{link ? <>Press send in WhatsApp to finish. <a href={link} target="_blank" rel="noopener">Open WhatsApp</a></> : <>Opens WhatsApp with your details filled in. You press send. <a href="/privacy">Privacy</a></>}</p>
     </form>
   );
 }

@@ -8,6 +8,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Change | File |
 |---|---|
 | Prices, features, answers, phone number | `content/site.ts` |
+| Privacy, terms and refunds pages | `content/legal.ts` |
 | Money maths, WhatsApp and payment links | `lib/logic.ts` |
 | Page order and hero | `app/page.tsx` |
 | The card visitors use in each feature block | `components/feature-cards.tsx` |
@@ -27,7 +28,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 2. Mark a plan item `ready` only if it works end to end in the product, including saving to the backend. Otherwise it is `building`.
 3. A plan takes online payment only when every item in it is `ready` (`planAction`). Until then the button books a setup. Keep the note under the plans and the "Is everything ready today?" answer true.
 4. This repo may be public. Never commit keys or passwords. Anything named `NEXT_PUBLIC_` is visible to visitors.
-5. Forms send nothing to a server. They open WhatsApp and the visitor presses send. If you add storage, update `app/privacy/page.tsx`.
+5. Forms send nothing to a server. They open WhatsApp and the visitor presses send. If you add storage, update the privacy text in `content/legal.ts`.
 6. Put copy in `content/site.ts`, not in components, when it describes the product.
 7. Keep it usable on a 360px phone, by keyboard and with reduced motion.
 

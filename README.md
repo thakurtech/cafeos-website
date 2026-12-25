@@ -35,5 +35,5 @@ Import the repo at https://vercel.com/new and keep the default settings. Every p
 ## Before you advertise
 
 - [ ] Check the readiness, cancellation and payment answers in `content/site.ts`
-- [ ] Add terms and refund pages, which payment providers usually ask for
+- [ ] Have someone qualified review `content/legal.ts`, and add your registered business name and address
 - [ ] Set `NEXT_PUBLIC_SITE_URL` once you have a domain

@@ -1,0 +1,70 @@
+import { site } from "./site";
+
+/** Policy pages. Each key is its address, for example /privacy. Update `updated` whenever the meaning changes. */
+export const updated = "26 December 2026";
+
+export type Policy = { title: string; description: string; short: string[]; sections: { h: string; p: string[] }[] };
+
+const reach = `Message or call us on ${site.phoneDisplay}.`;
+
+export const policies: Record<string, Policy> = {
+  privacy: {
+    title: "Privacy",
+    description: "What CafeOS collects, why, and how to have it removed.",
+    short: [
+      "This website has no accounts, no ads and no tracking cookies.",
+      "We get your details only when you message or call us.",
+      "Your guests' details belong to your cafe. We don't sell them.",
+    ],
+    sections: [
+      { h: "On this website", p: ["The sign up form writes a WhatsApp message on your own device. We receive it only if you press send. We don't keep a copy on this website.", "Our hosting company records basic technical logs, such as IP addresses and the pages requested, to run the site and keep it secure."] },
+      { h: "When you contact us", p: ["We use your name, phone number and cafe details to reply, show you CafeOS and set it up for you. WhatsApp handles those messages under its own privacy policy."] },
+      { h: "When your cafe uses CafeOS", p: ["We store what the service needs: your cafe and staff details, your menu, your orders, and the guest details you or your guests enter, such as a name, phone number and order history.", "Your cafe decides how its guests' details are used. We handle them for you, to provide the service and support."] },
+      { h: "WhatsApp messages to guests", p: ["Send offers only to guests who agreed to receive them, and stop when a guest asks you to."] },
+      { h: "Payments", p: ["Online payments go through a payment company such as Razorpay. Card numbers and UPI PINs are entered with them. We don't see or store those."] },
+      { h: "Who else sees the information", p: ["Companies that help us run CafeOS, such as hosting, payment and messaging providers, and only for that work. We may also share information when the law requires it. We don't sell personal information."] },
+      { h: "How long we keep it", p: ["We keep your cafe's information while you use CafeOS. When you leave, you can ask for a copy and ask us to delete it. We may have to keep some records, such as invoices, for as long as the law asks."] },
+      { h: "Your choices", p: ["You can ask what we hold about you, correct it, or ask us to delete it. If you are a guest of a cafe, ask the cafe first, or contact us and we will pass it on.", reach] },
+      { h: "Children", p: ["CafeOS is sold to businesses. It isn't meant for anyone under 18 to sign up to."] },
+    ],
+  },
+  terms: {
+    title: "Terms",
+    description: "The agreement between CafeOS and the cafes that use it.",
+    short: [
+      "You pay a monthly price per outlet. We take no commission.",
+      "We agree what is included, and when, before you pay.",
+      "Your menu, orders and guest list stay yours.",
+    ],
+    sections: [
+      { h: "Using CafeOS", p: ["These terms apply when you use this website or CafeOS for your cafe. By asking us to set it up, you confirm that you can make decisions for that business."] },
+      { h: "Setup and features", p: ["Some features are still being finished. Before you pay, we send you a written message saying which features are included and when each will be available. That message is part of our agreement."] },
+      { h: "Price and payment", p: [`Plans are charged monthly, for each outlet. The current prices are on the plans page. Taxes, if any, are shown before you pay.`, "Payment, WhatsApp and SMS companies may charge their own fees. If we change your price, we tell you at least 30 days before."] },
+      { h: "What you are responsible for", p: ["Your menu, prices, taxes, food licences and the quality of what you serve.", "Honouring the gift cards, passes, points and offers you sell or give to guests.", "Getting guests' permission before sending them offers.", "Keeping your passwords safe and giving access only to your own staff."] },
+      { h: "What isn't allowed", p: ["Using CafeOS for anything illegal, sending spam, trying to break into it, or reselling it without our written permission."] },
+      { h: "Your information and ours", p: ["Your cafe's name, menu, photos, orders and guest list belong to you. You let us use them to run the service for you. The CafeOS software, name and design belong to us."] },
+      { h: "When something goes wrong", p: ["We work to keep CafeOS running, but we can't promise it will never stop. Keep another way to take orders for a power cut or a network failure.", "As far as the law allows, the most we owe you for any claim is what you paid us in the three months before it. Nothing here removes rights that the law gives you."] },
+      { h: "Ending it", p: ["You can stop at the end of any month. We can stop the service if you don't pay or if you break these terms, and we tell you first unless there is a serious risk. You can ask for a copy of your information within 30 days of leaving."] },
+      { h: "Law", p: ["Indian law applies to these terms. Please talk to us first about any problem. Most can be settled in a message.", reach] },
+    ],
+  },
+  refunds: {
+    title: "Refunds and cancellation",
+    description: "How to stop a CafeOS plan and when you get money back.",
+    short: [
+      "Stop at the end of any month.",
+      "Full refund if we haven't started your setup.",
+      "Money back if we don't deliver what we agreed.",
+    ],
+    sections: [
+      { h: "Stopping your plan", p: ["Message us before your next renewal date. Your plan stays on until the end of the month you have paid for, and you are not charged again."] },
+      { h: "Before setup starts", p: ["If you change your mind before we begin setting up your cafe, we refund everything you paid."] },
+      { h: "After setup starts", p: ["We don't refund part of a month that has already begun."] },
+      { h: "If we miss what we agreed", p: ["If a feature we promised in writing isn't available by the agreed date, you can cancel and we refund the month in which it was missing."] },
+      { h: "Charged twice or by mistake", p: ["Tell us and we refund the extra amount in full."] },
+      { h: "How refunds reach you", p: ["We send approved refunds to the original payment method within 7 working days. Your bank may take a few days more."] },
+      { h: "Your guests' orders", p: ["Refunds for food, gift cards and passes bought from a cafe are decided by that cafe. Guests should contact the cafe directly."] },
+      { h: "Ask for a refund", p: [reach, "Send your cafe's name and the date you paid."] },
+    ],
+  },
+};
