@@ -14,11 +14,10 @@ export default function Privacy() {
         <p>This page covers the CafeOS website. It does not cover the CafeOS app.</p>
         <h2>What we collect here</h2>
         <p>
-          The website has no accounts, no tracking cookies and no database. The demo form and the question box
-          write a WhatsApp message on your device. We receive your details only if you press send.
+          The website has no accounts, no tracking cookies and no database. The sign up form writes a WhatsApp message on your device. We receive your details only if you press send.
         </p>
         <h2>After you message or call us</h2>
-        <p>We use your name, number and cafe details to answer you and set up a demo. WhatsApp handles the message under its own privacy policy.</p>
+        <p>We use your name, number and cafe details to answer you and set up your cafe. WhatsApp handles the message under its own privacy policy.</p>
         <h2>Hosting</h2>
         <p>Our hosting provider keeps standard server logs, such as IP addresses, to run the site and keep it secure.</p>
         <h2>Ask us to delete your details</h2>

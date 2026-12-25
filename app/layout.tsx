@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/hanken-grotesk/index.css";
+import "@fontsource-variable/rethink-sans/index.css";
 import "./globals.css";
 import { site } from "@/content/site";
 
@@ -11,13 +11,13 @@ const url =
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
-  title: { default: "CafeOS: one system for your whole cafe", template: "%s | CafeOS" },
+  title: { default: "CafeOS: your cafe, your customers", template: "%s | CafeOS" },
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en_IN", description: site.description },
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#eef0eb" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

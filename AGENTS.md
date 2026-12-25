@@ -7,11 +7,12 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 
 | Change | File |
 |---|---|
-| Prices, features, questions, phone number | `content/site.ts` |
-| Savings maths, plan suggestions, payment links, question search | `lib/logic.ts` |
-| Order of sections and hero text | `app/page.tsx` |
-| The working sample app | `screenGroups` in `content/site.ts`, `components/sample-app.tsx` |
-| One section | `components/<section>.tsx` |
+| Prices, features, answers, phone number | `content/site.ts` |
+| Money maths, WhatsApp and payment links | `lib/logic.ts` |
+| Page order and hero | `app/page.tsx` |
+| The card visitors use in each feature block | `components/feature-cards.tsx` |
+| Sign up form | `components/sign-up.tsx` |
+| Photos (AI-generated people, transparent WebP) | `public/photos/` |
 | Colours, type, layout | `app/globals.css` (tokens at the top) |
 | Tests | `tests/logic.test.ts` |
 
@@ -23,8 +24,8 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 ## Rules
 
 1. Do not invent customers, reviews, ratings, revenue or usage numbers.
-2. A feature is `ready` only if it works end to end in the product, including saving to the backend. Otherwise it is `soon`.
-3. A plan becomes purchasable by itself once one of its own features is `ready`. Do not bypass `isOnSale`.
+2. Mark a plan item `ready` only if it works end to end in the product, including saving to the backend. Otherwise it is `building`.
+3. A plan takes online payment only when every item in it is `ready` (`planAction`). Until then the button books a setup. Keep the note under the plans and the "Is everything ready today?" answer true.
 4. This repo may be public. Never commit keys or passwords. Anything named `NEXT_PUBLIC_` is visible to visitors.
 5. Forms send nothing to a server. They open WhatsApp and the visitor presses send. If you add storage, update `app/privacy/page.tsx`.
 6. Put copy in `content/site.ts`, not in components, when it describes the product.
@@ -32,6 +33,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 
 ## Design
 
-Calm and professional: white, one deep green, neutral greys, one typeface (Hanken Grotesk). Thin borders, no shadows, no illustrations, no novelty fonts.
-The sample app is the centre of the page. Its screens share one state, so an order on one screen changes the others. Keep it that way.
+Very large tight headlines, cut-out photos, white floating cards and a lot of empty space. One typeface (Rethink Sans).
+Colours: pale grey-green, white, near-black, one orange for actions, one deep green. One feature per block, never behind tabs.
+Every feature block has one small thing to use. Cards that hold buttons never drift, because moving buttons are hard to tap.
 Write short, plain sentences in sentence case. Buttons say what happens.
