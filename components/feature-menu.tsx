@@ -11,7 +11,7 @@ export function FeatureMenu() {
       <div className="head">
         <h2>The full menu</h2>
         <div className="head-side">
-          <p className="lead">Everything CafeOS does, and the plan each item comes with. Tap one to read more.</p>
+          <p className="lead">Everything CafeOS does, what it is for and the plan it comes with.</p>
           <label className="switch">
             <input type="checkbox" checked={readyOnly} onChange={(e) => setReadyOnly(e.target.checked)} />
             <span>Only show what works today</span>
@@ -25,15 +25,15 @@ export function FeatureMenu() {
             {features
               .filter((f) => f.group === g.id && (!readyOnly || f.status === "ready"))
               .map((f) => (
-                <details key={f.name}>
-                  <summary>
+                <div className="dish" key={f.name}>
+                  <h4>
                     <span className="item">{f.name}</span>
                     {f.status === "soon" && <span className="soon">Coming soon</span>}
                     <span className="dots" aria-hidden="true" />
                     <span className="plan-tag">{getPlan(f.plan).name}</span>
-                  </summary>
+                  </h4>
                   <p>{f.detail}</p>
-                </details>
+                </div>
               ))}
           </section>
         ))}

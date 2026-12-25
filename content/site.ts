@@ -96,6 +96,61 @@ export const features: Feature[] = [
   { group: "guests", plan: "pro", status: "soon", name: "Spin the wheel", detail: "A daily game with prizes you choose." },
 ];
 
+/** The six main features, each explained with a small demo in components/tour-demos.tsx. All must be "ready". */
+export type StoryId = "page" | "pay" | "kitchen" | "menu" | "customers" | "sales";
+export type Story = { id: StoryId; feature: string; title: string; before: string; benefits: string[]; tryIt: string };
+
+export const stories: Story[] = [
+  {
+    id: "page",
+    feature: "Your own ordering page",
+    title: "Regulars order from you directly",
+    before: "Today, a regular who wants your coffee opens a delivery app, and you pay commission on someone who already knew you.",
+    benefits: ["You keep the commission on every direct order", "Your name and colour, not a list of other cafes", "One link for Instagram, Google and WhatsApp"],
+    tryIt: "Type your cafe's name",
+  },
+  {
+    id: "pay",
+    feature: "Table QR ordering and payments",
+    title: "Guests order and pay without waiting",
+    before: "Today, guests wait for a menu, wait to order, then wait again for the bill.",
+    benefits: ["Your staff serve instead of writing orders down", "Guests can add one more coffee without calling anyone", "UPI, card or cash at the counter, and no app to install"],
+    tryIt: "Tap the code to scan it",
+  },
+  {
+    id: "kitchen",
+    feature: "Kitchen screen and live status",
+    title: "No shouted orders, no lost slips",
+    before: "Today, a slip goes missing or someone mishears, and a dish gets made twice.",
+    benefits: ["The kitchen reads exactly what the guest picked", "Everyone can see what is waiting and what is done", "Guests check their own phone instead of asking you"],
+    tryIt: "Move the order along and watch the guest's phone",
+  },
+  {
+    id: "menu",
+    feature: "Menu manager",
+    title: "Sold out? Switch it off in one tap",
+    before: "Today, a price change means a new print, and guests order things you ran out of an hour ago.",
+    benefits: ["No reprinting when a price changes", "Fewer apologies at the table", "Your QR menu and online page change together"],
+    tryIt: "Change a price or switch something off",
+  },
+  {
+    id: "customers",
+    feature: "Customer list",
+    title: "Know who your regulars are",
+    before: "Today, your best guest could stop coming and nobody would notice.",
+    benefits: ["See who visits most and who spends most", "Spot a regular who has gone quiet", "The list belongs to you, not to a delivery app"],
+    tryIt: "Sort the list, then tap a guest",
+  },
+  {
+    id: "sales",
+    feature: "Sales summary and order history",
+    title: "Know how today went before you close",
+    before: "Today, you find out at night, after counting cash and adding up slips.",
+    benefits: ["Check the day from your phone, wherever you are", "See which orders came from a table and which came online", "Find any order when a guest has a question"],
+    tryIt: "Switch between table and online orders",
+  },
+];
+
 export type Question = { q: string; a: string; words: string };
 
 /** `words` holds extra search terms, including common Hinglish. */

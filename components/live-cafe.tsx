@@ -49,7 +49,7 @@ export function LiveCafe() {
       <div className="awning" aria-hidden="true" />
       <div className="wrap cafe-floor">
         <div className="station phone">
-          <h2 className="station-name">Table 4&rsquo;s phone</h2>
+          <h2 className="station-name">Try it: order from Table 4</h2>
           <ul className="menu-list">
             {menu.map((m) => {
               const n = cart[m.id] ?? 0;

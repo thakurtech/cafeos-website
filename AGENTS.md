@@ -10,6 +10,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Prices, features, questions, phone number | `content/site.ts` |
 | Savings maths, plan suggestions, payment links, question search | `lib/logic.ts` |
 | Order of sections and hero text | `app/page.tsx` |
+| Main feature explanations | `stories` in `content/site.ts`, demos in `components/tour-demos.tsx` |
 | One section | `components/<section>.tsx` |
 | Colours, type, layout | `app/globals.css` (tokens at the top) |
 | Tests | `tests/logic.test.ts` |

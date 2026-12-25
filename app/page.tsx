@@ -7,6 +7,7 @@ import { LiveCafe } from "@/components/live-cafe";
 import { Plans } from "@/components/plans";
 import { Questions } from "@/components/questions";
 import { Savings } from "@/components/savings";
+import { Tour } from "@/components/tour";
 import { site } from "@/content/site";
 import { whatsapp } from "@/lib/logic";
 
@@ -32,11 +33,13 @@ export default function Home() {
           <LiveCafe />
         </section>
 
+        <Tour />
+
         <section className="band" id="savings">
           <Savings />
         </section>
 
-        <section className="band pista" id="features">
+        <section className="band pista" id="all-features">
           <FeatureMenu />
         </section>
 
