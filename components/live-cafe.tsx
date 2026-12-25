@@ -37,12 +37,6 @@ export function LiveCafe() {
     setTickets((t) => t.map((x) => (x.no === no ? { ...x, done: true } : x)));
 
   const open = tickets.filter((t) => !t.done).reverse();
-  const sales = tickets.reduce((n, t) => n + t.total, 0);
-  const sold = menu
-    .map((m) => ({ name: m.name, n: tickets.reduce((s, t) => s + (t.cart[m.id] ?? 0), 0) }))
-    .filter((m) => m.n)
-    .sort((a, b) => b.n - a.n);
-  const most = sold[0]?.n ?? 1;
 
   return (
     <div className="cafe" role="region" aria-label="Try CafeOS with a sample cafe">
@@ -106,14 +100,12 @@ export function LiveCafe() {
         </div>
 
         <div className="station till">
-          <h2 className="station-name">Your sales today</h2>
-          <p className="big" key={sales}>{rupees(sales)}</p>
-          <p className="till-sub">from {tickets.length} order{tickets.length > 1 ? "s" : ""}, {rupees(sales / tickets.length)} on average</p>
-          <ul className="sold">
-            {sold.map((m) => (
-              <li key={m.name}>
-                <span>{m.name}</span><b>{m.n}</b>
-                <i style={{ width: `${(m.n / most) * 100}%` }} />
+          <h2 className="station-name">Your order list</h2>
+          <ul>
+            {[...tickets].reverse().slice(0, 6).map((t) => (
+              <li className="row" key={t.no}>
+                <span>Order {t.no}, Table {t.table}<small>{t.done ? "Ready" : "In the kitchen"}</small></span>
+                <b>{rupees(t.total)}</b>
               </li>
             ))}
           </ul>

@@ -6,7 +6,7 @@
 export const site = {
   name: "CafeOS",
   description:
-    "Table QR ordering, a kitchen screen and your day's sales in one place. Flat monthly plans for Indian cafes, with no commission on direct orders.",
+    "Table QR ordering, a kitchen screen and every order in one place. Flat monthly plans for Indian cafes, with no commission on direct orders.",
   /** Country code first, digits only. */
   phone: "918700942276",
   phoneDisplay: "+91 87009 42276",
@@ -78,7 +78,7 @@ export const features: Feature[] = [
   { group: "counter", plan: "starter", status: "ready", name: "Menu manager", detail: "Change items, prices, add-ons and what is sold out. Guests see the update on your page." },
   { group: "counter", plan: "starter", status: "soon", name: "Counter billing", detail: "Take walk-in orders, split payments and hand over the right change." },
   { group: "counter", plan: "starter", status: "soon", name: "Offline billing", detail: "Keep billing when the internet drops, then sync when it returns." },
-  { group: "owner", plan: "starter", status: "ready", name: "Sales summary", detail: "See today's sales and orders without waiting for closing time." },
+  { group: "owner", plan: "starter", status: "soon", name: "Sales summary", detail: "See today's sales and orders without waiting for closing time." },
   { group: "owner", plan: "starter", status: "ready", name: "Order history", detail: "Look up any order, whether it came from a table or online." },
   { group: "owner", plan: "starter", status: "ready", name: "Customer list", detail: "Know who orders from you, how often and how much they spend." },
   { group: "owner", plan: "starter", status: "soon", name: "Stock tracking", detail: "Ingredients go down as dishes sell, so you can reorder in time." },
@@ -97,7 +97,7 @@ export const features: Feature[] = [
 ];
 
 /** The six main features, each explained with a small demo in components/tour-demos.tsx. All must be "ready". */
-export type StoryId = "page" | "pay" | "kitchen" | "menu" | "customers" | "sales";
+export type StoryId = "page" | "pay" | "kitchen" | "menu" | "customers" | "orders";
 export type Story = { id: StoryId; feature: string; title: string; before: string; benefits: string[]; tryIt: string };
 
 export const stories: Story[] = [
@@ -142,12 +142,12 @@ export const stories: Story[] = [
     tryIt: "Sort the list, then tap a guest",
   },
   {
-    id: "sales",
-    feature: "Sales summary and order history",
-    title: "Know how today went before you close",
-    before: "Today, you find out at night, after counting cash and adding up slips.",
-    benefits: ["Check the day from your phone, wherever you are", "See which orders came from a table and which came online", "Find any order when a guest has a question"],
-    tryIt: "Switch between table and online orders",
+    id: "orders",
+    feature: "Order history",
+    title: "Every order in one list",
+    before: "Today, a guest asks about their bill and someone digs through a pile of slips.",
+    benefits: ["Search for an order instead of digging for a slip", "See which orders came from a table and which came online", "Check orders from your phone, even when you are not there"],
+    tryIt: "Search for “online” or an order number",
   },
 ];
 

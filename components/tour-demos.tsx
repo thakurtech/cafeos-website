@@ -167,30 +167,27 @@ function CustomersDemo() {
 }
 
 const today = [
-  { no: 58, from: "Table 4", online: false, total: 410, time: "6:12 pm" },
-  { no: 57, from: "Online", online: true, total: 310, time: "6:05 pm" },
-  { no: 56, from: "Table 2", online: false, total: 200, time: "5:58 pm" },
-  { no: 55, from: "Online", online: true, total: 460, time: "5:51 pm" },
+  { no: 58, from: "Table 4", total: 410, time: "6:12 pm" },
+  { no: 57, from: "Online", total: 310, time: "6:05 pm" },
+  { no: 56, from: "Table 2", total: 200, time: "5:58 pm" },
+  { no: 55, from: "Online", total: 460, time: "5:51 pm" },
 ];
-const sources = ["All", "Table", "Online"] as const;
 
-function SalesDemo() {
-  const [source, setSource] = useState<(typeof sources)[number]>("All");
-  const shown = today.filter((o) => source === "All" || o.online === (source === "Online"));
+function OrdersDemo() {
+  const [text, setText] = useState("");
+  const wanted = text.trim().toLowerCase();
+  const shown = today.filter((o) => `order ${o.no} ${o.from}`.toLowerCase().includes(wanted));
   return (
     <>
-      <p className="sub" style={{ margin: 0 }}>Today so far</p>
-      <p className="big">₹14,830</p>
-      <p>from 58 orders</p>
-      <div className="chips" role="group" aria-label="Show orders from" style={{ marginTop: "1.1rem" }}>
-        {sources.map((s) => (
-          <button type="button" key={s} aria-pressed={source === s} onClick={() => setSource(s)}>{s === "All" ? "Latest" : s}</button>
-        ))}
-      </div>
+      <label className="name-field" style={{ marginBottom: "0.9rem" }}>
+        Find an order
+        <input type="search" value={text} maxLength={30} placeholder="57, Table 2, online" autoComplete="off" onChange={(e) => setText(e.target.value)} />
+      </label>
       <div aria-live="polite">
         {shown.map((o) => (
           <div className="row" key={o.no}><span>Order {o.no}, {o.from}<small>{o.time}</small></span><b>{rupees(o.total)}</b></div>
         ))}
+        {!shown.length && <p>No order matches. Try 57 or “online”.</p>}
       </div>
     </>
   );
@@ -202,7 +199,7 @@ const demos: Record<StoryId, ComponentType> = {
   kitchen: KitchenDemo,
   menu: MenuDemo,
   customers: CustomersDemo,
-  sales: SalesDemo,
+  orders: OrdersDemo,
 };
 
 export function TourDemo({ id }: { id: StoryId }) {

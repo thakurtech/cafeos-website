@@ -21,8 +21,8 @@ export default function Home() {
             <h1>Run your whole cafe on one ticket</h1>
             <div className="hero-side">
               <p className="lead">
-                Guests order from their table. The kitchen sees it straight away. You watch the day&rsquo;s
-                sales add up.
+                Guests order from their table. The kitchen sees it straight away. You see every order in
+                one list.
               </p>
               <div className="actions">
                 <a className="btn btn-ink" href="#demo">Book a demo</a>
