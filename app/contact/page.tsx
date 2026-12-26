@@ -20,10 +20,7 @@ export default function Contact() {
           </div>
         </section>
         <section className="band green">
-          <div className="wrap signup">
-            <div><h2>Get it for your cafe.</h2><p className="lead">Leave your details and we&rsquo;ll show you CafeOS with your own menu.</p></div>
-            <SignUp />
-          </div>
+          <div className="wrap"><SignUp /></div>
         </section>
       </main>
       <Footer />

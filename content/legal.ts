@@ -13,12 +13,12 @@ export const policies: Record<string, Policy> = {
     description: "What CafeOS collects, why, and how to have it removed.",
     short: [
       "This website has no accounts, no ads and no tracking cookies.",
-      "We get your details only when you message or call us.",
+      "We get your details only when you sign up, message or call us.",
       "Your guests' details belong to your cafe. We don't sell them.",
     ],
     sections: [
-      { h: "On this website", p: ["The sign up form writes a WhatsApp message on your own device. We receive it only if you press send. We don't keep a copy on this website.", "Our hosting company records basic technical logs, such as IP addresses and the pages requested, to run the site and keep it secure."] },
-      { h: "When you contact us", p: ["We use your name, phone number and cafe details to reply, show you CafeOS and set it up for you. WhatsApp handles those messages under its own privacy policy."] },
+      { h: "On this website", p: ["When you finish the sign up form, we receive what you typed: your name, email, phone number, cafe, area, what you want set up and when to call. Netlify, the company that hosts this website, stores it for us and emails us a copy. Nothing is sent before you press the last button.", "If you use the Google button, Google shares your name and email so the form can fill them in. It doesn't create an account with us.", "Our hosting company records basic technical logs, such as IP addresses and the pages requested, to run the site and keep it secure."] },
+      { h: "When you contact us", p: ["We use your name, email, phone number and cafe details to reply, show you CafeOS and set it up for you. If you don't go ahead, ask us and we delete them. If you message us on WhatsApp, WhatsApp handles those messages under its own privacy policy."] },
       { h: "When your cafe uses CafeOS", p: ["We store what the service needs: your cafe and staff details, your menu, your orders, and the guest details you or your guests enter, such as a name, phone number and order history.", "Your cafe decides how its guests' details are used. We handle them for you, to provide the service and support."] },
       { h: "WhatsApp messages to guests", p: ["Send offers only to guests who agreed to receive them, and stop when a guest asks you to."] },
       { h: "Payments", p: ["Online payments go through a payment company such as Razorpay. Card numbers and UPI PINs are entered with them. We don't see or store those."] },

@@ -51,7 +51,7 @@ export function OrderMenu({ cafe }: { cafe?: string }) {
   );
 }
 
-function Cup({ level, ready }: { level: number; ready: boolean }) {
+export function Cup({ level, ready }: { level: number; ready: boolean }) {
   return (
     <svg className={ready ? "cup ready" : "cup"} viewBox="0 0 120 120" aria-hidden="true">
       <path className="steam" d="M42 26c-6-7 6-10 0-18M60 26c-6-7 6-10 0-18M78 26c-6-7 6-10 0-18" />

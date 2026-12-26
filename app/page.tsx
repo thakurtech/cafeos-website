@@ -3,11 +3,12 @@ import { ContactBar } from "@/components/contact-bar";
 import { Day, Earnings, Occasions } from "@/components/sell";
 import { Drag } from "@/components/drag";
 import { FeatureCards } from "@/components/feature-cards";
+import { Film } from "@/components/film";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
-import { extras, features, plans, promises, questions, site, steps } from "@/content/site";
-import { planAction, rupees, whatsapp } from "@/lib/logic";
+import { extras, features, plans, promises, questions, steps } from "@/content/site";
+import { planAction, rupees } from "@/lib/logic";
 
 export default function Home() {
   return (
@@ -26,11 +27,13 @@ export default function Home() {
           <div className="hero-copy">
             <p>Billing, QR ordering, gift cards and WhatsApp offers in one system, set up for your cafe.</p>
             <div className="row">
-              <a className="btn" href="#signup">Get CafeOS</a>
-              <a className="btn line" href={whatsapp("Hi CafeOS, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp us</a>
+              <a className="btn" href="/start">Get CafeOS</a>
+              <a className="btn line" href="#video">Watch the video</a>
             </div>
           </div>
         </section>
+
+        <Film />
 
         <div id="features">
           {features.map((f) => (
@@ -81,7 +84,7 @@ export default function Home() {
                     <p>{p.forWhom}</p>
                     <p className="price">{rupees(p.price)}<small> a month</small></p>
                     <ul>{p.includes.map((i) => <li key={i.name}>{i.name}</li>)}</ul>
-                    <a className={p.id === "growth" ? "btn" : "btn line"} href={go.href} target="_blank" rel="noopener">{go.label}<span className="sr"> on {p.name}</span></a>
+                    <a className={p.id === "growth" ? "btn" : "btn line"} href={go.href}>{go.label}<span className="sr"> on {p.name}</span></a>
                   </article>
                 );
               })}
@@ -95,14 +98,7 @@ export default function Home() {
         </section>
 
         <section className="band green" id="signup">
-          <div className="wrap signup">
-            <div>
-              <h2>Get it for your cafe.</h2>
-              <p className="lead">Leave your details and we&rsquo;ll show you CafeOS with your own menu.</p>
-              <p className="lead"><a href={`tel:+${site.phone}`}>Or call {site.phoneDisplay}</a></p>
-            </div>
-            <SignUp />
-          </div>
+          <div className="wrap"><SignUp /></div>
         </section>
 
         <section className="band white" id="questions">

@@ -14,7 +14,9 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | The card visitors use in each feature block | `components/feature-cards.tsx` |
 | Guest demo opened by the QR code | `app/table/`, `components/guest-table.tsx`, `components/order-menu.tsx` |
 | Day, earnings and occasions sections | `components/sell.tsx`, words in `content/site.ts` |
-| Sign up form | `components/sign-up.tsx` |
+| Sign up (questions in `content/site.ts`) | `components/sign-up.tsx`, page `app/start/`, fields in `public/__forms.html` |
+| Google button in the sign up | `components/google-fill.tsx` |
+| Video | `components/film.tsx`, `public/video/` |
 | Photos (AI-generated people, transparent WebP) | `public/photos/` |
 | Colours, type, layout | `app/globals.css` (tokens at the top) |
 | Tests | `tests/logic.test.ts` |
@@ -30,7 +32,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 2. Mark a plan item `ready` only if it works end to end in the product, including saving to the backend. Otherwise it is `building`.
 3. A plan takes online payment only when every item in it is `ready` (`planAction`). Until then the button books a setup. `promises` must match `content/legal.ts`. Keep the note under the plans and the "Is everything ready today?" answer true.
 4. This repo may be public. Never commit keys or passwords. Anything named `NEXT_PUBLIC_` is visible to visitors.
-5. Forms send nothing to a server. They open WhatsApp and the visitor presses send. If you add storage, update the privacy text in `content/legal.ts`.
+5. The sign up is stored by Netlify Forms. A new field must be added in `public/__forms.html`, `components/sign-up.tsx` and the privacy text in `content/legal.ts`. If sending fails, keep what the visitor typed and offer WhatsApp.
 6. Put copy in `content/site.ts`, not in components, when it describes the product.
 7. Do not ask visitors to type their cafe name to personalise the page. It was tried and removed. A `/table#Cafe%20Name` link can carry a name for sales visits; it never reaches a server.
 8. Demos must say they are demos wherever they could look like real payment.

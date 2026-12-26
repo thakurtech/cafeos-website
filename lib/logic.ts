@@ -17,8 +17,29 @@ export const upfront = (giftCards: number, passes: number, giftValue = 500, pass
 export function planAction(plan: Plan) {
   if (plan.payLink?.startsWith("https://") && plan.includes.every((i) => i.status === "ready"))
     return { label: `Buy ${plan.name}`, href: plan.payLink };
-  return {
-    label: "Book your setup",
-    href: whatsapp(`Hi CafeOS, I'd like the ${plan.name} plan (${rupees(plan.price)} a month) set up for my cafe.`),
-  };
+  return { label: "Book your setup", href: `/start?plan=${plan.id}` };
+}
+
+export type Lead = { name: string; email: string; cafe: string; area: string; needs: string[]; phone: string; time: string; plan: string };
+
+export const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+
+/** "087009-42276" becomes "+91 87009 42276". Numbers from other countries need a +. Empty when it cannot be a phone number. */
+export function cleanPhone(raw: string) {
+  const d = raw.replace(/\D/g, "");
+  const local = d.replace(/^(?:0|91)(?=\d{10}$)/, "");
+  if (/^[6-9]\d{9}$/.test(local)) return `+91 ${local.slice(0, 5)} ${local.slice(5)}`;
+  return raw.trim().startsWith("+") && !d.startsWith("91") && d.length >= 8 && d.length <= 15 ? `+${d}` : "";
+}
+
+export const leadMessage = (v: Lead, plan?: string) =>
+  ["Hi CafeOS, I'd like it for my cafe.", `Name: ${v.name}`, `Cafe: ${v.cafe}, ${v.area}`, `First: ${v.needs.join(", ")}`, plan && `Plan: ${plan}`, `Phone: ${cleanPhone(v.phone)}`, `Call: ${v.time}`].filter(Boolean).join("\n");
+
+/** Reads the name and email from Google's reply, only to fill in the form. Never use this to decide who may see something. */
+export function readGoogleProfile(token: string) {
+  try {
+    const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(part), (c) => c.charCodeAt(0))));
+    return typeof p.email === "string" ? { name: String(p.name ?? ""), email: p.email as string } : null;
+  } catch { return null; }
 }

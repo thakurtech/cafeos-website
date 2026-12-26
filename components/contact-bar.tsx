@@ -1,12 +1,12 @@
-import { site } from "@/content/site";
+import Link from "next/link";
 import { whatsapp } from "@/lib/logic";
 
-/** Phones only: contact stays one tap away while scrolling. */
+/** Phones only: sign up stays one tap away while scrolling. */
 export function ContactBar() {
   return (
     <div className="contact-bar">
-      <a className="btn" href={whatsapp("Hi CafeOS, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp us</a>
-      <a className="btn line" href={`tel:+${site.phone}`}>Call</a>
+      <Link className="btn" href="/start">Get CafeOS</Link>
+      <a className="btn line" href={whatsapp("Hi CafeOS, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp</a>
     </div>
   );
 }

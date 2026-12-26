@@ -38,6 +38,18 @@ export const sampleBills: { name: string; price: number }[][] = [
   [{ name: "Cappuccino", price: 170 }, { name: "Banana bread", price: 140 }],
 ];
 
+/** The sign up: one question at a time. */
+export const signUpSteps: { title: string; text: string }[] = [
+  { title: "Who are we calling?", text: "Four quick questions. It takes under a minute." },
+  { title: "Tell us about your cafe.", text: "Opening soon counts too." },
+  { title: "What should we set up first?", text: "Pick as many as you like. We'll tell you what is ready today." },
+  { title: "Where do we call you?", text: "A person from our team calls. No automated calls." },
+];
+export const needs = ["Billing and kitchen", "QR ordering", "Our own online ordering", "Gift cards and passes", "WhatsApp offers", "Office bulk orders"];
+export const callTimes = [{ name: "Morning", when: "in the morning" }, { name: "Afternoon", when: "in the afternoon" }, { name: "Evening", when: "in the evening" }];
+/** A promise. Change it if the team cannot keep it. */
+export const replyTime = "within 1 working day";
+
 /** One working day, hour by hour. */
 export const day: { time: string; title: string; text: string; card: [string, string] }[] = [
   { time: "8:30 am", title: "Regulars walk past the queue", text: "They show their coffee pass, you tap once and hand over the cup.", card: ["Aditi's pass", "Coffee 8 of 10"] },
