@@ -7,8 +7,9 @@ import { Film } from "@/components/film";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
-import { compare, extras, features, founder, plans, promises, questions, steps } from "@/content/site";
-import { planAction, rupees, whatsapp } from "@/lib/logic";
+import { FREE_MONTHS, compare, extras, features, founder, promises, questions, steps } from "@/content/site";
+import { Plans } from "@/components/plans";
+import { whatsapp } from "@/lib/logic";
 
 export default function Home() {
   return (
@@ -99,22 +100,8 @@ export default function Home() {
 
         <section className="band white" id="plans">
           <div className="wrap">
-            <h2>One price a month. No commission.</h2>
-            <div className="plans">
-              {plans.map((p) => {
-                const go = planAction(p);
-                return (
-                  <article key={p.id}>
-                    <h3>{p.name}</h3>
-                    <p>{p.forWhom}</p>
-                    <p className="price">{rupees(p.price)}<small> a month</small></p>
-                    <ul>{p.includes.map((i) => <li key={i.name}>{i.name}</li>)}</ul>
-                    <a className={p.id === "growth" ? "btn" : "btn line"} href={go.href}>{go.label}<span className="sr"> on {p.name}</span></a>
-                  </article>
-                );
-              })}
-            </div>
-            <p className="note">Price per outlet. Some features are still being finished, so we agree your start date and what is included before you pay.</p>
+            <h2>Pay for {12 - FREE_MONTHS} months. Get 12.</h2>
+            <Plans />
             <dl className="promises">
               {promises.map((p) => <div key={p.name}><dt>{p.name}</dt><dd>{p.text}</dd></div>)}
             </dl>

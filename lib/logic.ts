@@ -1,4 +1,4 @@
-import { site, type Plan } from "../content/site.ts";
+import { FREE_MONTHS, site, type Plan } from "../content/site.ts";
 
 export const rupees = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 
@@ -13,11 +13,19 @@ export const kept = (orders: number, average = 350, commission = 25) => (orders 
 /** Money a cafe collects in advance in a month. It is owed to guests as food and coffee, so it is not profit. */
 export const upfront = (giftCards: number, passes: number, giftValue = 500, passPrice = 999) => giftCards * giftValue + passes * passPrice;
 
+/** Yearly against monthly. `full` is what twelve monthly payments really cost, so it is the only price we ever cross out. */
+export function deal(price: number, free = FREE_MONTHS) {
+  const full = price * 12, year = price * (12 - free);
+  return { full, year, save: full - year, each: Math.ceil(year / 12) };
+}
+
 /** Online payment opens only when a link is set and everything in the plan works today. Otherwise we book a setup. */
-export function planAction(plan: Plan) {
-  if (plan.payLink?.startsWith("https://") && plan.includes.every((i) => i.status === "ready"))
-    return { label: `Buy ${plan.name}`, href: plan.payLink };
-  return { label: "Book your setup", href: `/start?plan=${plan.id}` };
+export type Pay = "yearly" | "monthly";
+export function planAction(plan: Plan, pay: Pay = "yearly") {
+  const link = plan.payLinks?.[pay];
+  if (link?.startsWith("https://") && plan.includes.every((i) => i.status === "ready"))
+    return { label: pay === "yearly" ? "Pay for the year" : "Set up autopay", href: link };
+  return { label: pay === "yearly" ? "Get the yearly deal" : "Start monthly", href: `/start?plan=${plan.id}&pay=${pay}` };
 }
 
 export type Lead = { name: string; email: string; cafe: string; area: string; needs: string[]; phone: string; time: string; plan: string };

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { callTimes, needs, plans, replyTime, signUpSteps } from "@/content/site";
-import { cleanPhone, isEmail, leadMessage, whatsapp, type Lead } from "@/lib/logic";
+import { deal, rupees, type Pay, cleanPhone, isEmail, leadMessage, whatsapp, type Lead } from "@/lib/logic";
 import { GoogleFill } from "./google-fill";
 import { Cup } from "./order-menu";
 
@@ -37,11 +37,14 @@ export function SignUp() {
   const moved = useRef(false);
   const last = signUpSteps.length - 1;
   const done = state === "done";
-  const plan = plans.find((p) => p.id === v.plan)?.name;
+  const [pay, setPay] = useState<Pay>("yearly");
+  const picked = plans.find((p) => p.id === v.plan);
+  const plan = picked && `${picked.name}, ${pay === "yearly" ? `yearly, ${rupees(deal(picked.price).year)}` : `monthly by autopay, ${rupees(picked.price)}`}`;
   const first = v.name.trim().split(" ")[0];
 
   useEffect(() => {
     const id = new URLSearchParams(location.search).get("plan") ?? "";
+    if (new URLSearchParams(location.search).get("pay") === "monthly") setPay("monthly");
     if (plans.some((p) => p.id === id)) setV((x) => ({ ...x, plan: id }));
   }, []);
 
@@ -136,6 +139,14 @@ export function SignUp() {
                       {callTimes.map((c) => <button type="button" className="choice" key={c.name} aria-pressed={v.time === c.name} onClick={() => put("time", c.name)}>{c.name}</button>)}
                     </div>
                   </div>
+                  {picked && <div className="ask" role="group" aria-label="How you would like to pay">
+                    {picked.name}, paid
+                    <div className="choices">
+                      <button type="button" className="choice" aria-pressed={pay === "yearly"} onClick={() => setPay("yearly")}>Yearly, {rupees(deal(picked.price).year)}. Save {rupees(deal(picked.price).save)}</button>
+                      <button type="button" className="choice" aria-pressed={pay === "monthly"} onClick={() => setPay("monthly")}>Monthly, {rupees(picked.price)}</button>
+                    </div>
+                    <small className="su-fine">Nothing to pay now. We agree everything on the call.</small>
+                  </div>}
                 </>
               )}
               <input ref={trap} className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />

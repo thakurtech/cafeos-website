@@ -180,7 +180,11 @@ dt { font-size: 1.3125rem; font-weight: 800; letter-spacing: -0.03em; line-heigh
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3.25rem; }
 .plans article { display: flex; flex-direction: column; background: #fff; border-radius: 1.75rem; padding: 1.9rem 1.9rem 2rem; }
 .plans h3 + p { color: var(--soft); }
-.price { font-size: 3.5rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-block: 1.6rem; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; font-size: 3.5rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-block: 1.6rem 0.8rem; }
+.price s { font-size: 1.75rem; font-weight: 700; color: var(--soft); text-decoration-thickness: 2px; }
+.paid { min-height: 5.5rem; margin-bottom: 1rem; } .paid em, .paid button { display: block; width: fit-content; margin-top: 0.6rem; padding: 0.35rem 0.85rem; border: 0; border-radius: 99px; background: var(--green, #14392d); color: #fff; font: inherit; font-weight: 700; font-style: normal; } .paid button { background: #fff; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; min-height: 2.75rem; }
+.pay-pick { display: inline-flex; gap: 0.35rem; margin-top: 2.25rem; padding: 0.4rem; border-radius: 1.6rem; background: var(--bg); } .pay-pick label { position: relative; cursor: pointer; } .pay-pick input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .pay-pick span { display: grid; padding: 0.7rem 1.5rem; border-radius: 1.25rem; } .pay-pick b { font-size: 1.1875rem; letter-spacing: -0.02em; } .pay-pick input:checked + span { background: var(--ink); color: #fff; } .pay-pick input:focus-visible + span { outline: 3px solid var(--hot, #d2400d); outline-offset: 2px; }
+.pay-pick + .plans { margin-top: 1.25rem; } #plans article.best { box-shadow: inset 0 0 0 3px var(--hot, #d2400d); }
 .price small { font-size: 1.0625rem; font-weight: 500; letter-spacing: 0; }
 .plans ul { flex: 1; margin-bottom: 1.75rem; }
 .plans li { padding-block: 0.6rem; border-top: 1px solid #e3e7e2; }
@@ -475,3 +479,5 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.pay-pick input:checked + span small { color: #cfd8d2; } .ask small.su-fine { color: #cfe0d6; }
+@media (max-width: 26rem) { .price { font-size: 3.1rem; } .price s { font-size: 1.4rem; } .price { gap: 0 0.4rem; } }

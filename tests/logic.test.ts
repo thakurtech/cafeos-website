@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { cleanName, cleanPhone, isEmail, readGoogleProfile, kept, planAction, upfront, whatsapp } from "../lib/logic.ts";
+import { deal, cleanName, cleanPhone, isEmail, readGoogleProfile, kept, planAction, upfront, whatsapp } from "../lib/logic.ts";
 import { plans, site } from "../content/site.ts";
 
 test("money collected in advance", () => assert.equal(upfront(20, 15), 24985));
@@ -14,9 +14,15 @@ test("WhatsApp links use the right number and encode the text", () => {
 });
 
 test("a plan takes payment only when everything in it is ready", () => {
-  const plan = { ...plans[1], payLink: "https://rzp.io/x" };
-  assert.equal(planAction(plan).href, "/start?plan=growth");
+  const plan = { ...plans[1], payLinks: { yearly: "https://rzp.io/x" } };
+  assert.equal(planAction(plan).href, "/start?plan=growth&pay=yearly");
   assert.equal(planAction({ ...plan, includes: [{ name: "QR ordering", status: "ready" }] }).href, "https://rzp.io/x");
+  assert.equal(planAction({ ...plan, includes: [] }, "monthly").href, "/start?plan=growth&pay=monthly"); // no autopay link yet
+});
+
+test("the yearly deal is measured against what monthly really costs", () => {
+  assert.deepEqual(deal(499), { full: 5988, year: 4990, save: 998, each: 416 });
+  for (const p of plans) { const d = deal(p.price); assert.equal(d.full, p.price * 12); assert.ok(d.each * 12 >= d.year && d.each < p.price); }
 });
 
 test("the cafe name in a demo link is tidied", () => {

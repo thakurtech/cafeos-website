@@ -1,4 +1,4 @@
-import { site } from "./site";
+import { FREE_MONTHS, site } from "./site";
 
 /** Policy pages. Each key is its address, for example /privacy. Update `updated` whenever the meaning changes. */
 export const updated = "26 December 2026";
@@ -33,19 +33,19 @@ export const policies: Record<string, Policy> = {
     title: "Terms",
     description: "The agreement between CafeOS and the cafes that use it.",
     short: [
-      "You pay a monthly price per outlet. We take no commission.",
+      "You pay by the year or by the month, per outlet. We take no commission.",
       "We agree what is included, and when, before you pay.",
       "Your menu, orders and guest list stay yours.",
     ],
     sections: [
       { h: "Using CafeOS", p: ["These terms apply when you use this website or CafeOS for your cafe. By asking us to set it up, you confirm that you can make decisions for that business."] },
       { h: "Setup and features", p: ["Some features are still being finished. Before you pay, we send you a written message saying which features are included and when each will be available. That message is part of our agreement."] },
-      { h: "Price and payment", p: [`Plans are charged monthly, for each outlet. The current prices are on the plans page. Taxes, if any, are shown before you pay.`, "Payment, WhatsApp and SMS companies may charge their own fees. If we change your price, we tell you at least 30 days before."] },
+      { h: "Price and payment", p: [`Plans are paid yearly or monthly, for each outlet. The current prices are on the plans page. Taxes, if any, are shown before you pay.`, `A yearly plan costs the same as ${12 - FREE_MONTHS} monthly payments. It is paid once, its price stays the same for that year, and it doesn't renew by itself.`, "A monthly plan is paid by autopay, which you approve with your bank or UPI app. They tell you before each payment, and you can cancel autopay with them or ask us to.", "Payment, WhatsApp and SMS companies may charge their own fees. If we change a monthly price, we tell you at least 30 days before."] },
       { h: "What you are responsible for", p: ["Your menu, prices, taxes, food licences and the quality of what you serve.", "Honouring the gift cards, passes, points and offers you sell or give to guests.", "Getting guests' permission before sending them offers.", "Keeping your passwords safe and giving access only to your own staff."] },
       { h: "What isn't allowed", p: ["Using CafeOS for anything illegal, sending spam, trying to break into it, or reselling it without our written permission."] },
       { h: "Your information and ours", p: ["Your cafe's name, menu, photos, orders and guest list belong to you. You let us use them to run the service for you. The CafeOS software, name and design belong to us."] },
       { h: "When something goes wrong", p: ["We work to keep CafeOS running, but we can't promise it will never stop. Keep another way to take orders for a power cut or a network failure.", "As far as the law allows, the most we owe you for any claim is what you paid us in the three months before it. Nothing here removes rights that the law gives you."] },
-      { h: "Ending it", p: ["You can stop at the end of any month. We can stop the service if you don't pay or if you break these terms, and we tell you first unless there is a serious risk. You can ask for a copy of your information within 30 days of leaving."] },
+      { h: "Ending it", p: ["You can stop a monthly plan at the end of any month. A yearly plan runs until the end of the year you paid for. We can stop the service if you don't pay or if you break these terms, and we tell you first unless there is a serious risk. You can ask for a copy of your information within 30 days of leaving."] },
       { h: "Law", p: ["Indian law applies to these terms. Please talk to us first about any problem. Most can be settled in a message.", reach] },
     ],
   },
@@ -53,15 +53,15 @@ export const policies: Record<string, Policy> = {
     title: "Refunds and cancellation",
     description: "How to stop a CafeOS plan and when you get money back.",
     short: [
-      "Stop at the end of any month.",
+      "Stop monthly at the end of any month. Yearly runs for the year.",
       "Full refund if we haven't started your setup.",
       "Money back if we don't deliver what we agreed.",
     ],
     sections: [
-      { h: "Stopping your plan", p: ["Message us before your next renewal date. Your plan stays on until the end of the month you have paid for, and you are not charged again."] },
+      { h: "Stopping your plan", p: ["Monthly: cancel autopay in your bank or UPI app, or message us, before your next payment. Your plan stays on until the end of the month you have paid for, and you are not charged again.", "Yearly: your plan stays on until the end of the year you have paid for. It doesn't renew by itself, so you aren't charged again unless you choose to."] },
       { h: "Before setup starts", p: ["If you change your mind before we begin setting up your cafe, we refund everything you paid."] },
-      { h: "After setup starts", p: ["We don't refund part of a month that has already begun."] },
-      { h: "If we miss what we agreed", p: ["If a feature we promised in writing isn't available by the agreed date, you can cancel and we refund the month in which it was missing."] },
+      { h: "After setup starts", p: ["We don't refund part of a month that has already begun, or the rest of a yearly plan if you decide to stop early. That changes if we miss something we agreed, as the next section says."] },
+      { h: "If we miss what we agreed", p: ["If a feature we promised in writing isn't available by the agreed date, you can cancel and we refund the months in which it was missing. On a yearly plan, that means those months' share of the yearly price, and the unused months after you cancel."] },
       { h: "Charged twice or by mistake", p: ["Tell us and we refund the extra amount in full."] },
       { h: "How refunds reach you", p: ["We send approved refunds to the original payment method within 7 working days. Your bank may take a few days more."] },
       { h: "Your guests' orders", p: ["Refunds for food, gift cards and passes bought from a cafe are decided by that cafe. Guests should contact the cafe directly."] },

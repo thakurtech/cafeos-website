@@ -31,6 +31,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 
 1. Keep the comparison fair: no competitor names, no claims you have not checked. Do not invent customers, reviews, ratings, revenue or usage numbers.
 2. Mark a plan item `ready` only if it works end to end in the product, including saving to the backend. Otherwise it is `building`.
+2a. The only price we may cross out is twelve real monthly payments (`deal`). Never invent an "original" price, a countdown or a "few left". Always show the yearly total next to the monthly figure. Free months: `FREE_MONTHS` in `content/site.ts`.
 3. A plan takes online payment only when every item in it is `ready` (`planAction`). Until then the button books a setup. `promises` must match `content/legal.ts`. Keep the note under the plans and the "Is everything ready today?" answer true.
 4. This repo may be public. Never commit keys or passwords. Anything named `NEXT_PUBLIC_` is visible to visitors.
 5. The sign up is stored by Netlify Forms. A new field must be added in `public/__forms.html`, `components/sign-up.tsx` and the privacy text in `content/legal.ts`. If sending fails, keep what the visitor typed and offer WhatsApp.

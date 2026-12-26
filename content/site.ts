@@ -67,7 +67,7 @@ export const compare: { what: string; pos: string; us: string }[] = [
   { what: "Orders from your own page", pos: "Some offer it, often as an add-on.", us: "Works today, with no commission." },
   { what: "Gift cards, passes and WhatsApp offers", pos: "It varies. Ask if they are separate plans.", us: "Together in one plan. Being finished." },
   { what: "Reports, stock and other apps", pos: "Usually much more, today.", us: "Simpler, and being finished." },
-  { what: "Price", pos: "Ask for the yearly total with add-ons.", us: "₹499 to ₹1,999 a month, all shown below." },
+  { what: "Price", pos: "Ask for the yearly total with add-ons.", us: "₹499 to ₹1,999 a month, or less by the year. All shown below." },
 ];
 
 export const founder = {
@@ -78,7 +78,7 @@ export const founder = {
 
 /** Shown beside the plans. Must match content/legal.ts. */
 export const promises: { name: string; text: string }[] = [
-  { name: "No lock-in", text: "Stop at the end of any month." },
+  { name: "Stop when you like", text: "Monthly ends with the month. Yearly runs for the year you paid for." },
   { name: "Full refund before setup", text: "Change your mind before we start and get everything back." },
   { name: "Agreed in writing", text: "You know what is included, and when, before you pay." },
   { name: "Your guests stay yours", text: "Leave with a copy of your menu, orders and guest list." },
@@ -104,11 +104,13 @@ export const steps: { name: string; text: string }[] = [
   { name: "You start taking orders", text: "We train your team and stay on WhatsApp for questions." },
 ];
 
-export type Plan = { id: string; name: string; price: number; forWhom: string; includes: { name: string; status: Status }[]; payLink?: string };
+export type Plan = { id: string; name: string; price: number; forWhom: string; includes: { name: string; status: Status }[]; payLinks?: { yearly?: string; monthly?: string } };
+/** Months a yearly plan gets free. The prices, the deal and the policy pages all follow this. */
+export const FREE_MONTHS = 2;
 
 export const plans: Plan[] = [
   {
-    id: "starter", name: "Starter", price: 499, forWhom: "Run the cafe", payLink: process.env.NEXT_PUBLIC_PAY_STARTER,
+    id: "starter", name: "Starter", price: 499, forWhom: "Run the cafe", payLinks: { yearly: process.env.NEXT_PUBLIC_PAY_STARTER_YEARLY, monthly: process.env.NEXT_PUBLIC_PAY_STARTER_MONTHLY },
     includes: [
       { name: "QR ordering", status: "ready" },
       { name: "Kitchen screen", status: "ready" },
@@ -119,7 +121,7 @@ export const plans: Plan[] = [
     ],
   },
   {
-    id: "growth", name: "Growth", price: 999, forWhom: "Bring guests back", payLink: process.env.NEXT_PUBLIC_PAY_GROWTH,
+    id: "growth", name: "Growth", price: 999, forWhom: "Bring guests back", payLinks: { yearly: process.env.NEXT_PUBLIC_PAY_GROWTH_YEARLY, monthly: process.env.NEXT_PUBLIC_PAY_GROWTH_MONTHLY },
     includes: [
       { name: "Everything in Starter", status: "ready" },
       { name: "Gift cards", status: "building" },
@@ -130,7 +132,7 @@ export const plans: Plan[] = [
     ],
   },
   {
-    id: "pro", name: "Pro", price: 1999, forWhom: "Sell beyond the cafe", payLink: process.env.NEXT_PUBLIC_PAY_PRO,
+    id: "pro", name: "Pro", price: 1999, forWhom: "Sell beyond the cafe", payLinks: { yearly: process.env.NEXT_PUBLIC_PAY_PRO_YEARLY, monthly: process.env.NEXT_PUBLIC_PAY_PRO_MONTHLY },
     includes: [
       { name: "Everything in Growth", status: "building" },
       { name: "Office bulk orders", status: "building" },
@@ -144,8 +146,9 @@ export const plans: Plan[] = [
 export const questions: { q: string; a: string }[] = [
   { q: "Is everything ready today?", a: "Ordering, billing, the kitchen screen, reports, staff access, membership and review requests work today. Gift cards, passes, WhatsApp marketing, office orders, stock and more than one outlet are being finished. We give you a date for each one you need before you pay anything." },
   { q: "Can it replace my current POS?", a: "Yes, for billing, day closing and kitchen slips. Stock isn't ready yet. Run CafeOS beside your current POS first, then switch when you are comfortable." },
-  { q: "Do you take a commission?", a: "No. You pay the monthly price and nothing per order. Your payment company charges its own fee when a guest pays online." },
+  { q: "Do you take a commission?", a: "No. You pay for your plan and nothing per order. Your payment company charges its own fee when a guest pays online." },
   { q: "Should I leave Swiggy and Zomato?", a: "No. Keep them for finding new guests, and move your regulars to your own page." },
   { q: "What do I need?", a: "An internet connection and any phone, tablet or laptop. We make the QR codes for your tables." },
-  { q: "Can I stop?", a: "Yes. Plans run month to month. Tell us before your next renewal." },
+  { q: "Yearly or monthly?", a: `Yearly costs the same as ${12 - FREE_MONTHS} months, so ${FREE_MONTHS} are free, and your price can't change during it. Monthly is paid by autopay and suits you if you want to try CafeOS first. You can move to yearly at any time.` },
+  { q: "Can I stop?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for and doesn't renew by itself." },
 ];
