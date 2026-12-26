@@ -13,11 +13,12 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Page order and hero | `app/page.tsx` |
 | The card visitors use in each feature block | `components/feature-cards.tsx` |
 | Guest demo opened by the QR code | `app/table/`, `components/guest-table.tsx`, `components/order-menu.tsx` |
-| Day, earnings and occasions sections | `components/sell.tsx`, words in `content/site.ts` |
+| Day and earnings sections | `components/sell.tsx`, words in `content/site.ts` |
+| Comparison and founder sections | `compare` and `founder` in `content/site.ts`, layout in `app/page.tsx` |
 | Sign up (questions in `content/site.ts`) | `components/sign-up.tsx`, page `app/start/`, fields in `public/__forms.html` |
 | Google button in the sign up | `components/google-fill.tsx` |
 | Video | `components/film.tsx`, `public/video/` |
-| Photos (AI-generated people, transparent WebP) | `public/photos/` |
+| Photos (transparent WebP; AI-generated people except `founder.webp`, a real photo: do not alter the face) | `public/photos/` |
 | Colours, type, layout | `app/globals.css` (tokens at the top) |
 | Tests | `tests/logic.test.ts` |
 
@@ -28,7 +29,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 
 ## Rules
 
-1. Do not invent customers, reviews, ratings, revenue or usage numbers.
+1. Keep the comparison fair: no competitor names, no claims you have not checked. Do not invent customers, reviews, ratings, revenue or usage numbers.
 2. Mark a plan item `ready` only if it works end to end in the product, including saving to the backend. Otherwise it is `building`.
 3. A plan takes online payment only when every item in it is `ready` (`planAction`). Until then the button books a setup. `promises` must match `content/legal.ts`. Keep the note under the plans and the "Is everything ready today?" answer true.
 4. This repo may be public. Never commit keys or passwords. Anything named `NEXT_PUBLIC_` is visible to visitors.

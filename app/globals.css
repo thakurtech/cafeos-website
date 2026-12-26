@@ -46,7 +46,7 @@ h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 
 .hero { position: relative; height: max(41rem, calc(100svh - 5.4rem)); max-height: 54rem; max-width: 85rem; margin: auto; overflow: clip; }
 h1 { position: absolute; inset: 0.5rem 0 auto; text-align: center; font-size: clamp(6rem, 11.6vw, 9.875rem); line-height: 0.88; }
 .owner { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 63.5%; width: auto; }
-.hero-copy { position: absolute; left: 2.5rem; bottom: 2.75rem; width: 19.5rem; }
+.hero-copy { position: absolute; left: 2.5rem; bottom: 2.75rem; width: 23.5rem; }
 .hero-copy p { font-size: 1.1875rem; color: var(--soft); margin-bottom: 1.375rem; }
 .h1c { left: 19.5%; top: 45%; }
 .h2c { right: 23%; top: 41%; width: 12.25rem; }
@@ -150,7 +150,7 @@ dt { font-size: 1.3125rem; font-weight: 800; letter-spacing: -0.03em; line-heigh
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
 .steps b { display: block; font-size: 5rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--hot); margin-bottom: 1rem; }
 .steps p { color: var(--soft); margin-top: 0.4rem; max-width: 30ch; }
-/* Day, earnings, occasions */
+/* Day and earnings */
 .day-times { display: flex; gap: 0.4rem; margin-block: 2.5rem 2rem; overflow-x: auto; scrollbar-width: none; }
 .day-times::-webkit-scrollbar { display: none; }
 .day-times button { flex: 1 0 auto; min-height: 3rem; padding: 0 1.1rem; border: 0; border-radius: 99px; background: #245040; font-weight: 700; }
@@ -171,14 +171,6 @@ dt { font-size: 1.3125rem; font-weight: 800; letter-spacing: -0.03em; line-heigh
 .sum small { color: #fff; }
 .sum .big { font-size: clamp(3.4rem, 7vw, 6.25rem); line-height: 1; margin-block: 0.4rem 1.5rem; }
 .sum .big + p + .big { font-size: clamp(2.2rem, 4vw, 3.25rem); margin-bottom: 1.25rem; }
-.occ { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: 2.75rem; }
-.occ-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; width: 100%; min-height: 3.5rem; padding: 0.4rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 800; letter-spacing: -0.035em; color: #69736d; }
-.occ-list small { font-weight: 500; letter-spacing: 0; text-align: right; }
-.occ-list button:hover, .occ-list [aria-pressed="true"] { color: var(--ink); }
-.occ-list [aria-pressed="true"] { border-color: var(--ink); }
-.occ-card { background: #fff; border-radius: 1.75rem; padding: clamp(1.5rem, 3vw, 2.5rem); min-height: 20rem; display: flex; flex-direction: column; }
-.occ-card strong { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-block: 0.4rem auto; }
-.occ-card .bubble { font-size: 1.1875rem; padding: 0.9rem 1.1rem; margin-top: 2rem; animation: pop 0.3s; }
 .promises { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--ink); }
 .promises dd { color: var(--soft); margin-top: 0.3rem; }
 #plans article { background: var(--bg); }
@@ -287,6 +279,25 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
 
 .nowrap { white-space: nowrap; }
 
+/* Comparison and founder */
+.hero-copy b { color: var(--ink); font-weight: 800; }
+.band#compare h2 { max-width: 14ch; }
+.compare { width: 100%; margin-top: 3rem; border-collapse: separate; border-spacing: 0; text-align: left; table-layout: fixed; }
+.compare th, .compare td { padding: 1.35rem 1.5rem; vertical-align: top; border-top: 1px solid var(--line); }
+.compare thead th { border: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
+.compare tbody th { padding-left: 0; font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.compare td { color: var(--soft); }
+.compare tr > :last-child { background: var(--green); color: #fff; border-color: #2f5748; font-weight: 600; }
+.compare thead th:last-child { border-radius: 1.5rem 1.5rem 0 0; }
+.compare tbody tr:last-child td:last-child { border-radius: 0 0 1.5rem 1.5rem; }
+.verdict { margin-top: 2.25rem; max-width: 34ch; font-size: clamp(1.375rem, 2.2vw, 1.9rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; }
+.founder-band { padding-bottom: clamp(4.5rem, 9vw, 8rem); }
+.founder { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.founder-photo { background: #ffe2c4; border-radius: 2rem; overflow: clip; padding-top: 2.5rem; }
+.founder-photo img { width: 100%; height: auto; }
+.founder .lead { margin-top: 1.25rem; max-width: 38ch; }
+.founder-role { margin-block: 1.5rem; font-weight: 700; }
+
 /* Video */
 .film { position: relative; margin-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5rem); }
 .film video { display: block; width: 100%; height: auto; border-radius: clamp(1.1rem, 2.4vw, 2.25rem); background: var(--ink); }
@@ -369,6 +380,8 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
   .h4c { right: 2.5rem; }
 }
 @media (max-width: 60rem) {
+  .founder { grid-template-columns: 1fr; }
+  .founder-photo { max-width: 30rem; }
   .su { grid-template-columns: 1fr; }
   .su-main { min-height: 0; }
   .ticket { justify-self: start; }
@@ -379,11 +392,20 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
   .stage { height: 38rem; max-width: 40rem; width: 100%; margin-inline: auto; }
   .stage-pass, .stage-whatsapp { height: auto; padding-block: 1rem 4rem; }
   .extras, .promises { grid-template-columns: 1fr 1fr; }
-  .day-now, .earn, .occ { grid-template-columns: 1fr; align-items: start; }
-  .day-now { min-height: 27rem; align-content: start; }
+  .day-now, .earn,   .day-now { min-height: 27rem; align-content: start; }
   .plans, .faq { grid-template-columns: 1fr; }
 }
 @media (max-width: 47.5rem) {
+  .compare thead { display: none; }
+  .compare, .compare tbody { display: block; }
+  .compare { margin-top: 2rem; }
+  .compare tbody tr { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.6rem; }
+  .compare tbody th { grid-column: 1 / -1; padding: 0 0 0.6rem; border: 0; }
+  .compare td { padding: 0.9rem 1rem; border: 0; background: var(--bg); border-radius: 1rem 0 0 1rem; font-size: 1rem; }
+  .compare tbody tr td:last-child, .compare tbody tr:last-child td:last-child { border-radius: 0 1rem 1rem 0; }
+  .compare td::before { content: attr(data-for); display: block; margin-bottom: 0.25rem; font-weight: 800; color: var(--ink); }
+  .compare td:last-child::before { color: #fff; }
+  .founder .row .btn { width: 100%; }
   .top { padding: 0.875rem 1.125rem; }
   .top nav { display: none; }
   .hero { height: auto; max-height: none; padding: 0.5rem 1.125rem 0; display: flex; flex-direction: column; }

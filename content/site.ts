@@ -60,15 +60,21 @@ export const day: { time: string; title: string; text: string; card: [string, st
   { time: "10 pm", title: "You close and go home", text: "The day's bills are already added up. No calculator and no pile of slips.", card: ["Today", "All bills in one place"] },
 ];
 
-/** Occasions a cafe can sell for. Samples to copy, not forecasts. */
-export const occasions: { name: string; month: string; sell: string; message: string }[] = [
-  { name: "New Year", month: "January", sell: "A 10 coffee pass", message: "New year, same favourite table. Get 10 coffees on one pass." },
-  { name: "Valentine's Day", month: "February", sell: "A dinner for two gift card", message: "Sorted for the 14th? Send dinner for two in a minute." },
-  { name: "Holi", month: "March", sell: "Thandai and snack boxes, ordered ahead", message: "Holi boxes are open. Order by Thursday, pick up before the colours start." },
-  { name: "Friendship Day", month: "August", sell: "A treat a friend gift card", message: "Buy your best friend a coffee, even from another city." },
-  { name: "Diwali", month: "October or November", sell: "Gift cards and office hampers", message: "Diwali gifting for your team? Tell us how many and we will pack them." },
-  { name: "Christmas", month: "December", sell: "Plum cake pre-orders", message: "Plum cakes are baking. Reserve yours before they go." },
+/** A fair comparison. Other systems differ, so say "many" or "ask", never "none". Keep our column in step with `plans`. */
+export const compare: { what: string; pos: string; us: string }[] = [
+  { what: "Taking bills", pos: "Strong. It is what they do best.", us: "Being finished. Keep your POS until then." },
+  { what: "Guests ordering by QR", pos: "Many offer it. Ask if it costs extra.", us: "Works today, in every plan." },
+  { what: "Orders from your own page", pos: "Some offer it, often as an add-on.", us: "Works today, with no commission." },
+  { what: "Gift cards, passes and WhatsApp offers", pos: "It varies. Ask if they are separate plans.", us: "Together in one plan. Being finished." },
+  { what: "Reports, stock and other apps", pos: "Usually much more, today.", us: "Simpler, and being finished." },
+  { what: "Price", pos: "Ask for the yearly total with add-ons.", us: "₹499 to ₹1,999 a month, all shown below." },
 ];
+
+export const founder = {
+  name: "Sumit",
+  title: "Hi, I'm Sumit.",
+  text: ["I'm building CafeOS so that small cafes get what the big chains have, without paying a commission to get it.", "When you sign up, you hear from me. I'll set it up with you, and you'll have my number if anything goes wrong."],
+};
 
 /** Shown beside the plans. Must match content/legal.ts. */
 export const promises: { name: string; text: string }[] = [

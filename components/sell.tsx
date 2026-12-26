@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { day, occasions } from "@/content/site";
+import { day } from "@/content/site";
 import { kept, rupees, upfront } from "@/lib/logic";
 
 /** The sky follows the hour. "Play the day" runs through it once. */
@@ -68,26 +68,6 @@ export function Earnings() {
         <p>Commission you keep</p>
         <p className="big">{rupees(kept(v[2]))}</p>
         <small>An example, not a promise. Money collected in advance still has to be served as food and coffee. Commission is worked out at 25% of a ₹350 order.</small>
-      </div>
-    </div>
-  );
-}
-
-export function Occasions() {
-  const [at, setAt] = useState(4);
-  const o = occasions[at];
-  return (
-    <div className="wrap">
-      <h2>Always something to sell.</h2>
-      <div className="occ">
-        <div className="occ-list" role="group" aria-label="Occasion">
-          {occasions.map((x, i) => <button type="button" key={x.name} aria-pressed={i === at} onClick={() => setAt(i)}>{x.name}<small>{x.month}</small></button>)}
-        </div>
-        <div className="occ-card" aria-live="polite">
-          <small>What to sell for {o.name}</small>
-          <strong>{o.sell}</strong>
-          <p className="bubble" key={at}>{o.message}</p>
-        </div>
       </div>
     </div>
   );
