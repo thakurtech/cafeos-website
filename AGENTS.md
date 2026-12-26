@@ -12,6 +12,8 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Money maths, WhatsApp and payment links | `lib/logic.ts` |
 | Page order and hero | `app/page.tsx` |
 | The card visitors use in each feature block | `components/feature-cards.tsx` |
+| Cafe name that personalises the demos | `components/cafe.tsx` (`useCafe`, `CafeName`) |
+| Guest demo opened by the QR code | `app/table/`, `components/guest-table.tsx`, `components/order-menu.tsx` |
 | Day, earnings and occasions sections | `components/sell.tsx`, words in `content/site.ts` |
 | Sign up form | `components/sign-up.tsx` |
 | Photos (AI-generated people, transparent WebP) | `public/photos/` |
@@ -31,11 +33,14 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 4. This repo may be public. Never commit keys or passwords. Anything named `NEXT_PUBLIC_` is visible to visitors.
 5. Forms send nothing to a server. They open WhatsApp and the visitor presses send. If you add storage, update the privacy text in `content/legal.ts`.
 6. Put copy in `content/site.ts`, not in components, when it describes the product.
-7. Keep it usable on a 360px phone, by keyboard and with reduced motion.
+7. The typed cafe name stays in memory and after the `#` in the demo link. Never store it or send it to a server.
+8. Demos must say they are demos wherever they could look like real payment.
+9. Keep it usable on a 360px phone, by keyboard and with reduced motion.
 
 ## Design
 
 Very large tight headlines, cut-out photos, white floating cards and a lot of empty space. One typeface (Rethink Sans).
 Colours: pale grey-green, white, near-black, one orange for actions, one deep green. One feature per block, never behind tabs.
-Every feature block has one small thing to use. Cards that hold buttons never drift, because moving buttons are hard to tap.
+Every feature block has one small thing to use, and it should feel good: bills print, cards turn, passes get stamped.
+Motion answers a tap. The day section is the one place where the colours change, because the sky follows the hour. Cards that hold buttons never drift, because moving buttons are hard to tap.
 Write short, plain sentences in sentence case. Buttons say what happens.

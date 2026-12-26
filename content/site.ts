@@ -29,6 +29,15 @@ export const features: Feature[] = [
   { id: "bulk", name: "Office bulk orders", title: "Lunch for forty? Easy.", text: "Offices order ahead on one page and pay one bill. You cook knowing exactly how many." },
 ];
 
+/** Samples used by the demos. */
+export const sampleMenu = [{ name: "Cold coffee", price: 150 }, { name: "Masala chai", price: 60 }, { name: "Bun maska", price: 80 }];
+export const orderStages = ["The kitchen has it", "Being made", "Ready for you"];
+export const sampleBills: { name: string; price: number }[][] = [
+  [{ name: "Cold coffee", price: 150 }, { name: "Chilli cheese toast", price: 160 }],
+  [{ name: "Masala chai", price: 60 }, { name: "Bun maska", price: 80 }],
+  [{ name: "Cappuccino", price: 170 }, { name: "Banana bread", price: 140 }],
+];
+
 /** One working day, hour by hour. */
 export const day: { time: string; title: string; text: string; card: [string, string] }[] = [
   { time: "8:30 am", title: "Regulars walk past the queue", text: "They show their coffee pass, you tap once and hand over the cup.", card: ["Aditi's pass", "Coffee 8 of 10"] },

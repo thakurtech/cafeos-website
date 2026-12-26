@@ -1,27 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { day, occasions } from "@/content/site";
 import { kept, rupees, upfront } from "@/lib/logic";
 
+/** The sky follows the hour. "Play the day" runs through it once. */
 export function Day() {
   const [at, setAt] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const now = day[at];
+  const times = useRef<HTMLDivElement>(null);
+  useEffect(() => { // keep the chosen hour in view in the sideways list, without moving the page
+    const list = times.current, on = list?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (list && on && at) list.scrollTo({ left: on.offsetLeft - list.offsetLeft - (list.clientWidth - on.offsetWidth) / 2, behavior: "smooth" });
+  }, [at]);
+  const last = day.length - 1;
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => (at === last ? setPlaying(false) : setAt(at + 1)), 2600);
+    return () => clearTimeout(t);
+  }, [playing, at, last]);
   return (
-    <div className="wrap">
-      <h2>One day with CafeOS.</h2>
-      <div className="day-times" role="group" aria-label="Time of day">
-        {day.map((d, i) => <button type="button" key={d.time} aria-pressed={i === at} onClick={() => setAt(i)}>{d.time}</button>)}
-      </div>
-      <div className="day-now" aria-live="polite">
-        <div>
-          <p className="time">{now.time}</p>
-          <h3>{now.title}</h3>
-          <p className="lead">{now.text}</p>
+    <section className="band sky" data-hour={at}>
+      <i className="sun" aria-hidden="true" />
+      <div className="wrap">
+        <h2>One day with CafeOS.</h2>
+        <div className="day-times" ref={times} role="group" aria-label="Time of day">
+          <button type="button" className="play" onClick={() => { if (!playing && at === last) setAt(0); setPlaying(!playing); }}>{playing ? "Pause" : "Play the day"}</button>
+          {day.map((d, i) => <button type="button" key={d.time} aria-pressed={i === at} onClick={() => { setPlaying(false); setAt(i); }}>{d.time}</button>)}
         </div>
-        <div className="card" key={at}><small>{now.card[0]}</small><strong>{now.card[1]}</strong></div>
+        <div className="day-now" aria-live="polite">
+          <div>
+            <p className="time">{now.time}</p>
+            <h3>{now.title}</h3>
+            <p className="lead">{now.text}</p>
+          </div>
+          <div className="card" key={at}><small>{now.card[0]}</small><strong>{now.card[1]}</strong></div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 

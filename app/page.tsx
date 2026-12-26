@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { CafeName, CafeProvider, HeroTitle, NameInput } from "@/components/cafe";
 import { ContactBar } from "@/components/contact-bar";
 import { Day, Earnings, Occasions } from "@/components/sell";
+import { Drag } from "@/components/drag";
 import { FeatureCards } from "@/components/feature-cards";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -10,20 +12,21 @@ import { planAction, rupees, whatsapp } from "@/lib/logic";
 
 export default function Home() {
   return (
-    <>
+    <CafeProvider>
       <Header />
       <main id="main">
         <section className="hero">
-          <h1>Your cafe.<br />Your customers.</h1>
+          <HeroTitle />
           <div className="hero-stage">
             <img className="owner" src="/photos/owner.webp" width={603} height={1017} alt="A cafe owner in an apron holding a coffee and her phone" fetchPriority="high" />
-            <div className="card float h1c"><small>Table 4 ordered by QR</small><strong>₹410 paid</strong></div>
-            <div className="card float h2c hot"><small>Diwali gift card</small><strong>₹500</strong></div>
-            <div className="card float h3c"><small>WhatsApp to Kabir</small><p className="bubble">We miss you! Your next coffee is on us.</p></div>
-            <div className="card float h4c"><small>Aditi&rsquo;s monthly coffee pass</small><strong>7 of 10 used</strong><Cups used={7} /></div>
+            <Drag className="h1c"><small>Table 4 ordered by QR</small><strong>₹410 paid</strong></Drag>
+            <Drag className="h2c hot"><small><CafeName or="Diwali" /> gift card</small><strong>₹500</strong></Drag>
+            <Drag className="h3c"><small><CafeName or="WhatsApp" /> to Kabir</small><p className="bubble">We miss you! Your next coffee is on us.</p></Drag>
+            <Drag className="h4c"><small>Aditi&rsquo;s monthly coffee pass</small><strong>7 of 10 used</strong><Cups used={7} /></Drag>
           </div>
           <div className="hero-copy">
             <p>Billing, QR ordering, gift cards and WhatsApp offers in one system, set up for your cafe.</p>
+            <NameInput />
             <div className="row">
               <a className="btn" href="#signup">Get CafeOS</a>
               <a className="btn line" href={whatsapp("Hi CafeOS, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp us</a>
@@ -46,7 +49,7 @@ export default function Home() {
           ))}
         </div>
 
-        <section className="band green"><Day /></section>
+        <Day />
         <section className="band white"><Earnings /></section>
         <section className="band"><Occasions /></section>
 
@@ -96,7 +99,7 @@ export default function Home() {
         <section className="band green" id="signup">
           <div className="wrap signup">
             <div>
-              <h2>Get it for your cafe.</h2>
+              <h2>Get it for <CafeName or="your cafe" />.</h2>
               <p className="lead">Leave your details and we&rsquo;ll show you CafeOS with your own menu.</p>
               <p className="lead"><a href={`tel:+${site.phone}`}>Or call {site.phoneDisplay}</a></p>
             </div>
@@ -115,7 +118,7 @@ export default function Home() {
       </main>
       <Footer />
       <ContactBar />
-    </>
+    </CafeProvider>
   );
 }
 
