@@ -11,13 +11,14 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Privacy, terms and refunds pages | `content/legal.ts` |
 | Money maths, WhatsApp and payment links | `lib/logic.ts` |
 | Page order and hero | `app/page.tsx` |
+| "Follow one order", the scene that moves as you scroll | `components/trip.tsx`, words in `trip` in `content/site.ts`, food photos in `public/food/` (AI-made) |
 | The card visitors use in each feature block | `components/feature-cards.tsx` |
 | Guest demo opened by the QR code | `app/table/`, `components/guest-table.tsx`, `components/order-menu.tsx` |
 | Day and earnings sections | `components/sell.tsx`, words in `content/site.ts` |
 | Comparison and founder sections | `compare` and `founder` in `content/site.ts`, layout in `app/page.tsx` |
 | Sign up (questions in `content/site.ts`) | `components/sign-up.tsx`, page `app/start/`, fields in `public/__forms.html` |
 | Google button in the sign up | `components/google-fill.tsx` |
-| Video | `components/film.tsx`, `public/video/` |
+| Video | `components/film.tsx`. `public/video/ad.mp4` is the film, `ad-loop.mp4` its silent preview, `ad.vtt` the captions. `cafeos.mp4` is the old explainer, kept because its link was shared |
 | Photos (transparent WebP; AI-generated people except `founder.webp`, a real photo: do not alter the face) | `public/photos/` |
 | Colours, type, layout | `app/globals.css` (tokens at the top) |
 | Tests | `tests/logic.test.ts` |
@@ -43,7 +44,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 ## Design
 
 Very large tight headlines, cut-out photos, white floating cards and a lot of empty space. One typeface (Rethink Sans).
-Colours: pale grey-green, white, near-black, one orange for actions, one deep green. One feature per block, never behind tabs.
+Colours: pale grey-green, white, near-black, one orange for actions, one deep green. One feature per block, never behind tabs, and only features that work today.
 Every feature block has one small thing to use, and it should feel good: bills print, cards turn, passes get stamped.
-Motion answers a tap. The day section is the one place where the colours change, because the sky follows the hour. Cards that hold buttons never drift, because moving buttons are hard to tap.
+Motion answers a tap. The one exception is "Follow one order": it moves with the scroll, its four buttons do the same thing, and it swaps without movement when someone asks for less motion. Keep it the only scene of its kind. The hero cards land once. The day section is the one place where the colours change, because the sky follows the hour. Cards that hold buttons never drift, because moving buttons are hard to tap.
 Write short, plain sentences in sentence case. Buttons say what happens.

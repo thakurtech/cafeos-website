@@ -54,7 +54,7 @@ export function Earnings() {
     <div className="wrap earn">
       <div>
         <h2>What could it bring in?</h2>
-        <p className="lead">Set numbers that feel realistic for your cafe.</p>
+        <p className="lead">Swiggy and Zomato find you new people. Your regulars can order from you. Set numbers that feel realistic.</p>
         {sliders.map((s, i) => (
           <label className="slide" key={s.label}>
             <span>{s.label}</span><strong>{v[i]}</strong>

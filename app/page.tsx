@@ -7,7 +7,8 @@ import { Film } from "@/components/film";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
-import { FREE_MONTHS, compare, extras, features, founder, promises, questions, steps } from "@/content/site";
+import { FREE_MONTHS, compare, extras, features, founder, promises, questions, steps, verdict } from "@/content/site";
+import { Trip } from "@/components/trip";
 import { Plans } from "@/components/plans";
 import { whatsapp } from "@/lib/logic";
 
@@ -29,14 +30,16 @@ export default function Home() {
             <p><b>The billing and ordering system for cafes.</b> With gift cards, coffee passes and WhatsApp offers that bring guests back.</p>
             <div className="row">
               <a className="btn" href="/start">Get CafeOS</a>
-              <a className="btn line" href="#video">Watch the video</a>
+              <a className="btn line" href="/table" target="_blank" rel="noopener">Order as a guest</a>
             </div>
           </div>
         </section>
 
+        <Trip />
+
         <Film />
 
-        <div id="features">
+        <div className="feats">
           {features.map((f) => (
             <section className={`feat feat-${f.id}`} key={f.id} aria-labelledby={`t-${f.id}`}>
               <div className="wrap feat-in">
@@ -70,7 +73,7 @@ export default function Home() {
               <thead><tr><th scope="col"><span className="sr">What you need</span></th><th scope="col">A usual POS</th><th scope="col">CafeOS</th></tr></thead>
               <tbody>{compare.map((c) => <tr key={c.what}><th scope="row">{c.what}</th><td data-for="A usual POS">{c.pos}</td><td data-for="CafeOS">{c.us}</td></tr>)}</tbody>
             </table>
-            <p className="verdict">Only need billing? A usual POS may suit you better today. Want guests to order, gift and come back? That is what we build for.</p>
+            <p className="verdict">{verdict}</p>
           </div>
         </section>
 

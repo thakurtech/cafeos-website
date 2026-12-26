@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { renderSVG } from "uqr";
-import { sampleBills, type FeatureId } from "@/content/site";
+import { type FeatureId } from "@/content/site";
 import { kept, rupees } from "@/lib/logic";
-import { OrderMenu } from "./order-menu";
 
 /* Each feature has a photo and one small card that visitors can use. Names and numbers are samples. */
 
@@ -18,67 +16,6 @@ function Pick<T extends string>({ label, options, value, set }: { label: string;
 
 function Photo({ name, w, h, alt }: { name: string; w: number; h: number; alt: string }) {
   return <img className="photo" src={`/photos/${name}.webp`} width={w} height={h} alt={alt} loading="lazy" />;
-}
-
-function Billing() {
-  const [step, setStep] = useState(0);
-  const [bill, setBill] = useState(0);
-  const items = sampleBills[bill % sampleBills.length];
-  const total = rupees(items.reduce((s, i) => s + i.price, 0));
-  const no = 24 + bill;
-  return (
-    <>
-      <Photo name="barista" w={592} h={1017} alt="A barista handing over a toast and a coffee" />
-      <div className={step ? "card main printed" : "card main"} key={bill}>
-        {step ? <p className="bill-top"><strong>Your cafe</strong><small>Bill {no}</small></p> : <small>Counter bill</small>}
-        <ul className="lines">{items.map((i) => <li key={i.name}>{i.name}<b>{rupees(i.price)}</b></li>)}</ul>
-        {step ? <p className="bill-total">Paid<b>{total}</b></p> : <button type="button" className="go" onClick={() => setStep(1)}>Charge {total}</button>}
-      </div>
-      <div className="card side" role="status">
-        <small>Kitchen</small>
-        <strong className={step ? "drop" : ""} key={step}>{step === 0 ? "No new orders" : step === 1 ? `New: order ${no}` : `Order ${no} is ready`}</strong>
-        {step === 1 && <button type="button" className="mini" onClick={() => setStep(2)}>Mark ready</button>}
-        {step === 2 && <button type="button" className="mini" onClick={() => { setBill(bill + 1); setStep(0); }}>Next bill</button>}
-      </div>
-    </>
-  );
-}
-
-function Qr() {
-  const [origin, setOrigin] = useState("");
-  useEffect(() => setOrigin(location.origin), []);
-  const link = `${origin}/table`;
-  return (
-    <>
-      <Photo name="guest" w={757} h={1010} alt="A guest scanning the code on his table" />
-      <div className="card main"><OrderMenu /></div>
-      <div className="card side qr">
-        <strong>Scan me with your phone</strong>
-        {origin && <div className="qr-code" role="img" aria-label="QR code that opens the guest demo" dangerouslySetInnerHTML={{ __html: renderSVG(link, { border: 0 }) }} />}
-        <a href={link} target="_blank" rel="noopener">Open as a guest</a>
-      </div>
-    </>
-  );
-}
-
-function Online() {
-  const [orders, setOrders] = useState(60);
-  return (
-    <>
-      <Photo name="takeaway" w={728} h={993} alt="A takeaway bag with a croissant, an iced coffee and a hot cup" />
-      <div className="card main">
-        <label className="slide">
-          <small>Orders a month that come direct</small>
-          <strong>{orders}</strong>
-          <input type="range" min={10} max={300} step={10} value={orders} style={{ "--fill": `${((orders - 10) / 290) * 100}%` } as CSSProperties} onChange={(e) => setOrders(Number(e.target.value))} />
-        </label>
-        <small>Commission you keep</small>
-        <p className="big" aria-live="polite">{rupees(kept(orders))}</p>
-        <small>At ₹350 an order and 25% commission, before delivery and payment fees</small>
-      </div>
-      <div className="card side float"><small>Pickup from your page</small><strong>₹460 paid</strong></div>
-    </>
-  );
 }
 
 const occasions = ["Diwali", "Birthday", "New Year"] as const;
@@ -158,25 +95,7 @@ function Whatsapp() {
   );
 }
 
-function Bulk() {
-  const [meals, setMeals] = useState(40);
-  return (
-    <>
-      <Photo name="lunch" w={1001} h={754} alt="Stacked lunch boxes beside a tray of coffees" />
-      <div className="card main">
-        <label className="slide">
-          <small>Friday, 1 pm, office lunch</small>
-          <strong>{meals} meals</strong>
-          <input type="range" min={10} max={150} step={5} value={meals} style={{ "--fill": `${((meals - 10) / 140) * 100}%` } as CSSProperties} onChange={(e) => setMeals(Number(e.target.value))} />
-        </label>
-        <small>One bill, at ₹120 a meal</small>
-        <p className="big" aria-live="polite">{rupees(meals * 120)}</p>
-      </div>
-    </>
-  );
-}
-
-const views: Record<FeatureId, () => ReactNode> = { billing: Billing, qr: Qr, online: Online, gift: Gift, pass: Pass, whatsapp: Whatsapp, bulk: Bulk };
+const views: Record<FeatureId, () => ReactNode> = { gift: Gift, pass: Pass, whatsapp: Whatsapp };
 
 export function FeatureCards({ id }: { id: FeatureId }) {
   const View = views[id];

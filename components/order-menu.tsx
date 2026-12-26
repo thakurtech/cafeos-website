@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { orderStages, sampleMenu } from "@/content/site";
 import { rupees } from "@/lib/logic";
 
-/** The guest's side of QR ordering. Used in the feature block and on /table. Nothing is charged or sent. */
+/** The guest's side of QR ordering. Used on /table. Nothing is charged or sent. */
 export function OrderMenu({ cafe }: { cafe?: string }) {
   const [n, setN] = useState<number[]>(sampleMenu.map((_, i) => (i ? 0 : 1)));
   const [paid, setPaid] = useState(0);
@@ -35,6 +35,7 @@ export function OrderMenu({ cafe }: { cafe?: string }) {
           <ul className="lines">
             {sampleMenu.map((d, i) => (
               <li key={d.name}>
+                <img src={d.photo} width={360} height={360} alt="" />
                 <span>{d.name}<small>{rupees(d.price)}</small></span>
                 <span className="step">
                   <button type="button" aria-label={`Less ${d.name}`} disabled={!n[i]} onClick={() => add(i, -1)}>−</button>

@@ -15,28 +15,27 @@ export const site = {
 /** "ready" = works end to end in the product today. "building" = we agree a date with the cafe before it pays. */
 export type Status = "ready" | "building";
 
-export type FeatureId = "billing" | "qr" | "online" | "gift" | "pass" | "whatsapp" | "bulk";
+export type FeatureId = "gift" | "pass" | "whatsapp";
 export type Feature = { id: FeatureId; name: string; title: string; text: string };
+
+/** One order, followed from the table and back again. The scene is in components/trip.tsx. */
+export const trip: { short: string; title: string; text: string }[] = [
+  { short: "Order", title: "A guest orders from the table.", text: "One scan opens your menu. No app and no waiting." },
+  { short: "Kitchen", title: "The kitchen already has it.", text: "It reaches the kitchen screen by itself. Nobody shouts, and nothing gets lost." },
+  { short: "Bill", title: "They pay. The bill is done.", text: "UPI, cash or card, with GST worked out and the day's total already added up." },
+  { short: "Return", title: "And they come back.", text: "Their stamps and their usual are on their phone, in your cafe's own app." },
+];
 
 /** The big feature blocks, in page order. Their cards are in components/feature-cards.tsx. */
 export const features: Feature[] = [
-  { id: "billing", name: "Billing and kitchen", title: "Bill it. The kitchen has it.", text: "Take the order once. The bill, the kitchen and your records all get it, so nothing is shouted, lost or typed twice." },
-  { id: "qr", name: "QR ordering", title: "Guests order from the table.", text: "They scan, pick and pay on their own phone. No app to install and no waiting for a menu or the bill." },
-  { id: "online", name: "Your own online ordering", title: "Fewer orders lost to commission.", text: "Swiggy and Zomato find you new people. Give the ones who already know you a page of your own to order from." },
   { id: "gift", name: "Gift cards", title: "Sell Diwali before Diwali.", text: "Guests buy a gift card today and someone new walks in to spend it. You get paid first." },
   { id: "pass", name: "Subscriptions", title: "Regulars who pay upfront.", text: "Sell a monthly coffee or lunch pass. You know what is coming in before the month begins." },
   { id: "whatsapp", name: "WhatsApp marketing", title: "Bring them back.", text: "Send the right offer to guests who agreed to hear from you, on the app they already open all day." },
-  { id: "bulk", name: "Office bulk orders", title: "Lunch for forty? Easy.", text: "Offices order ahead on one page and pay one bill. You cook knowing exactly how many." },
 ];
 
 /** Samples used by the demos. */
-export const sampleMenu = [{ name: "Cold coffee", price: 150 }, { name: "Masala chai", price: 60 }, { name: "Bun maska", price: 80 }];
+export const sampleMenu = [{ name: "Cold coffee", price: 150, photo: "/food/cold.webp" }, { name: "Masala chai", price: 60, photo: "/food/chai.webp" }, { name: "Bun maska", price: 80, photo: "/food/bun.webp" }];
 export const orderStages = ["The kitchen has it", "Being made", "Ready for you"];
-export const sampleBills: { name: string; price: number }[][] = [
-  [{ name: "Cold coffee", price: 150 }, { name: "Chilli cheese toast", price: 160 }],
-  [{ name: "Masala chai", price: 60 }, { name: "Bun maska", price: 80 }],
-  [{ name: "Cappuccino", price: 170 }, { name: "Banana bread", price: 140 }],
-];
 
 /** The sign up: one question at a time. */
 export const signUpSteps: { title: string; text: string }[] = [
@@ -53,7 +52,7 @@ export const replyTime = "within 1 working day";
 /** One working day, hour by hour. */
 export const day: { time: string; title: string; text: string; card: [string, string] }[] = [
   { time: "8:30 am", title: "Regulars walk past the queue", text: "They show their coffee pass, you tap once and hand over the cup.", card: ["Aditi's pass", "Coffee 8 of 10"] },
-  { time: "11 am", title: "An office orders lunch", text: "Forty meals for Friday, on one bill, before you have bought the vegetables.", card: ["Office order", "40 meals, ₹4,800"] },
+  { time: "11 am", title: "Someone orders ahead", text: "They pick a time on your own page, and it's ready when they walk in.", card: ["Pickup at 11:30", "₹460 paid"] },
   { time: "1:30 pm", title: "Full house, calm kitchen", text: "Tables order from their phones and the kitchen works from one list.", card: ["Kitchen", "6 orders in line"] },
   { time: "4 pm", title: "The quiet hour fills up", text: "One WhatsApp offer goes to guests who have not visited in a while.", card: ["Sent on WhatsApp", "Cold coffee, ₹50 off till 6"] },
   { time: "7 pm", title: "Someone buys a birthday gift", text: "They pick a gift card on your page. You are paid today, and a new guest visits later.", card: ["Gift card sold", "₹1,000"] },
@@ -62,13 +61,14 @@ export const day: { time: string; title: string; text: string; card: [string, st
 
 /** A fair comparison. Other systems differ, so say "many" or "ask", never "none". Keep our column in step with `plans`. */
 export const compare: { what: string; pos: string; us: string }[] = [
-  { what: "Taking bills", pos: "Strong. It is what they do best.", us: "Being finished. Keep your POS until then." },
+  { what: "Taking bills", pos: "Strong. It is what they do best.", us: "Works today, even when the internet drops." },
   { what: "Guests ordering by QR", pos: "Many offer it. Ask if it costs extra.", us: "Works today, in every plan." },
   { what: "Orders from your own page", pos: "Some offer it, often as an add-on.", us: "Works today, with no commission." },
-  { what: "Gift cards, passes and WhatsApp offers", pos: "It varies. Ask if they are separate plans.", us: "Together in one plan. Being finished." },
-  { what: "Reports, stock and other apps", pos: "Usually much more, today.", us: "Simpler, and being finished." },
+  { what: "Bringing guests back", pos: "It varies. Ask if it is a separate plan.", us: "Your own app, members, gift cards, passes and WhatsApp offers, together in Growth." },
+  { what: "Stock and more than one outlet", pos: "Often available today.", us: "Being finished. We agree a date first." },
   { what: "Price", pos: "Ask for the yearly total with add-ons.", us: "₹499 to ₹1,999 a month, or less by the year. All shown below." },
 ];
+export const verdict = "Need stock or many outlets today? A usual POS may suit you better for now. Want guests to order, gift and come back? That is what we build for.";
 
 export const founder = {
   name: "Sumit",
@@ -86,16 +86,17 @@ export const promises: { name: string; text: string }[] = [
 
 export const extras: { name: string; text: string }[] = [
   { name: "Your own website and app", text: "Guests keep your cafe on their phone, with your name and your icon." },
+  { name: "Order ahead", text: "Regulars order on your own page and collect at a time they choose. No commission." },
+  { name: "Order together", text: "Friends at a table each choose on their own phone. It goes out as one." },
+  { name: "Speak the order", text: "Say two cappuccinos and a bun maska. Check it, then bill it." },
+  { name: "Works without internet", text: "The counter keeps billing and catches up when you're back online." },
   { name: "Members", text: "Know their birthday and their favourite, and give them a reason to return." },
+  { name: "Events", text: "Sell seats for a tasting or a music night, and check guests in at the door." },
   { name: "Google review requests", text: "Ask every guest for a review, right after a good visit is over." },
-  { name: "Menu changes", text: "Update a price or mark an item sold out everywhere at once." },
-  { name: "Customer list", text: "See who visits, how often and who has stopped coming." },
   { name: "What you really keep", text: "Sales, less ingredients, rent and wages, worked out every day." },
   { name: "Khata", text: "Let regulars pay later, up to a limit you set." },
-  { name: "Stock", text: "Know what is running low before you run out." },
-  { name: "Reports", text: "Check the day's sales from wherever you are." },
   { name: "Staff access", text: "Each person sees only the screens they need." },
-  { name: "More than one outlet", text: "Compare all your cafes in one place." },
+  { name: "Simple to start", text: "Begin with bills and orders. Switch on the rest when you want it." },
 ];
 
 export const steps: { name: string; text: string }[] = [
