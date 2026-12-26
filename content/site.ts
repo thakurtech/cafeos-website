@@ -90,6 +90,8 @@ export const extras: { name: string; text: string }[] = [
   { name: "Google review requests", text: "Ask every guest for a review, right after a good visit is over." },
   { name: "Menu changes", text: "Update a price or mark an item sold out everywhere at once." },
   { name: "Customer list", text: "See who visits, how often and who has stopped coming." },
+  { name: "What you really keep", text: "Sales, less ingredients, rent and wages, worked out every day." },
+  { name: "Khata", text: "Let regulars pay later, up to a limit you set." },
   { name: "Stock", text: "Know what is running low before you run out." },
   { name: "Reports", text: "Check the day's sales from wherever you are." },
   { name: "Staff access", text: "Each person sees only the screens they need." },
