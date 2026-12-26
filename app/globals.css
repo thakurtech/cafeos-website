@@ -392,7 +392,8 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
   .stage { height: 38rem; max-width: 40rem; width: 100%; margin-inline: auto; }
   .stage-pass, .stage-whatsapp { height: auto; padding-block: 1rem 4rem; }
   .extras, .promises { grid-template-columns: 1fr 1fr; }
-  .day-now, .earn,   .day-now { min-height: 27rem; align-content: start; }
+  .day-now, .earn { grid-template-columns: 1fr; align-items: start; }
+  .day-now { min-height: 27rem; align-content: start; }
   .plans, .faq { grid-template-columns: 1fr; }
 }
 @media (max-width: 47.5rem) {
