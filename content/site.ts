@@ -124,8 +124,8 @@ export const plans: Plan[] = [
     id: "growth", name: "Growth", price: 999, forWhom: "Bring guests back", payLinks: { yearly: process.env.NEXT_PUBLIC_PAY_GROWTH_YEARLY, monthly: process.env.NEXT_PUBLIC_PAY_GROWTH_MONTHLY },
     includes: [
       { name: "Everything in Starter", status: "ready" },
-      { name: "Gift cards", status: "building" },
-      { name: "Coffee and lunch passes", status: "building" },
+      { name: "Gift cards", status: "ready" },
+      { name: "Coffee and lunch passes", status: "ready" },
       { name: "WhatsApp marketing", status: "building" },
       { name: "Members, stamps and birthday treats", status: "ready" },
       { name: "Google review requests", status: "ready" },
@@ -144,7 +144,7 @@ export const plans: Plan[] = [
 ];
 
 export const questions: { q: string; a: string }[] = [
-  { q: "Is everything ready today?", a: "Ordering, billing, the kitchen screen, reports, staff access, membership and review requests work today. Gift cards, passes, WhatsApp marketing, office orders, stock and more than one outlet are being finished. We give you a date for each one you need before you pay anything." },
+  { q: "Is everything ready today?", a: "Ordering, billing, the kitchen screen, reports, staff access, membership, gift cards, passes and review requests work today. WhatsApp marketing, office orders, stock and more than one outlet are being finished. We give you a date for each one you need before you pay anything." },
   { q: "Can it replace my current POS?", a: "Yes, for billing, day closing and kitchen slips. Stock isn't ready yet. Run CafeOS beside your current POS first, then switch when you are comfortable." },
   { q: "Do you take a commission?", a: "No. You pay for your plan and nothing per order. Your payment company charges its own fee when a guest pays online." },
   { q: "Should I leave Swiggy and Zomato?", a: "No. Keep them for finding new guests, and move your regulars to your own page." },
