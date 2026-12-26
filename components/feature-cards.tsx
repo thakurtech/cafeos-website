@@ -3,8 +3,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { renderSVG } from "uqr";
 import { sampleBills, type FeatureId } from "@/content/site";
-import { kept, rupees, tableLink } from "@/lib/logic";
-import { useCafe } from "./cafe";
+import { kept, rupees } from "@/lib/logic";
 import { OrderMenu } from "./order-menu";
 
 /* Each feature has a photo and one small card that visitors can use. Names and numbers are samples. */
@@ -22,7 +21,6 @@ function Photo({ name, w, h, alt }: { name: string; w: number; h: number; alt: s
 }
 
 function Billing() {
-  const { name } = useCafe();
   const [step, setStep] = useState(0);
   const [bill, setBill] = useState(0);
   const items = sampleBills[bill % sampleBills.length];
@@ -32,7 +30,7 @@ function Billing() {
     <>
       <Photo name="barista" w={592} h={1017} alt="A barista handing over a toast and a coffee" />
       <div className={step ? "card main printed" : "card main"} key={bill}>
-        {step ? <p className="bill-top"><strong>{name || "Your cafe"}</strong><small>Bill {no}</small></p> : <small>Counter bill</small>}
+        {step ? <p className="bill-top"><strong>Your cafe</strong><small>Bill {no}</small></p> : <small>Counter bill</small>}
         <ul className="lines">{items.map((i) => <li key={i.name}>{i.name}<b>{rupees(i.price)}</b></li>)}</ul>
         {step ? <p className="bill-total">Paid<b>{total}</b></p> : <button type="button" className="go" onClick={() => setStep(1)}>Charge {total}</button>}
       </div>
@@ -47,10 +45,9 @@ function Billing() {
 }
 
 function Qr() {
-  const { name } = useCafe();
   const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(location.origin), []);
-  const link = tableLink(origin, name);
+  const link = `${origin}/table`;
   return (
     <>
       <Photo name="guest" w={757} h={1010} alt="A guest scanning the code on his table" />
@@ -90,7 +87,6 @@ const amounts = ["₹500", "₹1,000", "₹2,000"] as const;
 const wishes: Record<(typeof occasions)[number], string> = { Diwali: "Happy Diwali", Birthday: "Happy birthday", "New Year": "Happy New Year" };
 
 function Gift() {
-  const { name } = useCafe();
   const [occasion, setOccasion] = useState<(typeof occasions)[number]>("Diwali");
   const [amount, setAmount] = useState<(typeof amounts)[number]>("₹500");
   const [to, setTo] = useState("Meher");
@@ -104,20 +100,19 @@ function Gift() {
         <label className="to">Who is it for?<input value={to} maxLength={16} autoComplete="off" onChange={(e) => { setTo(e.target.value); setBack(true); }} /></label>
       </div>
       <button type="button" className={`side flip ${back ? "turned" : ""}`} data-occasion={occasion} aria-pressed={back} onClick={() => setBack(!back)}>
-        <span className="face" aria-hidden={back}><small>{name || "Your cafe"}</small><strong>{amount}</strong><small>Tap to turn over</small></span>
-        <span className="face rear" aria-hidden={!back}><strong>{wishes[occasion]}{to.trim() && `, ${to.trim()}`}!</strong><small>{amount} to spend at {name || "your cafe"}</small></span>
+        <span className="face" aria-hidden={back}><small>Your cafe</small><strong>{amount}</strong><small>Tap to turn over</small></span>
+        <span className="face rear" aria-hidden={!back}><strong>{wishes[occasion]}{to.trim() && `, ${to.trim()}`}!</strong><small>{amount} to spend at your cafe</small></span>
       </button>
     </>
   );
 }
 
 function Pass() {
-  const { name } = useCafe();
   const [used, setUsed] = useState(7);
   const full = used === 10;
   return (
     <div className="pass">
-      <small>Aditi&rsquo;s coffee pass at {name || "your cafe"}</small>
+      <small>Aditi&rsquo;s coffee pass at your cafe</small>
       <p className="big" aria-live="polite" key={used}>{full ? "All used" : `${10 - used} left`}</p>
       <div className="stamps" aria-hidden="true">
         {Array.from({ length: 10 }, (_, i) => (
@@ -139,7 +134,6 @@ const messages: Record<(typeof groups)[number], [string, string, string]> = {
 };
 
 function Whatsapp() {
-  const { name: cafe } = useCafe();
   const [who, setWho] = useState<(typeof groups)[number]>("Gone quiet");
   const [step, setStep] = useState(0); // 0 draft, 1 sent, 2 typing, 3 replied
   const [name, text, reply] = messages[who];
@@ -154,7 +148,7 @@ function Whatsapp() {
     <div className="chat">
       <div className="chat-pick"><Pick label="Send to" options={groups} value={who} set={choose} /></div>
       <div className="thread" aria-live="polite">
-        <small>{cafe || "Your cafe"} to {name}</small>
+        <small>Your cafe to {name}</small>
         <p className={step ? "bubble sent" : "bubble"} key={who}>{text}</p>
         {step === 2 && <p className="bubble reply typing"><span className="sr">{name} is typing</span><i /><i /><i /></p>}
         {step === 3 && <p className="bubble reply">{reply}</p>}

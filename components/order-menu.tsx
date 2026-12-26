@@ -3,11 +3,9 @@
 import { useEffect, useState } from "react";
 import { orderStages, sampleMenu } from "@/content/site";
 import { rupees } from "@/lib/logic";
-import { useCafe } from "./cafe";
 
 /** The guest's side of QR ordering. Used in the feature block and on /table. Nothing is charged or sent. */
 export function OrderMenu({ cafe }: { cafe?: string }) {
-  const { name } = useCafe();
   const [n, setN] = useState<number[]>(sampleMenu.map((_, i) => (i ? 0 : 1)));
   const [paid, setPaid] = useState(0);
   const [stage, setStage] = useState(0);
@@ -25,7 +23,7 @@ export function OrderMenu({ cafe }: { cafe?: string }) {
 
   return (
     <div className="order">
-      <p className="order-top"><strong>{cafe || name || "Your cafe"}</strong><small>Table 4</small></p>
+      <p className="order-top"><strong>{cafe || "Your cafe"}</strong><small>Table 4</small></p>
       {paid ? (
         <div className="track">
           <Cup level={(stage + 1) / orderStages.length} ready={stage === last} />

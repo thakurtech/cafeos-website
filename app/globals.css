@@ -233,12 +233,6 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
 /* Things that answer a touch */
 .btn, .go, .mini, .pick button, .step button, .day-times button { transition: scale 0.15s, background-color 0.2s; }
 :is(.btn, .go, .mini, .pick button, .step button, .day-times button):active:enabled, .btn:active { scale: 0.95; }
-h1 span { display: block; }
-.h1-name { font-size: calc(1em * var(--fit)); white-space: nowrap; }
-.name-input { display: block; margin-bottom: 0.75rem; }
-.name-input span { display: block; font-weight: 700; margin-bottom: 0.45rem; }
-.name-input input { width: 100%; min-height: 3.25rem; padding: 0 1.35rem; border: 2px solid var(--ink); border-radius: 99px; background: #fff; font-weight: 600; }
-input::placeholder { color: #69736d; opacity: 1; }
 .drag { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: translate 0.6s cubic-bezier(0.2, 1.7, 0.4, 1), rotate 0.6s cubic-bezier(0.2, 1.7, 0.4, 1); }
 .held { cursor: grabbing; transition: none; animation-play-state: paused; z-index: 3; }
 

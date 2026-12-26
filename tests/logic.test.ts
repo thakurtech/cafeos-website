@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cleanName, fitTitle, kept, planAction, tableLink, upfront, whatsapp } from "../lib/logic.ts";
+import { cleanName, kept, planAction, upfront, whatsapp } from "../lib/logic.ts";
 import { plans, site } from "../content/site.ts";
 
 test("money collected in advance", () => assert.equal(upfront(20, 15), 24985));
@@ -18,12 +18,7 @@ test("a plan takes payment only when everything in it is ready", () => {
   assert.equal(planAction({ ...plan, includes: [{ name: "QR ordering", status: "ready" }] }).href, "https://rzp.io/x");
 });
 
-test("a typed cafe name is tidied, fitted and kept out of server requests", () => {
+test("the cafe name in a demo link is tidied", () => {
   assert.equal(cleanName("  Blue \n Cup  "), "Blue Cup");
   assert.equal(cleanName("x".repeat(60)).length, 24);
-  assert.equal(fitTitle(""), 1);
-  assert.ok(fitTitle("The Corner Coffee House") < 0.6);
-  const url = new URL(tableLink("https://a.in", "Chai & Co"));
-  assert.equal(url.pathname + url.search, "/table");
-  assert.equal(decodeURIComponent(url.hash.slice(1)), "Chai & Co");
 });

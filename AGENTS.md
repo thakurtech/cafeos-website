@@ -12,7 +12,6 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Money maths, WhatsApp and payment links | `lib/logic.ts` |
 | Page order and hero | `app/page.tsx` |
 | The card visitors use in each feature block | `components/feature-cards.tsx` |
-| Cafe name that personalises the demos | `components/cafe.tsx` (`useCafe`, `CafeName`) |
 | Guest demo opened by the QR code | `app/table/`, `components/guest-table.tsx`, `components/order-menu.tsx` |
 | Day, earnings and occasions sections | `components/sell.tsx`, words in `content/site.ts` |
 | Sign up form | `components/sign-up.tsx` |
@@ -33,7 +32,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 4. This repo may be public. Never commit keys or passwords. Anything named `NEXT_PUBLIC_` is visible to visitors.
 5. Forms send nothing to a server. They open WhatsApp and the visitor presses send. If you add storage, update the privacy text in `content/legal.ts`.
 6. Put copy in `content/site.ts`, not in components, when it describes the product.
-7. The typed cafe name stays in memory and after the `#` in the demo link. Never store it or send it to a server.
+7. Do not ask visitors to type their cafe name to personalise the page. It was tried and removed. A `/table#Cafe%20Name` link can carry a name for sales visits; it never reaches a server.
 8. Demos must say they are demos wherever they could look like real payment.
 9. Keep it usable on a 360px phone, by keyboard and with reduced motion.
 
