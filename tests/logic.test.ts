@@ -14,8 +14,8 @@ test("WhatsApp links use the right number and encode the text", () => {
 });
 
 test("a plan takes payment only when everything in it is ready", () => {
-  const plan = { ...plans[0], payLink: "https://rzp.io/x" };
-  assert.equal(planAction(plan).href, "/start?plan=starter");
+  const plan = { ...plans[1], payLink: "https://rzp.io/x" };
+  assert.equal(planAction(plan).href, "/start?plan=growth");
   assert.equal(planAction({ ...plan, includes: [{ name: "QR ordering", status: "ready" }] }).href, "https://rzp.io/x");
 });
 

@@ -85,8 +85,9 @@ export const promises: { name: string; text: string }[] = [
 ];
 
 export const extras: { name: string; text: string }[] = [
-  { name: "Loyalty points", text: "Every visit earns something towards the next one." },
-  { name: "Google review requests", text: "Ask happy guests for a review at the right moment." },
+  { name: "Your own website and app", text: "Guests keep your cafe on their phone, with your name and your icon." },
+  { name: "Members", text: "Know their birthday and their favourite, and give them a reason to return." },
+  { name: "Google review requests", text: "Ask every guest for a review, right after a good visit is over." },
   { name: "Menu changes", text: "Update a price or mark an item sold out everywhere at once." },
   { name: "Customer list", text: "See who visits, how often and who has stopped coming." },
   { name: "Stock", text: "Know what is running low before you run out." },
@@ -111,19 +112,19 @@ export const plans: Plan[] = [
       { name: "Kitchen screen", status: "ready" },
       { name: "Your own online ordering", status: "ready" },
       { name: "Menu and customer list", status: "ready" },
-      { name: "Billing", status: "building" },
-      { name: "Reports", status: "building" },
+      { name: "Billing", status: "ready" },
+      { name: "Reports", status: "ready" },
     ],
   },
   {
     id: "growth", name: "Growth", price: 999, forWhom: "Bring guests back", payLink: process.env.NEXT_PUBLIC_PAY_GROWTH,
     includes: [
-      { name: "Everything in Starter", status: "building" },
+      { name: "Everything in Starter", status: "ready" },
       { name: "Gift cards", status: "building" },
       { name: "Coffee and lunch passes", status: "building" },
       { name: "WhatsApp marketing", status: "building" },
-      { name: "Loyalty points", status: "building" },
-      { name: "Google review requests", status: "building" },
+      { name: "Members, stamps and birthday treats", status: "ready" },
+      { name: "Google review requests", status: "ready" },
     ],
   },
   {
@@ -133,14 +134,14 @@ export const plans: Plan[] = [
       { name: "Office bulk orders", status: "building" },
       { name: "More than one outlet", status: "building" },
       { name: "Stock", status: "building" },
-      { name: "Staff access", status: "building" },
+      { name: "Staff access", status: "ready" },
     ],
   },
 ];
 
 export const questions: { q: string; a: string }[] = [
-  { q: "Is everything ready today?", a: "QR ordering, the kitchen screen, online ordering, the menu and the customer list work today. The other features are being finished. We give you a date for each one you need before you pay anything." },
-  { q: "Can it replace my current POS?", a: "That is the plan. Until billing is finished you can run CafeOS beside your current POS, then switch when you are comfortable." },
+  { q: "Is everything ready today?", a: "Ordering, billing, the kitchen screen, reports, staff access, membership and review requests work today. Gift cards, passes, WhatsApp marketing, office orders, stock and more than one outlet are being finished. We give you a date for each one you need before you pay anything." },
+  { q: "Can it replace my current POS?", a: "Yes, for billing, day closing and kitchen slips. Stock isn't ready yet. Run CafeOS beside your current POS first, then switch when you are comfortable." },
   { q: "Do you take a commission?", a: "No. You pay the monthly price and nothing per order. Your payment company charges its own fee when a guest pays online." },
   { q: "Should I leave Swiggy and Zomato?", a: "No. Keep them for finding new guests, and move your regulars to your own page." },
   { q: "What do I need?", a: "An internet connection and any phone, tablet or laptop. We make the QR codes for your tables." },
