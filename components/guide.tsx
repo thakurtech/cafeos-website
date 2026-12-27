@@ -118,7 +118,7 @@ export function Guide({ form = false }: { form?: boolean }) {
         <div className="gd-body">
           <header><b>{guide.name}</b><span>{guide.role}</span>{ear}<button type="button" className="gd-x" aria-label={`Close ${guide.name}`} onClick={bye}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></header>
           <p role="status" ref={words} key={`${now.say}${now.beat ?? "-"}`} className={now.done ? "done" : undefined}>{spell(now)}</p>
-          {now.name && <form className="gd-name" onSubmit={named}><input name="called" aria-label="Your first name" placeholder="Your name" autoComplete="given-name" maxLength={24} enterKeyHint="go" /><button type="submit" className="hot">Say hi</button><button type="button" onClick={() => { keep("guide-asked", "1"); menu(guide.shy); }}>Skip</button></form>}
+          {now.name && <form className="gd-name" onSubmit={named}><input name="called" aria-label="Your first name" placeholder="Name" autoComplete="given-name" maxLength={24} enterKeyHint="go" /><button type="submit" className="hot">Say hi</button><button type="button" onClick={() => { keep("guide-asked", "1"); menu(guide.shy); }}>Skip</button></form>}
           {now.does && <div className="gd-do" key={now.does.map((d) => d.label).join()}>{now.does.map((d) => d.href ? <a key={d.label} href={d.href} target="_blank" rel="noopener">{d.label}</a> : <button type="button" key={d.label} className={d.hot ? "hot" : undefined} onClick={() => { fx("tap"); d.run?.(); }}>{d.label}</button>)}</div>}
         </div>
       </section> : <>{psst && <button type="button" className="gd-psst" onClick={poke}>{guide.psst}</button>}{ear}{anna}</>}
