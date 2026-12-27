@@ -84,13 +84,13 @@ export const day: { time: string; title: string; text: string; card: [string, st
 ];
 
 /** A fair comparison. Other systems differ, so say "many" or "ask", never "none". Keep our column in step with `plans`. */
-export const compare: { what: string; pos: string; us: string }[] = [
-  { what: "Taking bills", pos: "Strong. It is what they do best.", us: "Works today, even when the internet drops." },
-  { what: "Guests ordering by QR", pos: "Many offer it. Ask if it costs extra.", us: "Works today, in every plan." },
-  { what: "Orders from your own page", pos: "Some offer it, often as an add-on.", us: "Works today, with no commission." },
-  { what: "Bringing guests back", pos: "It varies. Ask if it is a separate plan.", us: "Your own app, members, gift cards, passes and WhatsApp offers, together in Growth." },
-  { what: "Stock and more than one outlet", pos: "Often available today.", us: "Being finished. We agree a date first." },
-  { what: "Price", pos: "Ask for the yearly total with add-ons.", us: "₹499 to ₹1,999 a month, or less by the year. All shown below." },
+export const compare: { what: string; big: string; pos: string; us: string; icon: IconName; colour: string; dark?: boolean; wide?: boolean }[] = [
+  { what: "Taking bills", big: "Bills, even offline.", pos: "Strong. It is what they do best.", us: "Works today, even when the internet drops.", icon: "receipt", colour: "#d2400d", wide: true },
+  { what: "Guests ordering by QR", big: "In every plan.", pos: "Many offer it. Ask if it costs extra.", us: "Works today.", icon: "table", colour: "#ffc55c", dark: true },
+  { what: "Orders from your own page", big: "No commission.", pos: "Some offer it, often as an add-on.", us: "Works today.", icon: "bag", colour: "#2453a6" },
+  { what: "Bringing guests back", big: "They come back.", pos: "It varies. Ask if it is a separate plan.", us: "Your own app, members, gift cards, passes and WhatsApp offers, together in Growth.", icon: "gift", colour: "#1f6b45", wide: true },
+  { what: "Stock and more than one outlet", big: "Not yet.", pos: "Often available today.", us: "Being finished. We agree a date first.", icon: "gear", colour: "#dfe3dc", dark: true },
+  { what: "Price", big: "From ₹499.", pos: "Ask for the yearly total with add-ons.", us: "Up to ₹1,999 a month, less by the year. All below.", icon: "coins", colour: "#85305f" },
 ];
 export const verdict = "Need stock or many outlets today? A usual POS may suit you better for now. Want guests to order, gift and come back? That is what we build for.";
 

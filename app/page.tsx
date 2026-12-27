@@ -7,9 +7,10 @@ import { Film, SeeIt } from "@/components/film";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
-import { FREE_MONTHS, compare, extras, features, founder, promises, questions, steps, verdict } from "@/content/site";
+import { FREE_MONTHS, extras, features, founder, promises, questions, steps, verdict } from "@/content/site";
 import { Pocket } from "@/components/pocket";
 import { Icon } from "@/components/icon";
+import { Versus } from "@/components/versus";
 import { Story } from "@/components/story";
 import { Sites } from "@/components/sites";
 import { Plans } from "@/components/plans";
@@ -65,13 +66,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="band white" id="compare">
+        <section className="band versus" id="compare">
           <div className="wrap">
             <h2>CafeOS or a usual POS?</h2>
-            <table className="compare">
-              <thead><tr><th scope="col"><span className="sr">What you need</span></th><th scope="col">A usual POS</th><th scope="col">CafeOS</th></tr></thead>
-              <tbody>{compare.map((c) => <tr key={c.what}><th scope="row">{c.what}</th><td data-for="A usual POS">{c.pos}</td><td data-for="CafeOS">{c.us}</td></tr>)}</tbody>
-            </table>
+            <Versus />
             <p className="verdict">{verdict}</p>
           </div>
         </section>

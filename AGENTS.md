@@ -20,7 +20,8 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | The card visitors use in each feature block | `components/feature-cards.tsx` |
 | Guest demo opened by the QR code | `app/table/`, `components/guest-table.tsx`, `components/order-menu.tsx` |
 | Day and earnings sections | `components/sell.tsx`, words in `content/site.ts` |
-| Comparison and founder sections | `compare` and `founder` in `content/site.ts`, layout in `app/page.tsx` |
+| Comparison: cards that flip between a usual POS and CafeOS | `components/versus.tsx`, words in `compare` in `content/site.ts`. Keep the honest card ("Not yet.") until stock and outlets work |
+| Founder section | `founder` in `content/site.ts`, layout in `app/page.tsx` |
 | Sign up (questions in `content/site.ts`) | `components/sign-up.tsx`, page `app/start/`, fields in `public/__forms.html` |
 | Google button in the sign up | `components/google-fill.tsx` |
 | Video, playing inside the page | `components/film.tsx`. The owner asked for it embedded: never open it in a window or full screen. Call it "See it in action", never an ad. `public/video/launch-wide.mp4` and `launch-tall.mp4` are the film for computers and phones, `-loop.mp4` their silent previews, `launch.vtt` the captions. `ad.mp4` and `cafeos.mp4` are older films, kept because their links were shared |
@@ -62,3 +63,21 @@ The owner asked for a page that moves and responds (Dec 2026). Keep these limits
 - Colours change in three places: the film at the top, "Your own app", because the visitor picks a colour, and the day section, because the sky follows the hour.
 - Cards that hold buttons never drift, because moving buttons are hard to tap.
 Write short, plain sentences in sentence case. Buttons say what happens.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
