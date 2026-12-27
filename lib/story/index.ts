@@ -85,7 +85,8 @@ export async function mountStory(canvas: HTMLCanvasElement, opt: Options) {
   ];
   function tick(t: number) {
     raf = 0; const ms = last ? t - last : 16; last = t; const dt = Math.min(ms, 40) / 1000; clock += dt;
-    if (ms < 300 && ++count > 12) { slow = slow * 0.92 + ms * 0.08; if (slow > 27 && count > 40) { count = 13; slow = 16; if (gl.shadowMap.enabled) { gl.shadowMap.enabled = key.castShadow = false; scene.traverse((o) => { if (o instanceof Mesh) (o.material as Material).needsUpdate = true; }); } else if (dpr > 1) { dpr = Math.max(1, dpr - 0.4); size(); } } }
+    if (ms < 300 && ++count > 12) { slow = slow * 0.92 + ms * 0.08; if (slow > 40 && count > 40) { count = 13; slow = 16; // battery saver runs at 33 ms, and that is fine
+      if (gl.shadowMap.enabled) { gl.shadowMap.enabled = key.castShadow = false; scene.traverse((o) => { if (o instanceof Mesh) (o.material as Material).needsUpdate = true; }); } else if (dpr > 1.5) { dpr = Math.max(1.5, dpr - 0.4); size(); } } }
     q = opt.calm ? Math.round(want) : Math.abs(want - q) < 0.0004 ? want : mix(q, want, 1 - Math.exp(-15 * dt)); arrive(clamp(Math.round(q), 0, STEPS - 1));
     for (const w of [...tweens]) { if (!tweens.includes(w)) continue; w.t += Math.min(ms, 50); if (w.t < w.wait) continue; const k = clamp((w.t - w.wait) / w.ms); if (k === 1) tweens.splice(tweens.indexOf(w), 1); w.run(k); if (k === 1) w.end?.(); }
     for (const s of [...hops, ...bump]) { s.v += (-s.p * 210 - s.v * 15) * dt; s.p += s.v * dt; }

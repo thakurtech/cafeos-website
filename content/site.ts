@@ -215,7 +215,7 @@ export const guide: {
     { q: "Should I leave Swiggy and Zomato?", a: "No, keep them for finding new guests. Then move your regulars to your own page." },
     { q: "Can I stop when I like?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for." },
   ],
-  askAgain: "Go on. I'm all ears.", soundOn: "There, that's better! Tap the dishes. Each one plays its own note.",
+  askAgain: "Go on. I'm all ears.", soundOn: "There, that's better! Come along, and turn it up when we reach the menu.",
   askMore: "Ask away. If I don't know, a real person on WhatsApp will.",
 };
 
