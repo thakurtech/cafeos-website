@@ -10,7 +10,7 @@ const n = trip.length;
 
 /** One order from the table to the kitchen, the bill and back. Scrolling moves it on, and so do the four buttons. */
 export function Trip() {
-  const root = useRef<HTMLElement>(null), [at, setAt] = useState(0), [seen, setSeen] = useState(false), [origin, setOrigin] = useState("");
+  const root = useRef<HTMLElement>(null), bar = useRef<HTMLDivElement>(null), [at, setAt] = useState(0), [seen, setSeen] = useState(false), [origin, setOrigin] = useState("");
   useEffect(() => {
     const el = root.current!;
     let tick = 0;
@@ -19,7 +19,7 @@ export function Trip() {
       tick = 0;
       const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
       if (r.top > innerHeight || r.bottom < 0) return;
-      el.style.setProperty("--p", p.toFixed(4));
+      bar.current?.style.setProperty("--p", p.toFixed(3)); // only the four lines need it, so only they are restyled
       setAt(Math.min(n - 1, Math.floor(p * n)));
       if (r.top < innerHeight * 0.45) setSeen(true);
     };
@@ -35,7 +35,7 @@ export function Trip() {
           <div className="tp-text">
             <h2 className="sr" id="t-trip">Follow one order</h2>
             <ol>{trip.map((t, i) => <li key={t.short} className={i === at ? "on" : i < at ? "past" : ""}><h3>{t.title}</h3><p className="lead">{t.text}</p></li>)}</ol>
-            <div className="tp-steps" role="group" aria-label="Follow the order">{trip.map((t, i) => <button type="button" key={t.short} aria-current={i === at ? "step" : undefined} onClick={() => go(i)} style={{ "--i": i } as CSSProperties}><i aria-hidden="true" />{t.short}</button>)}</div>
+            <div className="tp-steps" ref={bar} role="group" aria-label="Follow the order">{trip.map((t, i) => <button type="button" key={t.short} aria-current={i === at ? "step" : undefined} onClick={() => go(i)} style={{ "--i": i } as CSSProperties}><i aria-hidden="true" />{t.short}</button>)}</div>
             <a className="btn tp-try" href="/table" target="_blank" rel="noopener">Order as a guest</a>
           </div>
           <div className="tp-scene" aria-hidden="true">
@@ -44,7 +44,7 @@ export function Trip() {
             <div className="tp-phone">
               <div className="tp-screen s-menu">
                 <p className="tp-top"><b>Your cafe</b><span>Table 4</span></p>
-                <ul>{dishes.map(([id, name, price], i) => <li key={id} className={i < 2 ? "gets" : ""} style={{ "--d": `${0.5 + i * 0.7}s` } as CSSProperties}><img src={`/food/${id}.webp`} width={360} height={360} alt="" loading="lazy" /><i><s>+</s>{i < 2 && <em>1</em>}</i><b>{name}</b><small>₹{price}</small></li>)}</ul>
+                <ul>{dishes.map(([id, name, price], i) => <li key={id} className={i < 2 ? "gets" : ""} style={{ "--d": `${0.1 + i * 0.22}s` } as CSSProperties}><img src={`/food/${id}.webp`} width={360} height={360} alt="" loading="lazy" /><i><s>+</s>{i < 2 && <em>1</em>}</i><b>{name}</b><small>₹{price}</small></li>)}</ul>
                 <p className="tp-bar"><span><img src="/food/cold.webp" alt="" loading="lazy" /><img src="/food/bun.webp" alt="" loading="lazy" /></span>2 items<b>₹230</b></p>
               </div>
               <div className="tp-screen s-made"><Cup level={at < 1 ? 0.1 : at === 1 ? 0.7 : 1} ready={at > 1} /><b>Being made for you</b><small>Order 24, Table 4</small></div>

@@ -18,7 +18,7 @@ export function Film() {
   const play = () => { flushSync(() => setOn(true)); void v.current?.play().catch(() => {}); v.current?.focus(); };
   useEffect(() => { const go = () => play(); addEventListener("cafeos:play", go); return () => removeEventListener("cafeos:play", go); }, []);
   return (
-    <section className="film" id="video" aria-label="CafeOS ad, 30 seconds">
+    <section className="film" id="video" aria-label="CafeOS in 30 seconds">
       <div className="film-box">
         <picture><source media={tallScreen} srcSet="/video/launch-tall.jpg" /><img src="/video/launch-wide.jpg" width={1280} height={720} alt="" loading="lazy" /></picture>
         {on && cut ? <video ref={v} key={cut} playsInline controls src={`/video/launch-${cut}.mp4`}><track kind="captions" src="/video/launch.vtt" srcLang="en" label="English" /></video>
@@ -31,5 +31,5 @@ export function Film() {
 
 /** In the hero: goes to the ad and starts it. */
 export function WatchFilm() {
-  return <a className="btn line" href="#video" onClick={() => dispatchEvent(new Event("cafeos:play"))}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l13-7.500z" /></svg>Watch the ad</a>;
+  return <a className="btn line" href="#video" onClick={() => dispatchEvent(new Event("cafeos:play"))}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l13-7.500z" /></svg>See it in action</a>;
 }

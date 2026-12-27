@@ -16,13 +16,13 @@ export function Icon({ name, once, spin, puck, className = "" }: { name: IconNam
   const el = useRef<HTMLSpanElement>(null), at = useRef(0), run = useRef(0), hold = useRef<{ x: number; v: number } | null>(null);
   const show = (f: number) => { at.current = f; const s = el.current?.style; if (!s) return; s.setProperty("--s", `url(/i3/${name}-t.webp)`); s.setProperty("--f", `${((((Math.round(f) % N) + N) % N) / (N - 1)) * 100}%`); el.current!.classList.add("on"); };
   const to = (end: number, ms: number) => { cancelAnimationFrame(run.current); const a = at.current, t0 = performance.now(); const go = () => { const k = Math.min(1, (performance.now() - t0) / ms); show(a + (end - a) * (1 - (1 - k) ** 3)); if (k < 1) run.current = requestAnimationFrame(go); else { at.current = 0; el.current?.classList.remove("on"); } }; go(); };
-  const turn = () => { if (calm() || hold.current || el.current?.classList.contains("on")) return; void strip(name).then(() => to(N, 850)).catch(() => {}); };
+  const turn = () => { if (calm() || hold.current || el.current?.classList.contains("on")) return; void strip(name).then(() => to(N, 520)).catch(() => {}); };
   const turner = useRef(turn); useEffect(() => { turner.current = turn; });
   useEffect(() => {
     const me = el.current; if (!me || calm()) return;
     const over = me.closest<HTMLElement>("a, button, label, [data-turn]") ?? me, go = () => turner.current(), mouse = (e: globalThis.PointerEvent) => { if (e.pointerType === "mouse") go(); };
     over.addEventListener("pointerdown", go); over.addEventListener("pointerenter", mouse);
-    let io: IntersectionObserver | undefined; if (once) { io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io!.disconnect(); setTimeout(go, 250); } }, { threshold: 0.6 }); io.observe(me); }
+    let io: IntersectionObserver | undefined; if (once) { io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io!.disconnect(); setTimeout(go, 60); } }, { threshold: 0.6 }); io.observe(me); }
     return () => { over.removeEventListener("pointerdown", go); over.removeEventListener("pointerenter", mouse); io?.disconnect(); cancelAnimationFrame(run.current); me.classList.remove("on"); at.current = 0; };
   }, [once, name]);
   const let_go = () => { const h = hold.current; hold.current = null; return h; };

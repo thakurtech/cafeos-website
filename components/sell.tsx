@@ -17,7 +17,7 @@ export function Day() {
   const last = day.length - 1;
   useEffect(() => {
     if (!playing) return;
-    const t = setTimeout(() => (at === last ? setPlaying(false) : setAt(at + 1)), 2600);
+    const t = setTimeout(() => (at === last ? setPlaying(false) : setAt(at + 1)), 1700);
     return () => clearTimeout(t);
   }, [playing, at, last]);
   return (

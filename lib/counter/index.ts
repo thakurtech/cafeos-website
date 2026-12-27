@@ -20,19 +20,20 @@ const ACTS: Act[] = ["app", "kitchen", "gift", "bill", "scan"], isAct = (n: Name
 
 /** The live counter at the top of the homepage. It draws only while something moves and it is on screen. */
 export async function mountCounter(host: HTMLElement, canvas: HTMLCanvasElement, opt: Options) {
-  await loadPictures();
+  await loadPictures(); make.forget();
   const gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: !!opt.still });
   gl.shadowMap.enabled = true; gl.shadowMap.type = PCFSoftShadowMap;
   const scene = new Scene(), cam = new PerspectiveCamera(25, 1, 0.5, 60), root = new Group(); scene.add(root);
-  scene.environment = studio(gl); scene.environmentIntensity = 0.84;
+  await breathe(); scene.environment = studio(gl); await breathe(); scene.environmentIntensity = 0.84;
   const key = new DirectionalLight("#fffaf4", 1.35); key.position.set(-5, 8.5, 6); key.castShadow = true; Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 26 }); key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 4; key.shadow.bias = -0.0008; key.shadow.normalBias = 0.03; scene.add(key);
   const floor = new Mesh(new PlaneGeometry(40, 30), new ShadowMaterial({ color: "#2b2a1f", opacity: 0.2 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; root.add(floor);
 
   // ---- things on the counter
-  const app = make.sheet(554, 1194), kds = make.sheet(1004, 656), print = make.sheet(520, 785, bill), box = make.gift(), printer = make.printer(), roll = make.paper(print), slip = make.slip();
+  const app = make.sheet(554, 1194), kds = make.sheet(1004, 656), print = make.sheet(520, 785, bill), printer = make.printer(), roll = make.paper(print), slip = make.slip(); await breathe(); const box = make.gift(); await breathe();
   app.paint((g) => appScreen(g, 0)); kds.paint((g) => kitchen(g, 1, 1)); printer.add(roll); roll.position.set(0, 1.02, 0.36); roll.feed(1.62); slip.visible = false; root.add(slip);
   const lean = (o: Group, y: number, back: number) => { const G = new Group(); o.position.y = y; o.rotation.x = back; G.add(o); return G; }, flat = make.donut(); flat.rotation.x = -Math.PI / 2; flat.position.y = 0.33; const ring = new Group(); ring.add(flat);
-  const parts: Record<Name, Group> = { bag: make.bag(), kitchen: lean(make.tablet(kds), 1.3, -0.18), scan: make.stand(make.sheet(512, 688, (g) => tableCard(g, opt.link))), app: lean(make.phone(app), 1.55, -0.1), bill: printer, gift: box, cup: make.cup(HOT, INK), cup2: make.cup(GREEN, "#fdfaf4"), donut: ring };
+  const makers: [Name, () => Group][] = [["bag", make.bag], ["kitchen", () => lean(make.tablet(kds), 1.3, -0.18)], ["scan", () => make.stand(make.sheet(512, 688, (g) => tableCard(g, opt.link)))], ["app", () => lean(make.phone(app), 1.55, -0.1)], ["bill", () => printer], ["gift", () => box], ["cup", () => make.cup(HOT, INK)], ["cup2", () => make.cup(GREEN, "#fdfaf4")], ["donut", () => ring]];
+  const parts = {} as Record<Name, Group>; for (const [n, f] of makers) { parts[n] = f(); await breathe(); }
   const soft = shade(), unseen = new MeshBasicMaterial();
   const things = (Object.keys(parts) as Name[]).map((name): Thing => {
     const o = new Group(), [w, h, d] = SIZE[name], hit = new Mesh(new BoxGeometry(w, h, d), unseen); hit.position.y = h / 2; hit.visible = false; hit.userData.name = name;
@@ -40,7 +41,7 @@ export async function mountCounter(host: HTMLElement, canvas: HTMLCanvasElement,
     o.add(parts[name], hit); root.add(o); return { name, o, hit, spot: [0, 0, 0, 1], y: 0, vy: 0, up: 0, r: 0, vr: 0, to: 0 };
   });
   const get = (n: Name) => things.find((t) => t.name === n)!;
-  const cards = [make.flatCard(stampCard, "#fff6ea"), make.flatCard(passCard, "#1f5a45"), make.flatCard(giftCard, "#d2400d")]; cards.forEach((c) => { c.visible = false; root.add(c); });
+  const cards = [make.flatCard(stampCard, "#fff6ea"), make.flatCard(passCard, "#1f5a45"), make.flatCard(giftCard, "#d2400d")]; await breathe(); cards.forEach((c) => { c.visible = false; root.add(c); });
   const N = 9, beans = new InstancedMesh(make.beanShape(), make.matte("#4a2716", { roughness: 0.42 }), N), dummy = new Object3D(), hop = Array.from({ length: N }, () => ({ y: 0, v: 0, r: 0 })); beans.castShadow = true; beans.frustumCulled = false; root.add(beans);
 
   // ---- state
@@ -110,18 +111,20 @@ export async function mountCounter(host: HTMLElement, canvas: HTMLCanvasElement,
   const onScroll = () => { const r = host.getBoundingClientRect(), v = clamp(-r.top / Math.max(1, r.height)); if (v !== scroll) { scroll = v; wake(); } };
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { last = 0; wake(); } }), ro = new ResizeObserver(size);
   const lost = (e: Event) => { e.preventDefault(); free(); opt.failed(); };
-  canvas.addEventListener("pointerdown", down); canvas.addEventListener("pointermove", move); canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up); canvas.addEventListener("pointerleave", leave); canvas.addEventListener("webglcontextlost", lost); addEventListener("scroll", onScroll, { passive: true }); io.observe(host); ro.observe(host); size(); onScroll(); if (raf) cancelAnimationFrame(raf); raf = 0; tick(performance.now()); if (opt.still) tick(performance.now());
+  canvas.addEventListener("pointerdown", down); canvas.addEventListener("pointermove", move); canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up); canvas.addEventListener("pointerleave", leave); canvas.addEventListener("webglcontextlost", lost); addEventListener("scroll", onScroll, { passive: true }); io.observe(host); ro.observe(host); size(); onScroll(); if (!opt.still) { cancelAnimationFrame(raf); raf = -1; await gl.compileAsync(scene, cam); raf = 0; if (dead) return { act, rest, hello, free }; } if (raf) cancelAnimationFrame(raf); raf = 0; tick(performance.now()); if (opt.still) tick(performance.now());
 
   /** Once, when it first appears: everything hops from left to right, then the gift opens and a bill prints. */
   function hello() { if (opt.calm) return; [...things].sort((a, b) => a.spot[0] - b.spot[0]).forEach((t, i) => tween(1, () => {}, i * 65, () => jump(t, 2.4))); tween(1, () => {}, 1150, () => { if (!focus && !open) doing.gift(); }); tween(1, () => {}, 1900, () => { if (!focus) doing.bill(); }); }
   function free() {
-    if (dead) return; dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("scroll", onScroll);
+    if (dead) return; dead = true; make.forget(); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("scroll", onScroll);
     canvas.removeEventListener("pointerdown", down); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerup", up); canvas.removeEventListener("pointercancel", up); canvas.removeEventListener("pointerleave", leave); canvas.removeEventListener("webglcontextlost", lost);
     scene.traverse((o) => { if (!(o instanceof Mesh)) return; o.geometry.dispose(); for (const x of ([] as Material[]).concat(o.material)) { for (const v of Object.values(x)) if (v instanceof CanvasTexture) v.dispose(); x.dispose(); } }); scene.environment?.dispose(); gl.dispose();
   }
   return { act, rest, hello, free };
 }
 
+/** Lets the page answer a touch or draw a frame between two pieces of work. */
+const breathe = () => new Promise<void>((r) => setTimeout(r));
 /** Soft light from big windows, for reflections. */
 function studio(gl: WebGLRenderer) {
   const s = new Scene(), light = (x: number, y: number, z: number, w: number, h: number, c: string, k: number) => { const p = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(k), side: DoubleSide })); p.position.set(x, y, z); p.lookAt(0, 0, 0); s.add(p); };

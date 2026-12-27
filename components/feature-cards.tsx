@@ -57,7 +57,7 @@ function Whatsapp() {
   const [name, text, reply] = messages[who];
   useEffect(() => {
     if (step !== 1 && step !== 2) return;
-    const t = setTimeout(() => setStep(step + 1), step === 1 ? 700 : 1500);
+    const t = setTimeout(() => setStep(step + 1), step === 1 ? 350 : 850);
     return () => clearTimeout(t);
   }, [step]);
   const next = groups[(groups.indexOf(who) + 1) % groups.length];

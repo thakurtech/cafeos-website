@@ -21,12 +21,11 @@ export function Counter() {
         const { mountCounter } = await import("@/lib/counter"); if (gone) return;
         const made = await mountCounter(host.current!, canvas.current!, { link: `${location.origin}/table`, calm: matchMedia("(prefers-reduced-motion: reduce)").matches, picked: (a, c) => { setAt(a); setGlow(c); }, failed: () => { live.current = null; setOn(false); } });
         if (gone) return made.free();
-        live.current = made; setOn(true); if (wanted.current) made.act(wanted.current); else late = setTimeout(made.hello, 500);
+        live.current = made; setOn(true); if (wanted.current) made.act(wanted.current); else late = setTimeout(made.hello, 250);
       } catch { /* no 3D here: the picture stays */ }
     };
-    const soon = () => { if ("requestIdleCallback" in window) idle = requestIdleCallback(() => void start(), { timeout: 1500 }); else late = setTimeout(() => void start(), 200); };
-    if (document.readyState === "complete") soon(); else addEventListener("load", soon, { once: true });
-    return () => { gone = true; removeEventListener("load", soon); if (idle) cancelIdleCallback(idle); clearTimeout(late); live.current?.free(); live.current = null; };
+    if ("requestIdleCallback" in window) idle = requestIdleCallback(() => void start(), { timeout: 400 }); else late = setTimeout(() => void start(), 60);
+    return () => { gone = true; if (idle) cancelIdleCallback(idle); clearTimeout(late); live.current?.free(); live.current = null; };
   }, []);
   const pick = (a: Act) => { if (live.current) live.current.act(a); else { wanted.current = a; setAt(a); } };
   const now = counter.acts.find((a) => a.id === at);

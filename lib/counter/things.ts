@@ -1,5 +1,5 @@
-import { BoxGeometry, BufferGeometry, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, LatheGeometry, type Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, type MeshStandardMaterialParameters, PlaneGeometry, RepeatWrapping, Shape, ShapeGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector2, Vector3 } from "three";
-import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import { InstancedMesh, Object3D, Color, BoxGeometry, BufferGeometry, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, LatheGeometry, type Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, type MeshStandardMaterialParameters, PlaneGeometry, RepeatWrapping, Shape, ShapeGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector2, Vector3 } from "three";
+import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { HOT, mark, say, type Pen } from "./draw";
 
 /** The objects on the counter, built from simple shapes. One unit is about 5 cm. */
@@ -11,7 +11,16 @@ export function sheet(w: number, h: number, draw?: (g: Pen) => void): Sheet {
   t.paint = (f) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; f(g); t.needsUpdate = true; };
   if (draw) t.paint(draw); return t;
 }
-export const matte = (color: string, o: MeshStandardMaterialParameters = {}) => new MeshStandardMaterial({ color, roughness: 0.5, ...o });
+const made = new Map<string, MeshStandardMaterial>();
+/** Same colour and finish, same material: that is what lets pack() join shapes. */
+export const matte = (color: string, o: MeshStandardMaterialParameters = {}) => { const key = o.map ? "" : color + JSON.stringify(o), old = key && made.get(key); if (old) return old; const m = new MeshStandardMaterial({ color, roughness: 0.5, ...o }); if (key) made.set(key, m); return m; };
+export const forget = () => made.clear();
+/** Joins shapes that share a material, so there is far less to draw. */
+function pack<T extends Group>(G: T): T {
+  const by = new Map<Material, Mesh[]>(); for (const c of G.children) if (c instanceof Mesh && !(c instanceof InstancedMesh)) by.set(c.material as Material, [...(by.get(c.material as Material) ?? []), c]);
+  for (const [m, list] of by) { if (list.length < 2) continue; const all = list.map((c) => { c.updateMatrix(); const g = (c.geometry.index ? c.geometry.toNonIndexed() : c.geometry.clone()).applyMatrix4(c.matrix); for (const k of Object.keys(g.attributes)) if (k !== "position" && k !== "normal" && k !== "uv") g.deleteAttribute(k); return g; }); const one = mesh(mergeGeometries(all)!, m, list[0].castShadow); G.remove(...list); G.add(one); }
+  return G;
+}
 const shiny = (color: string, roughness = 0.4, clearcoat = 0.4) => new MeshPhysicalMaterial({ color, roughness, clearcoat, clearcoatRoughness: 0.25 });
 const mesh = (g: BufferGeometry, m: Material, shade = true) => { const a = new Mesh(g, m); a.castShadow = a.receiveShadow = shade; return a; };
 function outline(w: number, h: number, r: number) {
@@ -36,7 +45,7 @@ export function phone(t: CanvasTexture) {
   const back = shiny("#2f4a3f", 0.35, 0.6), b = at(plate(1.44, 3.04, 0.225, back), 0, 0, -0.0765); b.rotation.y = Math.PI; G.add(b, at(slab(0.36, 0.86, 0.07, 0.18, 0.02, back), 0.42, 0.98, -0.095));
   for (const y of [1.18, 0.78]) { const l = at(mesh(new CylinderGeometry(0.12, 0.12, 0.05, 24), matte("#0a0d10", { roughness: 0.1 })), 0.42, y, -0.13); l.rotation.x = Math.PI / 2; G.add(l); }
   for (const [x, y, h] of [[0.752, 0.55, 0.42], [-0.752, 0.75, 0.2], [-0.752, 0.4, 0.2]]) G.add(at(slab(0.03, h, 0.05, 0.012, 0.006, body), x, y, 0));
-  return G;
+  return pack(G);
 }
 export function tablet(t: CanvasTexture) {
   const G = new Group(); G.add(slab(3.5, 2.36, 0.13, 0.17, 0.03, matte("#232a27", { metalness: 0.85, roughness: 0.35 })), at(plate(3.46, 2.32, 0.15, matte("#050706", { roughness: 0.1 })), 0, 0, 0.0665), at(plate(3.3, 2.16, 0.08, screen(t)), 0, 0, 0.07)); return G;
@@ -62,8 +71,8 @@ export function donut() {
   const G = new Group(), g = new TorusGeometry(0.66, 0.355, 28, 72), p = g.attributes.position; G.add(mesh(new TorusGeometry(0.66, 0.33, 20, 56), matte("#c98a4e", { roughness: 0.65 })));
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(y, x), low = -0.02 + 0.05 * Math.sin(a * 7) + 0.035 * Math.sin(a * 11 + 1), R = Math.hypot(x, y), e = clamp((z - low + 0.07) / 0.09), k = 0.845 + 0.155 * e * e * (3 - 2 * e); if (e < 1) p.setXYZ(i, (x * (0.66 + (R - 0.66) * k)) / R, (y * (0.66 + (R - 0.66) * k)) / R, z * k); }
   g.computeVertexNormals(); G.add(mesh(g, shiny("#3b1d10", 0.22, 0.9)));
-  const s = new CapsuleGeometry(0.022, 0.09, 2, 5), tones = ["#fff4e6", "#ffb98a", "#2f7a5d"].map((c) => matte(c));
-  for (let i = 0; i < 34; i++) { const a = i * 2.399, b = (Math.sin(i * 12.9) * 0.5 + 0.5) * 1.7 + 0.7, r = 0.66 + 0.365 * Math.cos(b), m = at(mesh(s, tones[i % 3], false), r * Math.cos(a), r * Math.sin(a), 0.365 * Math.sin(b)); m.rotation.set(i, i * 2.1, i * 3.3); G.add(m); }
+  const s = new CapsuleGeometry(0.022, 0.09, 2, 5), tones = ["#fff4e6", "#ffb98a", "#2f7a5d"];
+  const n = 34, rain = new InstancedMesh(s, matte("#fff"), n), o = new Object3D(); for (let i = 0; i < n; i++) { const a = i * 2.399, b = (Math.sin(i * 12.9) * 0.5 + 0.5) * 1.7 + 0.7, r = 0.66 + 0.365 * Math.cos(b); o.position.set(r * Math.cos(a), r * Math.sin(a), 0.365 * Math.sin(b)); o.rotation.set(i, i * 2.1, i * 3.3); o.updateMatrix(); rain.setMatrixAt(i, o.matrix); rain.setColorAt(i, new Color(tones[i % 3])); } G.add(rain);
   return G;
 }
 export function gift() {
@@ -73,7 +82,7 @@ export function gift() {
   const pts = Array.from({ length: 31 }, (_, i) => { const a = (i / 30) * 2 * Math.PI, r = 0.62 * Math.sin(a / 2) ** 0.8, t = (a - Math.PI) * 0.33; return [r * Math.cos(t), r * Math.sin(t) * 1.25]; }), side = (i: number, s: number) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(30, i + 1)], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return new Vector2(pts[i][0] - (y / l) * 0.022 * s, pts[i][1] + (x / l) * 0.022 * s); };
   const g = new ExtrudeGeometry(new Shape([...pts.map((_, i) => side(i, 1)), ...pts.map((_, i) => side(30 - i, -1))]), { depth: 0.3, bevelEnabled: false, steps: 2 }), p = g.attributes.position; g.translate(0, 0, -0.15); for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) * (0.35 + 0.75 * clamp(Math.hypot(p.getX(i), p.getY(i)) / 0.5)));
   const loop = toCreasedNormals(g, 0.6), bow = new Group(), q = Math.PI / 4; for (const [a, s, t] of [[0, 1, 0.5], [4, 1, 0.5], [2, 0.88, 0.75], [-2, 0.88, 0.75], [1, 0.72, 1], [5, 0.72, 1]]) { const m = mesh(loop, silk); m.scale.setScalar(s); m.rotation.set(0, a * q, t, "YXZ"); bow.add(m); }
-  const knot = at(mesh(new SphereGeometry(0.12, 20, 14), silk), 0, 0.06, 0); bow.add(knot); bow.position.y = 0.38; lid.add(bow); lid.position.y = 1.2; G.add(lid); G.lid = lid; return G;
+  const knot = at(mesh(new SphereGeometry(0.12, 20, 14), silk), 0, 0.06, 0); bow.add(knot); bow.position.y = 0.38; pack(bow); lid.add(bow); pack(lid); lid.position.y = 1.2; pack(G); G.add(lid); G.lid = lid; return G;
 }
 export function flatCard(draw: (g: Pen) => void, edge: string) {
   const G = new Group(), back = at(plate(2.29, 1.43, 0.125, matte(edge)), 0, 0, -0.0235); back.rotation.y = Math.PI;
@@ -91,7 +100,7 @@ export function paper(t: CanvasTexture) {
 export function bag() {
   const G = new Group(), g = new BoxGeometry(1.7, 2.1, 0.8, 1, 8, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (Math.abs(p.getZ(i)) < 0.01 && Math.abs(p.getX(i)) > 0.8) p.setX(i, p.getX(i) * (1 - (0.05 * (p.getY(i) + 1.05)) / 2.1));
   G.add(at(mesh(toCreasedNormals(g, 0.5), matte("#d2a878", { roughness: 0.9 })), 0, 1.05, 0), at(plate(0.86, 0.86, 0.02, new MeshBasicMaterial({ map: sheet(384, 384, (c) => { mark(c, 192, 154, 192); say(c, "CafeOS", 192, 346, { s: 88, w: 800, ls: -0.05, a: "center" }); }), transparent: true })), 0, 1.38, 0.404));
-  for (const z of [0.3, -0.3]) G.add(mesh(new TubeGeometry(new CatmullRomCurve3([[-0.38, 2.02], [-0.36, 2.3], [-0.2, 2.58], [0, 2.65], [0.2, 2.58], [0.36, 2.3], [0.38, 2.02]].map(([x, y]) => new Vector3(x, y, z * (1 + 0.1 * clamp((y - 2.2) * 2))))), 32, 0.026, 8), matte("#a87c4c", { roughness: 0.8 }))); return G;
+  for (const z of [0.3, -0.3]) G.add(mesh(new TubeGeometry(new CatmullRomCurve3([[-0.38, 2.02], [-0.36, 2.3], [-0.2, 2.58], [0, 2.65], [0.2, 2.58], [0.36, 2.3], [0.38, 2.02]].map(([x, y]) => new Vector3(x, y, z * (1 + 0.1 * clamp((y - 2.2) * 2))))), 32, 0.026, 8), matte("#a87c4c", { roughness: 0.8 }))); return pack(G);
 }
 /** The order that flies from the phone to the kitchen screen. */
 export function slip() {
