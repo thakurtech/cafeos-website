@@ -13,6 +13,8 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Page order and hero | `app/page.tsx` |
 | "Follow one order", the scene that moves as you scroll | `components/trip.tsx`, words in `trip` in `content/site.ts`, food photos in `public/food/` (AI-made) |
 | "Your own app, in your colour", the phone visitors can play with | `components/pocket.tsx`, words in `pocket` and `pocketMenu` in `content/site.ts`. Its colours match `lib/colors.ts` in the app |
+| "A website they'll play with", five phones | `components/sites.tsx`, words in `sites` in `content/site.ts`. `public/sites/` holds films of the real page in the app, one per design. If a design changes in the app, film it again |
+| 3D icons that turn | `components/icon.tsx`, pictures in `public/i3/`. They are made in the app repo (`scripts/icons`); copy from its `public/i3/`, never draw new ones here |
 | The card visitors use in each feature block | `components/feature-cards.tsx` |
 | Guest demo opened by the QR code | `app/table/`, `components/guest-table.tsx`, `components/order-menu.tsx` |
 | Day and earnings sections | `components/sell.tsx`, words in `content/site.ts` |
@@ -47,5 +49,5 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 Very large tight headlines, cut-out photos, white floating cards and a lot of empty space. One typeface (Rethink Sans).
 Colours: pale grey-green, white, near-black, one orange for actions, one deep green. One feature per block, never behind tabs, and only features that work today.
 Every feature block has one small thing to use, and it should feel good: bills print, cards turn, passes get stamped.
-Motion answers a tap. The one exception is "Follow one order": it moves with the scroll, its four buttons do the same thing, and it swaps without movement when someone asks for less motion. Keep it the only scene of its kind. The hero cards land once. Colours change in two places only: the day section, because the sky follows the hour, and "Your own app", because the visitor picks a colour. Cards that hold buttons never drift, because moving buttons are hard to tap.
+Motion answers a tap. The one exception is "Follow one order": it moves with the scroll, its four buttons do the same thing, and it swaps without movement when someone asks for less motion. Keep it the only scene of its kind. The film on the front phone in "A website they'll play with" plays only while it is in view, can be paused, and is the only one fetched. 3D icons turn once when seen and when touched. The hero cards land once. Colours change in two places only: the day section, because the sky follows the hour, and "Your own app", because the visitor picks a colour. Cards that hold buttons never drift, because moving buttons are hard to tap.
 Write short, plain sentences in sentence case. Buttons say what happens.

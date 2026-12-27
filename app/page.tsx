@@ -9,6 +9,8 @@ import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
 import { FREE_MONTHS, compare, extras, features, founder, promises, questions, steps, verdict } from "@/content/site";
 import { Pocket } from "@/components/pocket";
+import { Icon } from "@/components/icon";
+import { Sites } from "@/components/sites";
 import { Trip } from "@/components/trip";
 import { Plans } from "@/components/plans";
 import { whatsapp } from "@/lib/logic";
@@ -40,6 +42,8 @@ export default function Home() {
 
         <Film />
 
+        <Sites />
+
         <Pocket />
 
         <div className="feats">
@@ -64,7 +68,7 @@ export default function Home() {
           <div className="wrap">
             <h2>And the everyday things.</h2>
             <dl className="extras">
-              {extras.map((e) => <div key={e.name}><dt>{e.name}</dt><dd>{e.text}</dd></div>)}
+              {extras.map((e) => <div key={e.name} data-turn=""><Icon name={e.icon} puck once /><dt>{e.name}</dt><dd>{e.text}</dd></div>)}
             </dl>
           </div>
         </section>

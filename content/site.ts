@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/icon";
 /**
  * Everything the site says about CafeOS lives here.
  * Change prices, features, answers and contact details in this file.
@@ -38,6 +39,15 @@ export const pocketMenu: { name: string; price: number; photo: string; about: st
   { name: "Filter coffee", price: 80, photo: "/food/filter.webp", about: "Strong, milky and frothy." },
   { name: "Sandwich", price: 180, photo: "/food/sandwich.webp", about: "Grilled, with mint chutney." },
 ];
+
+/** Five real designs of a cafe's own website. Films of them are in public/sites. The phones are in components/sites.tsx. */
+export const sites = { title: "A website they'll play with.", text: "Guests order from the page, book a table and pick up their usual. Choose one of five designs and make it yours.", note: "Real CafeOS websites. Meridian Cafe is a sample.", looks: [
+  { id: "photo", name: "Film", line: "Your photo fills the screen and the scenes slide past." },
+  { id: "bold", name: "Poster", line: "Huge letters in your colour, and cards that stack up." },
+  { id: "quiet", name: "Journal", line: "Calm, with fine lettering and photos that unveil." },
+  { id: "table", name: "Tabletop", line: "Photos on a table that guests can pick up and throw." },
+  { id: "night", name: "After dark", line: "A light in a dark room that follows the finger." },
+] };
 
 /** The big feature blocks, in page order. Their cards are in components/feature-cards.tsx. */
 export const features: Feature[] = [
@@ -96,19 +106,19 @@ export const promises: { name: string; text: string }[] = [
   { name: "Your guests stay yours", text: "Leave with a copy of your menu, orders and guest list." },
 ];
 
-export const extras: { name: string; text: string }[] = [
-  { name: "Your own website and app", text: "Guests keep your cafe on their phone, with your name and your icon." },
-  { name: "Order ahead", text: "Regulars order on your own page and collect at a time they choose. No commission." },
-  { name: "Order together", text: "Friends at a table each choose on their own phone. It goes out as one." },
-  { name: "Speak the order", text: "Say two cappuccinos and a bun maska. Check it, then bill it." },
-  { name: "Works without internet", text: "The counter keeps billing and catches up when you're back online." },
-  { name: "Members", text: "Know their birthday and their favourite, and give them a reason to return." },
-  { name: "Events", text: "Sell seats for a tasting or a music night, and check guests in at the door." },
-  { name: "Google review requests", text: "Ask every guest for a review, right after a good visit is over." },
-  { name: "What you really keep", text: "Sales, less ingredients, rent and wages, worked out every day." },
-  { name: "Khata", text: "Let regulars pay later, up to a limit you set." },
-  { name: "Staff access", text: "Each person sees only the screens they need." },
-  { name: "Simple to start", text: "Begin with bills and orders. Switch on the rest when you want it." },
+export const extras: { icon: IconName; name: string; text: string }[] = [
+  { icon: "table", name: "Table bookings", text: "Guests ask for a table online. You say yes or no, and they see it straight away." },
+  { icon: "bag", name: "Order ahead", text: "Regulars order on your own page and collect at a time they choose. No commission." },
+  { icon: "guests", name: "Order together", text: "Friends at a table each choose on their own phone. It goes out as one." },
+  { icon: "mic", name: "Speak the order", text: "Say two cappuccinos and a bun maska. Check it, then bill it." },
+  { icon: "receipt", name: "Works without internet", text: "The counter keeps billing and catches up when you're back online." },
+  { icon: "crown", name: "Members", text: "Know their birthday and their favourite, and give them a reason to return." },
+  { icon: "events", name: "Events", text: "Sell seats for a tasting or a music night, and check guests in at the door." },
+  { icon: "star", name: "Google review requests", text: "Ask every guest for a review, right after a good visit is over." },
+  { icon: "coins", name: "What you really keep", text: "Sales, less ingredients, rent and wages, worked out every day." },
+  { icon: "khata", name: "Khata", text: "Let regulars pay later, up to a limit you set." },
+  { icon: "chef", name: "Staff access", text: "Each person sees only the screens they need." },
+  { icon: "plus", name: "Simple to start", text: "Begin with bills and orders. Switch on the rest when you want it." },
 ];
 
 export const steps: { name: string; text: string }[] = [
