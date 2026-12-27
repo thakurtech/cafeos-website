@@ -181,26 +181,31 @@ export const questions: { q: string; a: string }[] = [
 /** Anna, the virtual guide. She must never claim to be a person. Everything she says about the product must stay true to the questions and plans above. */
 type Pick = { label: string } & ({ next: "more" } | { plan: Plan["id"]; name: string; say: string });
 export type Mood = "idle" | "wave" | "talk" | "point" | "cheer" | "think";
-/** at: a scene of the film (0 to 6) or a place on the page. did: what she says once the visitor has tried it. */
+/** at: a scene of the film (0 to 6) or a place on the page. wait: she stays until the visitor has tried it, and answers with a line from react. {n} is where the visitor's name goes; recordings leave it out. */
 export const guide: {
-  name: string; role: string; psst: string; hello: string; tickle: string[]; bye: string;
-  tour: { at: number | string; say: string; did?: string; next?: string }[]; end: string;
-  fit: Record<"start" | "more", { say: string; picks: Pick[] }>; form: string[]; formFix: string; formDone: string; askAgain: string; soundOn: string; asks: { q: string; a: string }[]; askMore: string;
+  name: string; role: string; psst: string; hello: string; met: string; shy: string; again: string; tickle: string[]; react: { dish: string[]; paint: string[]; gift: string };
+  tour: { at: number | string; say: string; wait?: "dish" | "paint"; next?: string }[]; end: string;
+  fit: Record<"start" | "more", { say: string; picks: Pick[] }>; form: string[]; formFix: string; formDone: string; askAgain: string; formNamed: string; asks: { q: string; a: string }[]; askMore: string;
 } = {
   name: "Anna", role: "Virtual guide",
-  psst: "Psst. Want to see the good bits?",
-  hello: "I'm Anna, your virtual guide. Where shall we go first?",
-  tickle: ["Hey, that tickles.", "Careful, I'm holding hot coffee!", "Again? You must be a regular."],
-  bye: "I'll be right here. I don't get coffee breaks.",
+  psst: "Hi, I'm Anna. Want the tour?",
+  hello: "I'm Anna, your virtual guide. What should I call you?",
+  met: "Lovely to meet you{n}! Where shall we go first?", shy: "No problem at all. Where shall we go first?", again: "Good to see you again{n}. Where to next?",
+  tickle: ["Hey, that tickles.", "Yes{n}? I'm listening.", "Again? You must be a regular."],
+  react: {
+    dish: ["Cold coffee. A classic.", "Bun maska! Extra butter, always.", "Cappuccino. Very smooth.", "Cheese toast. Yes, please.", "Chai! Now you're talking.", "A sandwich. Somebody's hungry."],
+    paint: ["Orange. Warm and bold.", "Blue. Cool and calm.", "Green. Fresh, I like it.", "Plum! Now that's fancy."],
+    gift: "Surprise! That one never gets old.",
+  },
   tour: [
-    { at: 1, say: "This is your menu on a guest's phone. Tap a dish. I won't judge.", did: "Ooh, good taste. Let's send it.", next: "Send to the kitchen" },
+    { at: 1, say: "This is your menu on a guest's phone. Tap a dish. I won't judge.", wait: "dish", next: "Send to the kitchen" },
     { at: 2, say: "Your order beat us here. Nobody had to shout, and nobody lost a slip." },
     { at: 3, say: "And there's your bill, with GST worked out. Maths was never my thing." },
-    { at: 4, say: "Your own app! Pick a colour. I'm not biased, but green looks good on everyone.", did: "Bold choice. It suits you." },
+    { at: 4, say: "Your own app! Pick a colour. Go on, there's no wrong answer.", wait: "paint" },
     { at: 5, say: "Guests pay today and visit later. Tap the box, this is my favourite bit." },
     { at: "#compare", say: "How we compare, honest bits included. Flip any card you like." },
   ],
-  end: "Tour done, and nobody got lost! What next?",
+  end: "That's the tour{n}, and nobody got lost! What next?",
   fit: {
     start: { say: "Hmm, let me think. What matters most to you right now?", picks: [{ label: "Faster orders and bills", plan: "starter", name: "Starter", say: "Starter. Ordering, kitchen screen, billing and reports. Short and strong, like an espresso." }, { label: "Guests who come back", next: "more" }, { label: "Many outlets or stock", plan: "pro", name: "Pro", say: "Pro. But honestly, outlets, stock and office orders are still being finished. We agree a date with you before you pay." }] },
     more: { say: "I like you already. Gift cards, passes and WhatsApp offers too?", picks: [{ label: "Yes, all of it", plan: "growth", name: "Growth", say: "Growth, this one here. Everything in Starter, plus gift cards, passes, stamps and WhatsApp offers." }, { label: "Not yet", plan: "starter", name: "Starter", say: "Then start with Starter. Move up when your regulars start asking for gift cards." }] },
@@ -215,14 +220,16 @@ export const guide: {
     { q: "Should I leave Swiggy and Zomato?", a: "No, keep them for finding new guests. Then move your regulars to your own page." },
     { q: "Can I stop when I like?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for." },
   ],
-  askAgain: "Go on. I'm all ears.", soundOn: "There, that's better! Come along, and turn it up when we reach the menu.",
+  askAgain: "Go on. I'm all ears.", formNamed: "I've filled in your name{n}. Now just your email.",
   askMore: "Ask away. If I don't know, a real person on WhatsApp will.",
 };
 
+/** A line without the visitor's name, as it is recorded. */
+export const unnamed = (line: string) => line.replace("{n}", "");
 export const greetings = ["Hello, night owl!", "Good morning!", "Good afternoon!", "Good evening!"];
 /** Everything Anna can say. Each line has a recording in public/voice/, named by voiceFile() in lib/sound.ts. */
 export const spoken = (): string[] => [
-  ...greetings.map((g) => `${g} ${guide.hello}`), ...guide.tickle, ...guide.tour.flatMap((t) => (t.did ? [t.say, t.did] : [t.say])), guide.end,
+  ...greetings.map((g) => `${g} ${guide.hello}`), ...guide.tickle, ...guide.tour.map((t) => t.say), guide.end,
   guide.fit.start.say, guide.fit.more.say, ...Object.values(guide.fit).flatMap((f) => f.picks.flatMap((p) => ("say" in p ? [p.say] : []))),
-  ...guide.form, guide.formFix, guide.formDone, ...guide.asks.map((a) => a.a), guide.askMore, guide.askAgain, guide.soundOn,
-];
+  ...guide.form, guide.formFix, guide.formDone, ...guide.asks.map((a) => a.a), guide.askMore, guide.askAgain, guide.formNamed, guide.met, guide.shy, guide.again, ...guide.react.dish, ...guide.react.paint, guide.react.gift,
+].map(unnamed);

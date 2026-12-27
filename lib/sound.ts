@@ -4,13 +4,13 @@ export type Fx = "tap" | "note" | "whoosh" | "bell" | "print" | "sweep" | "spark
 /** The name of the recording for a line. If the words change, the name changes, and tests/logic.test.ts asks for a new recording. */
 export const voiceFile = (line: string) => { let h = 5381; for (let i = 0; i < line.length; i++) h = ((h * 33) ^ line.charCodeAt(i)) >>> 0; return `${h.toString(36)}.mp3`; };
 
-let on = false, ctx: AudioContext | null = null, out: GainNode, music: GainNode, loop: AudioBufferSourceNode | null = null, voice: AudioBufferSourceNode | null = null, turn = 0, held = false;
+let on = false, ctx: AudioContext | null = null, out: GainNode, music: GainNode, listen: AnalyserNode, loop: AudioBufferSourceNode | null = null, voice: AudioBufferSourceNode | null = null, turn = 0, held = false;
 const told = new Set<() => void>(), kept = new Map<string, Promise<AudioBuffer>>(), scale = [0, 2, 4, 7, 9, 12, 14, 16], hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
 const load = (src: string) => { if (!kept.has(src)) { const p = fetch(src).then((r) => { if (!r.ok) throw new Error(src); return r.arrayBuffer(); }).then((b) => ctx!.decodeAudioData(b)); p.catch(() => kept.delete(src)); kept.set(src, p); } return kept.get(src)!; };
 const ease = (g: GainNode, to: number, s = 0.25) => { g.gain.cancelScheduledValues(ctx!.currentTime); g.gain.setTargetAtTime(to, ctx!.currentTime, s / 3); };
 
 function wake() {
-  if (!ctx) { ctx = new AudioContext(); const press = ctx.createDynamicsCompressor(); out = ctx.createGain(); music = ctx.createGain(); music.gain.value = 0; out.connect(press); music.connect(out); press.connect(ctx.destination); document.addEventListener("visibilitychange", () => { if (document.hidden) void ctx!.suspend(); else if (on && !held) void ctx!.resume(); }); }
+  if (!ctx) { ctx = new AudioContext(); const press = ctx.createDynamicsCompressor(); out = ctx.createGain(); music = ctx.createGain(); listen = ctx.createAnalyser(); listen.fftSize = 512; music.gain.value = 0; out.connect(press); music.connect(out); press.connect(ctx.destination); document.addEventListener("visibilitychange", () => { if (document.hidden) void ctx!.suspend(); else if (on && !held) void ctx!.resume(); }); }
   void ctx.resume();
   if (!loop) { loop = ctx.createBufferSource(); const me = loop; void load("/voice/music.mp3").then((b) => { if (loop !== me || !on) return; me.buffer = b; me.loop = true; me.loopStart = 0.5; me.loopEnd = 8.5; me.connect(music); me.start(0, 0.5); ease(music, 0.16, 1.5); }).catch(() => { loop = null; }); }
 }
@@ -31,9 +31,12 @@ export function hush() { turn++; try { voice?.stop(); } catch {} voice = null; i
 /** Says a line. Tells the caller when it is over; false if there is nothing to hear. */
 export function speak(line: string, over: () => void) {
   if (!on || !ctx) return false; hush(); const me = turn;
-  void load(`/voice/${voiceFile(line)}`).then((b) => { if (turn !== me || !on) return; const v = ctx!.createBufferSource(); v.buffer = b; v.connect(out); ease(music, 0.05, 0.2); v.onended = () => { if (turn === me) { ease(music, 0.16, 0.8); over(); } }; voice = v; v.start(); }).catch(() => { if (turn === me) over(); });
+  void load(`/voice/${voiceFile(line)}`).then((b) => { if (turn !== me || !on) return; const v = ctx!.createBufferSource(); v.buffer = b; v.connect(out); v.connect(listen); ease(music, 0.05, 0.2); v.onended = () => { if (turn === me) { ease(music, 0.16, 0.8); over(); } }; voice = v; v.start(); }).catch(() => { if (turn === me) over(); });
   return true;
 }
+const wave = new Float32Array(512);
+/** How loud she is right now, so her face can keep up. */
+export const level = () => { if (!on || !ctx || !voice) return 0; listen.getFloatTimeDomainData(wave); let s = 0; for (const x of wave) s += x * x; return Math.sqrt(s / 512); };
 export const ready = (line: string) => { if (on && ctx) void load(`/voice/${voiceFile(line)}`).catch(() => {}); };
 
 function tone(f: number, at: number, len: number, vol: number, type: OscillatorType = "sine", to = f) { const c = ctx!, t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to !== f) o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + 0.02); }

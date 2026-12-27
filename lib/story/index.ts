@@ -48,7 +48,7 @@ export async function mountStory(canvas: HTMLCanvasElement, opt: Options) {
   float(4, "bean", -0.42, 0.38, 0.5, 0.3, 1.6); float(4, "donut", 0.42, -0.4, 1.2, 0.48, 2); float(5, "#e06f3e", 0.5, -0.3, -3, 1.2, 0.6); float(5, "bean", 0.42, 0.42, 0.6, 0.3, 1.8); float(5, "#e8bd92", -0.5, 0.36, -3, 0.95, 0.5); float(6, "donut", 0.05, -0.36, 1.8, 0.4, 1.3);
 
   // ---- state
-  let q = 0, want = 0, now = -1, raf = 0, last = 0, clock = 0, seen = true, dead = false, tall = true, text = 0.25, vh = 8, vw = 4, paint = 0, open = 0, spin = 0, spinV = 0, spinTo = 0, dpr = 1, slow = 0, count = 0, lx = 0, ly = 0, tx = 0, ty = 0;
+  let q = 0, want = 0, now = -1, raf = 0, last = 0, clock = 0, seen = true, dead = false, tall = true, text = 0.25, vh = 8, vw = 4, paint = 0, open = 0, spin = 0, spinV = 0, spinTo = 0, dpr = 1, room = 0, roomTo = 0, rf = 0, high = 800, slow = 0, count = 0, lx = 0, ly = 0, tx = 0, ty = 0;
   const hops = S.map(() => ({ p: 0, v: 0 })), bump = D.map(() => ({ p: 0, v: 0 })), tweens: Tween[] = [], colours = [new Color(), new Color(), new Color()], mixer = new Color();
   const cut = (lane: string) => { for (let i = tweens.length; i--; ) if (tweens[i].lane === lane) tweens.splice(i, 1); };
   const tween = (lane: string, ms: number, run: Tween["run"], wait = 0, end?: () => void) => { if (opt.calm) { run(1); end?.(); return; } tweens.push({ t: 0, wait, ms, run, lane, end }); };
@@ -65,9 +65,11 @@ export async function mountStory(canvas: HTMLCanvasElement, opt: Options) {
     () => { const to = open > 0.5 ? 0 : 1, from = open; cut("gift"); hop(5, 3.4); if (to) fx("sparkle"); tween("gift", to ? 720 : 340, (k) => { open = mix(from, to, k); }, to ? 90 : 0); },
     () => { hop(6, 3.5); },
   ];
-  function pick(from: number) { fx("sweep", paint); cut("screen"); spinTo += Math.PI * 2; hop(4, 2.6); wipe(homes[from], homes[paint], 40, 300); opt.painted(paint); }
-  function arrive(i: number) { if (i === now) return; const was = now; now = i; if (was >= 0) fx("whoosh", i); if (was === 5) { cut("gift"); open = 0; } if (i === 4) { cut("screen"); app.paint(homes[paint]); opt.painted(paint); return; } if (i === 5) open = 0; doing[i](); }
-  function add(i: number) { order[i] = (order[i] + 1) % 4; const d = D[i]; faces[i].paint((g) => dish(g, d.photo, d.name, d.price, order[i])); bump[i].v += 9; buzz(9); fx("note", i); opt.ordered([...order]); }
+  const did = (what: string, n = 0) => dispatchEvent(new CustomEvent("cafeos:did", { detail: { what, n } }));
+  function pick(from: number) { did("paint", paint); fx("sweep", paint); cut("screen"); spinTo += Math.PI * 2; hop(4, 2.6); wipe(homes[from], homes[paint], 40, 300); opt.painted(paint); }
+  function arrive(i: number) { if (i === now) return; const was = now; now = i; if (was >= 0) fx("whoosh", i); if (was === 5) { cut("gift"); open = 0; } if (i === 4) { cut("screen"); app.paint(homes[paint]); opt.painted(paint); return; } if (i === 5) { open = 0; if (roomTo) return; } doing[i](); // with the guide, the box waits for a tap
+    }
+  function add(i: number) { order[i] = (order[i] + 1) % 4; const d = D[i]; faces[i].paint((g) => dish(g, d.photo, d.name, d.price, order[i])); bump[i].v += 9; buzz(9); fx("note", i); opt.ordered([...order]); if (order[i]) did("dish", i); }
 
   // ---- where everything is, for a place q along the scroll
   const put = (o: Group | Mesh, x: number, y: number, z: number, rx: number, ry: number, rz: number, s: number) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.scale.setScalar(s); };
@@ -91,12 +93,13 @@ export async function mountStory(canvas: HTMLCanvasElement, opt: Options) {
     for (const w of [...tweens]) { if (!tweens.includes(w)) continue; w.t += Math.min(ms, 50); if (w.t < w.wait) continue; const k = clamp((w.t - w.wait) / w.ms); if (k === 1) tweens.splice(tweens.indexOf(w), 1); w.run(k); if (k === 1) w.end?.(); }
     for (const s of [...hops, ...bump]) { s.v += (-s.p * 210 - s.v * 15) * dt; s.p += s.v * dt; }
     spinV += ((spinTo - spin) * 85 - spinV * 13) * dt; spin += spinV * dt; if (!held && Math.abs(spinTo - spin) < 0.002 && Math.abs(spinV) < 0.01 && spinTo) spin = spinTo = spinV = 0;
+    if (room !== roomTo) { room = opt.calm || Math.abs(room - roomTo) < 0.5 ? roomTo : mix(room, roomTo, 1 - Math.exp(-9 * dt)); fit(); }
     lx = mix(lx, tx, 1 - Math.exp(-7 * dt)); ly = mix(ly, ty, 1 - Math.exp(-7 * dt));
     S.forEach((g, i) => {
       const d = q - i, near = opt.calm ? (d === 0 ? 1 : 0) : i === 0 ? 1 : clamp((d + 0.68) / 0.55), go = opt.calm || i === STEPS - 1 ? 0 : clamp((d - 0.26) / 0.6); g.visible = near > 0 && go < 1; if (!g.visible) return;
-      const rise = i === 1 || i === STEPS - 1 ? 0 : (1 - out(near)) * -vh * 0.95, away = i < 2 ? 0 : go * go * (tall ? (i % 2 ? 1 : -1) * vw * 1.7 : vw * 0.9), cx = tall ? 0 : i === STEPS - 1 ? 0 : vw * 0.235, cy = i === STEPS - 1 ? (tall ? -0.13 : -0.12) * vh : tall ? -(text / 2 + (i === 0 ? 0.055 : i === 4 ? 0.045 : i === 5 ? 0.02 : 0.005)) * vh : 0;
-      g.position.set(cx + away, cy + rise + hops[i].p * 0.3, 0); g.rotation.set(i === STEPS - 1 ? 0.26 : i === 0 ? 0.1 : (1 - near) * 0.5, i > 1 && i < STEPS - 1 ? (1 - out(near)) * -1.4 + go * (tall && i % 2 === 0 ? -1.2 : 1.2) : 0, 0); poses[i](near, go);
-      const show = clamp(1.35 - Math.abs(d) * 1.9); for (const f of drifts[i]) { const low = tall ? f.y * 0.62 - 0.17 : f.y * 0.95; f.o.visible = show > 0; f.o.position.set(f.x * vw * (tall ? 1 : 0.62) - away, low * vh + d * f.deep * vh * 0.22 + bob(f.x * 9, 0.1) - g.position.y, f.z); f.o.rotation.set(clock * 0.3 + f.x * 5, clock * 0.4 + d * 2, f.y * 4); f.o.scale.setScalar(f.s * show); }
+      const rise = i === 1 || i === STEPS - 1 ? 0 : (1 - out(near)) * -vh * 0.95, away = i < 2 ? 0 : go * go * (tall ? (i % 2 ? 1 : -1) * vw * 1.7 : vw * 0.9), cx = tall ? 0 : i === STEPS - 1 ? 0 : vw * 0.235, cy = (rf / 2) * vh + (i === STEPS - 1 ? (tall ? -0.13 : -0.12) * vh : tall ? -(text / 2 + (i === 0 ? 0.055 : i === 4 ? 0.045 : i === 5 ? 0.02 : 0.005)) * vh : 0);
+      g.position.set(cx + away, cy + rise + hops[i].p * 0.3, 0); g.rotation.set(i === STEPS - 1 ? 0.26 : i === 0 ? 0.1 : (1 - near) * 0.5, i > 1 && i < STEPS - 1 ? (1 - out(near)) * -1.4 + go * (tall && i % 2 === 0 ? -1.2 : 1.2) : 0, 0); g.scale.setScalar(tall && i === 0 && rf ? clamp(((high - 345 - room) / (high - 345)) * ((1 - text) / (1 - text - rf)) * 1.04, 0.6, 1) : 1); poses[i](near, go);
+      const show = clamp(1.35 - Math.abs(d) * 1.9); for (const f of drifts[i]) { const low = (tall ? f.y * 0.62 - 0.17 : f.y * 0.95) * (1 - rf) + rf / 2; f.o.visible = show > 0; f.o.position.set(f.x * vw * (tall ? 1 : 0.62) - away, low * vh + d * f.deep * vh * 0.22 + bob(f.x * 9, 0.1) - g.position.y, f.z); f.o.rotation.set(clock * 0.3 + f.x * 5, clock * 0.4 + d * 2, f.y * 4); f.o.scale.setScalar(f.s * show); }
     });
     const n = clamp(Math.floor(q), 0, STEPS - 1), m = Math.min(STEPS - 1, n + 1), k = both(clamp((q - n - 0.2) / 0.6)), of = (i: number) => (i === 4 ? TINT[paint] : ROOM[i]); [air.uniforms.a, air.uniforms.b, air.uniforms.c].forEach((u, i) => { colours[i].lerp(mixer.set(of(n)[i]).lerp(new Color(of(m)[i]), k), count < 3 ? 1 : 1 - Math.exp(-12 * dt)); u.value.copy(colours[i]); }); air.uniforms.t.value = clock * 0.5;
     cam.position.set(lx * 0.75, ly * 0.45, cam.position.z); cam.lookAt(0, 0, 0); gl.render(scene, cam); if (seen && !dead) raf = requestAnimationFrame(tick);
@@ -104,14 +107,17 @@ export async function mountStory(canvas: HTMLCanvasElement, opt: Options) {
   const wake = () => { if (!raf && seen && !dead) { last = 0; raf = requestAnimationFrame(tick); } };
   let top = 0, len = 1;
   function read() { want = clamp((scrollY - top) / len) * (STEPS - 1); }
-  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; tall = w / h < 1; const a = w / h; text = 200 / h; vh = tall ? Math.max(6.1 / (1 - text), 4.3 / a) : Math.max(5.9, 9.4 / a); vw = vh * a; cam.aspect = a; cam.position.z = vh / 2 / Math.tan((14 * Math.PI) / 180); cam.updateProjectionMatrix(); air.uniforms.r.value = a; gl.setPixelRatio(Math.min(dpr, Math.max(1, Math.sqrt(2.6e6 / (w * h))))); gl.setSize(w, h, false); const r = opt.section.getBoundingClientRect(); top = r.top + scrollY; len = Math.max(1, r.height - h); read(); }
+  /** Everything above the guide's card: the scene gets smaller and moves up while she talks. */
+  function fit() { const a = cam.aspect; rf = room / high; vh = tall ? Math.max(6.1 / Math.max(0.3, 1 - text - rf), 4.3 / a) : Math.max(5.9 / (1 - rf), 9.4 / a); vw = vh * a; cam.position.z = vh / 2 / Math.tan((14 * Math.PI) / 180); cam.updateProjectionMatrix(); }
+  function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; tall = w / h < 1; const a = w / h; text = 200 / h; high = h; cam.aspect = a; fit(); air.uniforms.r.value = a; gl.setPixelRatio(Math.min(dpr, Math.max(1, Math.sqrt(2.6e6 / (w * h))))); gl.setSize(w, h, false); const r = opt.section.getBoundingClientRect(); top = r.top + scrollY; len = Math.max(1, r.height - h); read(); }
 
   // ---- fingers
   const ray = new Raycaster(), m = new Vector2(); let held: { x: number; y: number; moved: boolean; id: number } | null = null;
   const find = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); m.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2); ray.setFromCamera(m, cam); const i = Math.max(0, now), hit = ray.intersectObjects(S[i].children.filter((c) => c.visible && !drifts[i].some((d) => d.o === c)), true)[0]; let o = hit?.object ?? null; while (o && o.userData.dish === undefined && o.parent && o.parent !== S[i]) o = o.parent; return o; };
   const down = (e: PointerEvent) => { if (!e.button) held = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId }; };
   const move = (e: PointerEvent) => { if (held?.id === e.pointerId) { const d = e.clientX - held.x; if (!held.moved && Math.abs(d) > 7) { held.moved = true; canvas.setPointerCapture(e.pointerId); } if (held.moved && !opt.calm) spinTo = d * 0.012; } else if (e.pointerType === "mouse") { tx = (e.clientX / innerWidth) * 2 - 1; ty = 1 - (e.clientY / innerHeight) * 2; canvas.style.cursor = find(e) ? "pointer" : "grab"; } };
-  const up = (e: PointerEvent) => { const h = held; held = null; if (!h || h.id !== e.pointerId) return; if (h.moved) { spinTo = Math.abs(spinV) > 7 ? Math.PI * 2 * Math.sign(spinV) : 0; return; } if (e.type !== "pointerup") return; const o = find(e); if (!o) return; if (now === 1) { if (o.userData.dish !== undefined) add(o.userData.dish as number); } else { buzz(9); doing[now](); } };
+  const up = (e: PointerEvent) => { const h = held; held = null; if (!h || h.id !== e.pointerId) return; if (h.moved) { spinTo = Math.abs(spinV) > 7 ? Math.PI * 2 * Math.sign(spinV) : 0; return; } if (e.type !== "pointerup") return; const o = find(e); if (!o) return; if (now === 1) { if (o.userData.dish !== undefined) add(o.userData.dish as number); } else { buzz(9); if (now === 5 && open < 0.5) did("gift"); doing[now](); } };
+  const make_room = (e: Event) => { roomTo = (e as CustomEvent<number>).detail; }; addEventListener("cafeos:room", make_room);
   let level: [number, number] | null = null; const tilt = (e: DeviceOrientationEvent) => { if (e.gamma === null || e.beta === null) return; level ??= [e.gamma, e.beta]; level[0] += (e.gamma - level[0]) * 0.015; level[1] += (e.beta - level[1]) * 0.015; tx = clamp((e.gamma - level[0]) / 14, -1, 1); ty = clamp((level[1] - e.beta) / 14, -1, 1); };
   if (!opt.calm && matchMedia("(pointer: coarse)").matches && "DeviceOrientationEvent" in window && !("requestPermission" in DeviceOrientationEvent)) addEventListener("deviceorientation", tilt);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }), ro = new ResizeObserver(size), lost = (e: Event) => { e.preventDefault(); free(); opt.failed(); };
@@ -120,7 +126,7 @@ export async function mountStory(canvas: HTMLCanvasElement, opt: Options) {
   canvas.addEventListener("pointerdown", down); canvas.addEventListener("pointermove", move); canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up); canvas.addEventListener("webglcontextlost", lost); addEventListener("scroll", read, { passive: true }); io.observe(canvas); ro.observe(canvas); ro.observe(opt.section); tick(performance.now());
   function handle() { return { colour: (i: number) => { if (i === paint) return; const a = paint; paint = i; pick(a); }, free }; }
   function free() {
-    if (dead) return; dead = true; make.forget(); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("scroll", read); removeEventListener("deviceorientation", tilt); canvas.removeEventListener("pointerdown", down); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerup", up); canvas.removeEventListener("pointercancel", up); canvas.removeEventListener("webglcontextlost", lost);
+    if (dead) return; dead = true; make.forget(); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("scroll", read); removeEventListener("cafeos:room", make_room); removeEventListener("deviceorientation", tilt); canvas.removeEventListener("pointerdown", down); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerup", up); canvas.removeEventListener("pointercancel", up); canvas.removeEventListener("webglcontextlost", lost);
     scene.traverse((o) => { if (!(o instanceof Mesh)) return; o.geometry.dispose(); if (o instanceof InstancedMesh) o.dispose(); for (const x of ([] as Material[]).concat(o.material)) { for (const v of Object.values(x)) if (v instanceof CanvasTexture) v.dispose(); x.dispose(); } }); scene.environment?.dispose(); gl.dispose();
   }
   return handle();

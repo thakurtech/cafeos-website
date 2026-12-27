@@ -46,6 +46,8 @@ export function SignUp() {
     const id = new URLSearchParams(location.search).get("plan") ?? "";
     if (new URLSearchParams(location.search).get("pay") === "monthly") setPay("monthly");
     if (plans.some((p) => p.id === id)) setV((x) => ({ ...x, plan: id }));
+    const met = () => { let n = ""; try { n = sessionStorage.getItem("guide-name") ?? ""; } catch {} if (n) setV((x) => (x.name ? x : { ...x, name: n })); }; // told to Anna
+    met(); addEventListener("cafeos:name", met); return () => removeEventListener("cafeos:name", met);
   }, []);
 
   useEffect(() => { // after the first tap, put the cursor in the next question
