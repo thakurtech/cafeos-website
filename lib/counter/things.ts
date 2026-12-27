@@ -1,4 +1,4 @@
-import { InstancedMesh, Object3D, Color, BoxGeometry, BufferGeometry, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, LatheGeometry, type Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, type MeshStandardMaterialParameters, PlaneGeometry, RepeatWrapping, Shape, ShapeGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector2, Vector3 } from "three";
+import { BufferAttribute, InstancedMesh, Object3D, Color, ShaderMaterial, BoxGeometry, BufferGeometry, CanvasTexture, CapsuleGeometry, CatmullRomCurve3, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group, LatheGeometry, type Material, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, type MeshStandardMaterialParameters, PlaneGeometry, RepeatWrapping, Shape, ShapeGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector2, Vector3 } from "three";
 import { mergeGeometries, toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import { HOT, mark, say, type Pen } from "./draw";
 
@@ -99,11 +99,17 @@ export function paper(t: CanvasTexture) {
 }
 export function bag() {
   const G = new Group(), g = new BoxGeometry(1.7, 2.1, 0.8, 1, 8, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (Math.abs(p.getZ(i)) < 0.01 && Math.abs(p.getX(i)) > 0.8) p.setX(i, p.getX(i) * (1 - (0.05 * (p.getY(i) + 1.05)) / 2.1));
-  G.add(at(mesh(toCreasedNormals(g, 0.5), matte("#d2a878", { roughness: 0.9 })), 0, 1.05, 0), at(plate(0.86, 0.86, 0.02, new MeshBasicMaterial({ map: sheet(384, 384, (c) => { mark(c, 192, 154, 192); say(c, "CafeOS", 192, 346, { s: 88, w: 800, ls: -0.05, a: "center" }); }), transparent: true })), 0, 1.38, 0.404));
+  const sides = toCreasedNormals(g, 0.5), cutTop = (n: string) => { const a = sides.attributes[n], w = a.itemSize, all = Array.from(a.array); all.splice(192 * w, 12 * w); sides.setAttribute(n, new BufferAttribute(new Float32Array(all), w)); }; for (const n of Object.keys(sides.attributes)) cutTop(n);
+  G.add(at(mesh(sides, matte("#d2a878", { roughness: 0.9, side: DoubleSide })), 0, 1.05, 0), at(plate(0.86, 0.86, 0.02, new MeshBasicMaterial({ map: sheet(384, 384, (c) => { mark(c, 192, 154, 192); say(c, "CafeOS", 192, 346, { s: 88, w: 800, ls: -0.05, a: "center" }); }), transparent: true })), 0, 1.38, 0.404));
   for (const z of [0.3, -0.3]) G.add(mesh(new TubeGeometry(new CatmullRomCurve3([[-0.38, 2.02], [-0.36, 2.3], [-0.2, 2.58], [0, 2.65], [0.2, 2.58], [0.36, 2.3], [0.38, 2.02]].map(([x, y]) => new Vector3(x, y, z * (1 + 0.1 * clamp((y - 2.2) * 2))))), 32, 0.026, 8), matte("#a87c4c", { roughness: 0.8 }))); return pack(G);
 }
 /** The order that flies from the phone to the kitchen screen. */
 export function slip() {
   const G = new Group(), face = sheet(192, 242, (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, 192, 242); g.fillStyle = HOT; g.fillRect(0, 0, 192, 74); g.fillStyle = "#c8cfca"; for (let i = 0; i < 3; i++) { g.beginPath(); g.roundRect(27, 104 + i * 41, i === 1 ? 96 : 138, 18, 9); g.fill(); } });
   G.add(slab(0.62, 0.78, 0.045, 0.1, 0.012, matte(HOT)), at(plate(0.6, 0.76, 0.09, new MeshBasicMaterial({ map: face })), 0, 0, 0.024)); return G;
+}
+/** A ring that runs out across the counter from where someone tapped. */
+export function ripple() {
+  const m = new ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { k: { value: 0 }, c: { value: new Color(HOT) } }, vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying vec2 v; uniform float k; uniform vec3 c; void main(){ float d = length(v - .5) * 2., e = 1. - pow(1. - k, 3.), a = smoothstep(e - .3, e - .02, d) * (1. - smoothstep(e - .02, e, d)); gl_FragColor = vec4(c, a * (1. - k));\n#include <colorspace_fragment>\n}" });
+  const o = new Mesh(new PlaneGeometry(1, 1), m); o.rotation.x = -Math.PI / 2; o.position.y = 0.012; o.visible = false; o.renderOrder = 2; return o;
 }

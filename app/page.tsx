@@ -4,7 +4,7 @@ import { Day, Earnings } from "@/components/sell";
 import { Alive } from "@/components/alive";
 import { Counter } from "@/components/counter";
 import { FeatureCards } from "@/components/feature-cards";
-import { Film, WatchFilm } from "@/components/film";
+import { Film, SeeIt } from "@/components/film";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
@@ -27,7 +27,7 @@ export default function Home() {
             <p><b>The billing and ordering system for cafes.</b> With gift cards, coffee passes and WhatsApp offers that bring guests back.</p>
             <div className="row">
               <a className="btn" href="/start">Get CafeOS</a>
-              <WatchFilm />
+              <SeeIt />
             </div>
           </div>
           <Counter />

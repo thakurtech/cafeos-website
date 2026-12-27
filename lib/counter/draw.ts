@@ -79,12 +79,22 @@ export function bill(g: Pen) {
   box(g, 44, 548, 232, 62, 31, "#1f6b45"); say(g, "Paid by UPI", 160, 590, { s: 32, a: "center", c: "#fff" }); say(g, "Thank you, Kabir", W / 2, 692, { s: 34, w: 600, a: "center", c: SOFT });
 }
 
+function code(g: Pen, link: string, x: number, y: number, s: number) { const { size, data } = encode(link, { border: 0, ecc: "M" }), q = s / size; g.fillStyle = INK; data.forEach((row, b) => row.forEach((on, a) => { if (on) g.fillRect(Math.floor(x + a * q), Math.floor(y + b * q), Math.ceil(q), Math.ceil(q)); })); }
 /** What the table card says. The code is real: it opens the guest demo. 512 by 688. */
 export function tableCard(g: Pen, link: string) {
-  g.fillStyle = "#fffdf9"; g.fillRect(0, 0, 512, 688); say(g, "Your cafe", 256, 84, { s: 53, w: 800, a: "center" });
-  const { size, data } = encode(link, { border: 0, ecc: "M" }), q = 364 / size; g.fillStyle = INK;
-  data.forEach((row, y) => row.forEach((on, x) => { if (on) g.fillRect(Math.floor(74 + x * q), Math.floor(126 + y * q), Math.ceil(q), Math.ceil(q)); }));
+  g.fillStyle = "#fffdf9"; g.fillRect(0, 0, 512, 688); say(g, "Your cafe", 256, 84, { s: 53, w: 800, a: "center" }); code(g, link, 74, 126, 364);
   say(g, "Scan to order", 256, 574, { s: 47, w: 800, a: "center", c: HOT }); say(g, "Table 4", 256, 630, { s: 33, w: 600, a: "center", c: SOFT });
+}
+/** The phone looking at that card. k runs 0 to 1 as it finds the code. */
+export function camera(g: Pen, link: string, k: number) {
+  const b = g.createLinearGradient(0, 0, 0, 1194); b.addColorStop(0, "#cfd6cd"); b.addColorStop(0.6, "#dfe2d8"); b.addColorStop(0.62, "#c59a6e"); b.addColorStop(1, "#a97a4e"); g.fillStyle = b; g.fillRect(0, 0, 554, 1194);
+  box(g, 102, 276, 350, 470, 24, "#fff"); say(g, "Your cafe", 277, 336, { s: 38, w: 800, a: "center" }); code(g, link, 152, 366, 250); say(g, "Scan to order", 277, 690, { s: 34, w: 800, a: "center", c: HOT });
+  const h = 200 - 56 * k, y = 491; g.strokeStyle = k > 0.75 ? HOT : "#fff"; g.lineWidth = 11; g.lineCap = "round"; for (const [a, c] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.beginPath(); g.moveTo(277 + a * h, y + c * (h - 74)); g.lineTo(277 + a * h, y + c * (h - 28)); g.quadraticCurveTo(277 + a * h, y + c * h, 277 + a * (h - 28), y + c * h); g.lineTo(277 + a * (h - 74), y + c * h); g.stroke(); }
+}
+export function menu(g: Pen) {
+  const [, main, , page] = PAINTS[0]; g.fillStyle = page; g.fillRect(0, 0, 554, 1194); say(g, "8:30", 56, 60, { s: 27 }); dot(g, 277, 48, 14, "#050706"); say(g, "Your cafe", 42, 146, { s: 50, w: 800 }); say(g, "Table 4", 512, 142, { s: 27, w: 600, c: SOFT, a: "right" });
+  ([["cold", "Cold coffee", "₹150"], ["bun", "Bun maska", "₹80"], ["cappuccino", "Cappuccino", "₹170"], ["toast", "Cheese toast", "₹160"], ["chai", "Masala chai", "₹60"], ["cold", "Iced latte", "₹180"]] as const).slice(0, 6).forEach(([p, n, r], i) => { const x = 32 + (i % 2) * 252, y = 186 + Math.floor(i / 2) * 288; box(g, x, y, 238, 272, 28, "#fff"); photo(g, p, x + 9, y + 9, 220, 180, 21, 1); say(g, n, x + 18, y + 222, { s: 26, w: 800 }); say(g, r, x + 18, y + 254, { s: 23, w: 600, c: SOFT }); dot(g, x + 206, y + 236, 20, main); say(g, "+", x + 206, y + 247, { s: 32, w: 600, a: "center", c: "#fff" }); });
+  box(g, 32, 1070, 490, 84, 42, main); say(g, "See your order", 277, 1122, { s: 31, a: "center", c: "#fff" });
 }
 
 /* Cards that come out of the gift box. 640 by 400 each. */

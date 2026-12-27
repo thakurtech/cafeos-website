@@ -20,14 +20,15 @@ export type FeatureId = "gift" | "whatsapp";
 export type Feature = { id: FeatureId; name: string; title: string; text: string };
 
 /** The live 3D counter at the top of the homepage. The scene is in lib/counter/, the buttons in components/counter.tsx. */
-export const counter: { hint: string; acts: { id: "app" | "kitchen" | "gift" | "bill" | "scan"; name: string; title: string; text: string; link?: [string, string] }[] } = {
-  hint: "Tap anything on the counter. Drag it to turn it.",
+export const counter: { hint: string; acts: { id: "scan" | "kitchen" | "bill" | "app" | "gift" | "pickup"; name: string; title: string; text: string; link?: [string, string] }[] } = {
+  hint: "Tap anything. Pick it up. Throw it.",
   acts: [
-    { id: "app", name: "Your app", title: "Your own app, in your colour.", text: "Tap again for the next colour." },
+    { id: "scan", name: "QR order", title: "One scan opens your menu.", text: "No app needed.", link: ["Try it as a guest", "/table"] },
     { id: "kitchen", name: "Kitchen", title: "Straight to the kitchen.", text: "No shouting and no lost slips." },
-    { id: "gift", name: "Gift cards", title: "Gift cards and coffee passes.", text: "You get paid first." },
     { id: "bill", name: "Bill", title: "The bill is done.", text: "UPI, cash or card, with GST worked out." },
-    { id: "scan", name: "QR order", title: "One scan opens your menu.", text: "This code is real. Scan it, or", link: ["order as a guest", "/table"] },
+    { id: "app", name: "Your app", title: "Your own app, in your colour.", text: "Tap again for the next colour." },
+    { id: "gift", name: "Gift cards", title: "Gift cards and coffee passes.", text: "You get paid first." },
+    { id: "pickup", name: "Order ahead", title: "Ordered ahead, ready to go.", text: "On your own page, with no commission." },
   ],
 };
 

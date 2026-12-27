@@ -24,7 +24,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Comparison and founder sections | `compare` and `founder` in `content/site.ts`, layout in `app/page.tsx` |
 | Sign up (questions in `content/site.ts`) | `components/sign-up.tsx`, page `app/start/`, fields in `public/__forms.html` |
 | Google button in the sign up | `components/google-fill.tsx` |
-| Video | `components/film.tsx`. `public/video/launch-wide.mp4` and `launch-tall.mp4` are the ad for computers and phones, `-loop.mp4` their silent previews, `launch.vtt` the captions. `ad.mp4` and `cafeos.mp4` are older films, kept because their links were shared |
+| Video, and the full-screen player that grows out of the button | `components/film.tsx`. Call it "See it in action", never an ad. `public/video/launch-wide.mp4` and `launch-tall.mp4` are the ad for computers and phones, `-loop.mp4` their silent previews, `launch.vtt` the captions. `ad.mp4` and `cafeos.mp4` are older films, kept because their links were shared |
 | Photos (transparent WebP; AI-generated people except `founder.webp`, a real photo: do not alter the face) | `public/photos/` |
 | Colours, type, layout | `app/globals.css` (tokens at the top) |
 | Tests | `tests/logic.test.ts` |
@@ -53,7 +53,10 @@ Very large tight headlines, live 3D things, cut-out photos, white floating cards
 Colours: pale grey-green, white, near-black, one orange for actions, one deep green. One feature per block, never behind tabs, and only features that work today.
 Every feature block has one small thing to use, and it should feel good: bills print, cards turn, passes get stamped.
 The owner asked for a page that moves and responds (Dec 2026). Keep these limits:
-- The hero counter says hello once, for under five seconds. After that it moves only when someone taps, drags, points or scrolls, and it stops drawing when nothing moves or it is off screen.
+- The hero counter shows each thing once, about two seconds each, and stops at the first touch, when it leaves the screen, or with its pause button. After that it moves only when someone taps, drags, tilts the phone, points or scrolls, and it stops drawing when nothing moves.
+- Quick beats slow: an answer to a tap starts at once and is over in about half a second. Reveals are finished by the time a thing is properly on screen.
+- Scroll effects may only move, resize or fade (`translate`, `scale`, `rotate`, `opacity`). `clip-path`, `mask` and filters made phones stutter.
+- 3D is built in small steps (`breathe()`), so the page never freezes while it loads. Shapes with the same material are joined (`pack()`). Keep one frame under 80 draw calls.
 - Sections come in with the scroll, in CSS only (`animation-timeline: view()`). A browser without it shows the finished page, so never hide content any other way.
 - "Follow one order" stays the only scene that holds the page while you scroll. Its four buttons do the same thing, and it swaps without movement when someone asks for less motion.
 - The film on the front phone in "A website they'll play with" and the preview of the ad play only while in view, without sound. 3D icons turn once when seen and when touched.
