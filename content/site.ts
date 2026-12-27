@@ -15,7 +15,7 @@ export const site = {
 /** "ready" = works end to end in the product today. "building" = we agree a date with the cafe before it pays. */
 export type Status = "ready" | "building";
 
-export type FeatureId = "gift" | "pass" | "whatsapp";
+export type FeatureId = "gift" | "whatsapp";
 export type Feature = { id: FeatureId; name: string; title: string; text: string };
 
 /** One order, followed from the table and back again. The scene is in components/trip.tsx. */
@@ -26,10 +26,22 @@ export const trip: { short: string; title: string; text: string }[] = [
   { short: "Return", title: "And they come back.", text: "Their stamps and their usual are on their phone, in your cafe's own app." },
 ];
 
+/** The phone visitors can play with. It is in components/pocket.tsx. */
+export const pocket = { title: "Your own app, in your colour.", text: "Your name on the icon. Guests keep it on their phone, with the menu, their stamps, passes and gifts inside.", pick: "Pick your cafe's colour", note: "Tap a dish, drag the pile, open the wallet. It's a demo, so nothing is ordered." };
+export const pocketMenu: { name: string; price: number; photo: string; about: string }[] = [
+  { name: "Cold coffee", price: 150, photo: "/food/cold.webp", about: "Shaken with ice, cocoa on top." },
+  { name: "Cappuccino", price: 170, photo: "/food/cappuccino.webp", about: "Double shot, thick foam." },
+  { name: "Bun maska", price: 80, photo: "/food/bun.webp", about: "Soft bun, cold butter." },
+  { name: "Cheese toast", price: 160, photo: "/food/toast.webp", about: "Green chilli and lots of cheese." },
+  { name: "Masala chai", price: 60, photo: "/food/chai.webp", about: "Boiled slowly with ginger." },
+  { name: "Banana bread", price: 140, photo: "/food/banana.webp", about: "One loaf a day, still warm." },
+  { name: "Filter coffee", price: 80, photo: "/food/filter.webp", about: "Strong, milky and frothy." },
+  { name: "Sandwich", price: 180, photo: "/food/sandwich.webp", about: "Grilled, with mint chutney." },
+];
+
 /** The big feature blocks, in page order. Their cards are in components/feature-cards.tsx. */
 export const features: Feature[] = [
   { id: "gift", name: "Gift cards", title: "Sell Diwali before Diwali.", text: "Guests buy a gift card today and someone new walks in to spend it. You get paid first." },
-  { id: "pass", name: "Subscriptions", title: "Regulars who pay upfront.", text: "Sell a monthly coffee or lunch pass. You know what is coming in before the month begins." },
   { id: "whatsapp", name: "WhatsApp marketing", title: "Bring them back.", text: "Send the right offer to guests who agreed to hear from you, on the app they already open all day." },
 ];
 

@@ -76,8 +76,6 @@ h1 { position: absolute; inset: 0.5rem 0 auto; text-align: center; font-size: cl
 .name { font-weight: 700; font-size: 1.125rem; margin-bottom: 1.1rem; }
 .feat .lead { margin-top: 1.6rem; }
 .feat-gift { background: #fff; }
-.feat-pass { background: var(--hot); color: #fff; }
-.feat-pass .lead { color: #fff; }
 .feat-gift .stage, .feat-whatsapp .stage { order: -1; }
 .stage { position: relative; height: clamp(34rem, 50vw, 44rem); }
 .photo { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 92%; width: auto; max-width: none; }
@@ -111,10 +109,7 @@ input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; backgro
 input[type="range"]::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--hot); border: 5px solid #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); }
 input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--hot); border: 5px solid #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); }
 
-.stage-pass, .stage-whatsapp { display: grid; place-items: center; }
-.pass { width: min(31rem, 100%); background: #fff; color: var(--ink); border-radius: 1.75rem; padding: clamp(1.5rem, 3vw, 2.25rem); }
-.pass .big { font-size: clamp(3.75rem, 7vw, 6rem); line-height: 1; margin-block: 1.5rem 1.75rem; }
-.pass .cups { gap: 0.5rem; margin-bottom: 1.75rem; }
+.stage-whatsapp { display: grid; place-items: center; }
 .chat { width: min(29rem, 100%); }
 .thread { background: #fff; border-radius: 1.5rem; padding: 1.4rem 1.4rem 1.6rem; min-height: 15.5rem; margin-block: 0.4rem 0.9rem; }
 .chat .pick button { background: #fff; }
@@ -248,13 +243,7 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
 .flip:hover .face:not(.rear) { transform: rotateY(-14deg); }
 .flip.turned:hover .face:not(.rear) { transform: rotateY(-180deg); }
 
-.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; margin-bottom: 1.75rem; }
-.stamps i { aspect-ratio: 1; border-radius: 50%; border: 2px dashed #c3cac4; display: grid; place-items: center; }
-.stamps svg { width: 62%; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
-.stamps .on { background: var(--green); border: 0; rotate: var(--turn); animation: stamp 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
-.stamps .on svg { opacity: 1; }
 @keyframes stamp { from { transform: scale(1.9); opacity: 0; } }
-.pass .big { animation: pop 0.3s; }
 .sent::after { content: "Delivered"; display: block; margin-top: 0.2rem; font-size: 0.875rem; color: #3d6b2e; }
 .typing { display: flex; gap: 0.3rem; }
 .typing i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--soft); animation: dot 0.9s infinite alternate; }
@@ -301,6 +290,27 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
 
 /* Answers open smoothly where the browser can */
 :root { interpolate-size: allow-keywords; } .faq details::details-content { height: 0; overflow: clip; transition: height 0.35s, content-visibility 0.35s allow-discrete; } .faq details[open]::details-content { height: auto; } summary::after { transition: rotate 0.35s; }
+
+/* The cafe's own app, to play with. Sizes inside the phone are in ems, so it scales as one piece. */
+.pocket { --ease: cubic-bezier(0.22, 1.18, 0.36, 1); background: var(--main); color: #fff; overflow: clip; transition: background-color 0.6s; }
+.pk-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(4rem, 7vw, 6.5rem); }
+.pk-text .lead { color: #fff; margin-top: 1.5rem; max-width: 36ch; } .pk-text fieldset { margin: 2.25rem 0 0; padding: 0; border: 0; } .pk-text legend { padding: 0; font-weight: 700; margin-bottom: 0.8rem; } .pk-note { margin-top: 1.5rem; font-size: 0.9375rem; max-width: 40ch; }
+.pk-paints { display: flex; flex-wrap: wrap; gap: 0.7rem; } .pk-paints button { width: 3.1rem; height: 3.1rem; border: 4px solid #fff; border-radius: 50%; background: var(--c); transition: scale 0.3s var(--ease); } .pk-paints [aria-pressed="true"] { scale: 1.22; } .pk-paints button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pk-phone { position: relative; justify-self: center; font-size: clamp(0.95rem, 1.35vw, 1.2rem); line-height: 1.25; width: 19.2em; height: 38em; border: 0.6em solid #0c1210; border-radius: 3.1em; background: var(--page); color: var(--ink); overflow: hidden; box-shadow: 0 3em 5em -2em rgb(0 0 0 / 0.6); transition: background-color 0.6s; }
+.pk-phone button { font: inherit; } .pk-phone svg { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .pk-phone :is(i, em) { font-style: normal; }
+.pk-head { position: absolute; z-index: 40; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; height: 5.2em; padding: 1.1em 0.9em 0.4em 1.2em; background: linear-gradient(var(--page) 75%, #0000); transition: opacity 0.2s, translate 0.35s; } .pk-head > b { font-size: 1.6em; font-weight: 800; letter-spacing: -0.055em; } .away { opacity: 0; } .pk-head.away { translate: 0 -2em; }
+.pk-views { position: relative; display: flex; padding: 0.2em; border-radius: 9em; background: #fff; } .pk-views > i { position: absolute; left: 0.2em; width: 2.5em; height: 2.5em; border-radius: 50%; background: var(--main); transform: translateX(calc(var(--n) * 2.5em)); transition: transform 0.4s var(--ease), background-color 0.6s; } .pk-views button { position: relative; display: grid; place-items: center; width: 2.5em; height: 2.5em; padding: 0; border: 0; border-radius: 50%; background: none; transition: color 0.2s; } .pk-views [aria-pressed="true"] { color: #fff; }
+.pk-area { position: absolute; inset: 5.2em 0 0; transition: translate 0.5s var(--ease), opacity 0.3s; } .pk-area.left { translate: -100% 0; opacity: 0; } .pk-area.right { translate: 100% 0; opacity: 0; } .pk-area.loose { cursor: grab; touch-action: pan-y; } .loose:active { cursor: grabbing; }
+.t0 { --card: var(--main); --on: #fff; } .t1 { --card: var(--mid); --on: var(--ink); } .t2 { --card: color-mix(in srgb, var(--deep) 42%, #0d1110); --on: #fff; } .t3 { --card: #fff; --on: var(--ink); }
+.pk-dish { position: absolute; left: 0; top: 0; width: 10em; padding: 0.35em; border: 0; border-radius: 1.1em; background: var(--card); color: var(--on); text-align: left; transform-origin: 0 0; box-shadow: 0 -0.3em 1.6em -0.8em rgb(0 0 0 / 0.55); user-select: none; -webkit-user-select: none; transition: transform 0.62s calc(var(--i) * 14ms) var(--ease), opacity 0.25s, background-color 0.6s, border-radius 0.4s; } .loose:active .pk-dish { transition-duration: 0s, 0.25s, 0.6s, 0.4s; transition-delay: 0s; } .pk-dish.gone, .pk-card.gone { opacity: 0; }
+.pk-dish b { display: block; padding: 0.25em 0.45em 0; font-size: 0.98em; font-weight: 800; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; } .pk-dish small { display: block; padding: 0.15em 0.55em 0.45em; font-size: 0.72em; font-weight: 700; color: inherit; } .pk-dish img { width: 100%; height: auto; border-radius: 0.85em; pointer-events: none; }
+.tight .pk-dish:not(.up) small { opacity: 0; } .pk-dish small { transition: opacity 0.2s; }
+.pk-back { position: absolute; z-index: 50; left: 0.9em; top: 1.15em; display: grid; place-items: center; width: 3em; height: 3em; padding: 0; border: 0; border-radius: 50%; background: #fff; animation: pop 0.3s; }
+.pk-more { position: absolute; z-index: 45; inset: auto 1.2em 1.5em; display: grid; gap: 1em; } .pk-more p { font-size: 1.35em; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; animation: pk-rise 0.45s 0.14s backwards var(--ease); } .pk-more button { min-height: 3.5em; border: 0; border-radius: 9em; background: var(--main); color: #fff; font-weight: 750; animation: pk-rise 0.45s 0.22s backwards var(--ease); transition: background-color 0.6s, scale 0.15s; } .pk-more button:active { scale: 0.96; } .pk-more.low { inset: 17.4em 1.2em 1.5em; align-content: space-between; } .pk-more.low p { font-size: 1.75em; letter-spacing: -0.05em; line-height: 1.02; } @keyframes pk-rise { from { opacity: 0; transform: translateY(2em); } }
+.pk-card { position: absolute; left: 0.7em; top: 0; width: 16.6em; height: 10.6em; display: grid; grid-template-rows: auto 1fr auto; padding: 0.95em 1.1em 1em; border: 0; border-radius: 1.5em; background: var(--card); color: var(--on); text-align: left; overflow: hidden; box-shadow: 0 -0.5em 1.6em -0.9em rgb(0 0 0 / 0.6); transition: transform 0.55s var(--ease), opacity 0.3s, background-color 0.6s; }
+.pk-card > span:first-of-type { display: flex; justify-content: space-between; align-items: center; } .pk-card b { font-size: 1.4em; font-weight: 800; letter-spacing: -0.05em; } .pk-card i { font-weight: 750; } .pk-card small { grid-row: 3; color: inherit; font-size: 0.95em; font-weight: 650; } .pk-card.shot > img { position: absolute; right: 0; top: 0; width: 62%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(90deg, #0000, #000 45%); mask: linear-gradient(90deg, #0000, #000 45%); } .pk-card.shot > :not(img) { position: relative; } .pk-card.shot small { max-width: 8em; line-height: 1.15; } .pk-card.shot i { padding: 0.25em 0.7em; border-radius: 9em; background: #fff; color: var(--ink); }
+.pk-marks { align-self: center; display: flex !important; flex-wrap: wrap; justify-content: flex-start !important; gap: 0.35em; max-width: 11em; } .pk-marks i { width: 1.45em; height: 1.45em; border-radius: 50%; box-shadow: inset 0 0 0 0.14em var(--on); opacity: 0.4; } .pk-marks .on { background: var(--on); opacity: 1; animation: stamp 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.pk-tabs { position: absolute; z-index: 40; left: 50%; bottom: 1.1em; margin-left: -7em; width: 14em; display: grid; grid-template-columns: 1fr 1fr; padding: 0.3em; border-radius: 9em; background: #fff; box-shadow: 0 1em 2.2em -0.8em rgb(0 0 0 / 0.5); transition: translate 0.35s var(--ease), opacity 0.2s; } .pk-tabs.away { translate: 0 4em; } .pk-tabs > i { position: absolute; left: 0.3em; top: 0.3em; width: 6.7em; height: 2.9em; border-radius: 9em; background: var(--main); transform: translateX(calc(var(--n) * 6.7em)); transition: transform 0.4s var(--ease), background-color 0.6s; } .pk-tabs button { position: relative; height: 2.9em; padding: 0; border: 0; background: none; font-weight: 750; transition: color 0.2s; } .pk-tabs [aria-pressed="true"] { color: #fff; } .pk-tabs em { display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; margin-left: 0.4em; padding: 0 0.3em; border-radius: 9em; background: #fff; color: var(--ink); font-size: 0.85em; animation: stamp 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); } .pk-tabs [aria-pressed="false"] em { background: var(--main); color: #fff; }
 
 .nowrap { white-space: nowrap; }
 
@@ -408,6 +418,7 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
 }
 @media (max-width: 60rem) {
   .founder { grid-template-columns: 1fr; }
+  .pk-in { grid-template-columns: 1fr; }
   .founder-photo { max-width: 30rem; }
   .su { grid-template-columns: 1fr; }
   .su-main { min-height: 0; }
@@ -417,7 +428,7 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
   .feat-text { padding-block: 4rem 1.5rem; }
   .feat .stage { order: 0; }
   .stage { height: 38rem; max-width: 40rem; width: 100%; margin-inline: auto; }
-  .stage-pass, .stage-whatsapp { height: auto; padding-block: 1rem 4rem; }
+  .stage-whatsapp { height: auto; padding-block: 1rem 4rem; }
   .extras, .promises { grid-template-columns: 1fr 1fr; }
   .day-now, .earn { grid-template-columns: 1fr; align-items: start; }
   .day-now { min-height: 27rem; align-content: start; }
@@ -470,7 +481,7 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
   .face strong { font-size: 2.4rem; }
   .face.rear strong { font-size: 1.3rem; }
   .stage-gift { height: 38rem; }
-  .stage-pass, .stage-whatsapp { height: auto; }
+  .stage-whatsapp { height: auto; }
   .extras { gap: 1.75rem 1.25rem; margin-top: 2.25rem; }
   .extras dt { font-size: 1.1875rem; }
   .extras dd { font-size: 1rem; }

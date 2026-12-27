@@ -8,6 +8,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
 import { FREE_MONTHS, compare, extras, features, founder, promises, questions, steps, verdict } from "@/content/site";
+import { Pocket } from "@/components/pocket";
 import { Trip } from "@/components/trip";
 import { Plans } from "@/components/plans";
 import { whatsapp } from "@/lib/logic";
@@ -38,6 +39,8 @@ export default function Home() {
         <Trip />
 
         <Film />
+
+        <Pocket />
 
         <div className="feats">
           {features.map((f) => (

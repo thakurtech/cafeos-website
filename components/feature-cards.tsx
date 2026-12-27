@@ -44,25 +44,6 @@ function Gift() {
   );
 }
 
-function Pass() {
-  const [used, setUsed] = useState(7);
-  const full = used === 10;
-  return (
-    <div className="pass">
-      <small>Aditi&rsquo;s coffee pass at your cafe</small>
-      <p className="big" aria-live="polite" key={used}>{full ? "All used" : `${10 - used} left`}</p>
-      <div className="stamps" aria-hidden="true">
-        {Array.from({ length: 10 }, (_, i) => (
-          <i key={i} className={i < used ? "on" : ""} style={{ "--turn": `${((i * 47) % 40) - 20}deg` } as CSSProperties}>
-            <svg viewBox="0 0 24 24"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h1.5a2 2 0 0 1 0 4H16M8.500 6.500v-2M12.500 6.500v-2" /></svg>
-          </i>
-        ))}
-      </div>
-      <button type="button" className="go" onClick={() => setUsed(full ? 0 : used + 1)}>{full ? "Renew for ₹999" : "Serve a coffee"}</button>
-    </div>
-  );
-}
-
 const groups = ["Gone quiet", "Regulars", "Birthday today"] as const;
 const messages: Record<(typeof groups)[number], [string, string, string]> = {
   "Gone quiet": ["Kabir", "We miss you, Kabir! Your next coffee is on us this week.", "Ha, okay. See you tomorrow!"],
@@ -95,7 +76,7 @@ function Whatsapp() {
   );
 }
 
-const views: Record<FeatureId, () => ReactNode> = { gift: Gift, pass: Pass, whatsapp: Whatsapp };
+const views: Record<FeatureId, () => ReactNode> = { gift: Gift, whatsapp: Whatsapp };
 
 export function FeatureCards({ id }: { id: FeatureId }) {
   const View = views[id];
