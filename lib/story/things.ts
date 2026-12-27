@@ -113,3 +113,6 @@ export function ripple() {
   const m = new ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { k: { value: 0 }, c: { value: new Color(HOT) } }, vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying vec2 v; uniform float k; uniform vec3 c; void main(){ float d = length(v - .5) * 2., e = 1. - pow(1. - k, 3.), a = smoothstep(e - .3, e - .02, d) * (1. - smoothstep(e - .02, e, d)); gl_FragColor = vec4(c, a * (1. - k));\n#include <colorspace_fragment>\n}" });
   const o = new Mesh(new PlaneGeometry(1, 1), m); o.rotation.x = -Math.PI / 2; o.position.y = 0.012; o.visible = false; o.renderOrder = 2; return o;
 }
+/** A dish card with rounded corners. */
+export function tile(t: CanvasTexture) { const G = new Group(); G.add(slab(1.36, 1.72, 0.07, 0.16, 0.02, matte("#ffffff")), at(plate(1.34, 1.7, 0.15, new MeshBasicMaterial({ map: t })), 0, 0, 0.037)); return G; }
+export const ball = (c: string) => mesh(new SphereGeometry(1, 40, 28), matte(c, { roughness: 0.8 }));

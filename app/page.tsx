@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ContactBar } from "@/components/contact-bar";
 import { Day, Earnings } from "@/components/sell";
 import { Alive } from "@/components/alive";
-import { Counter } from "@/components/counter";
 import { FeatureCards } from "@/components/feature-cards";
 import { Film, SeeIt } from "@/components/film";
 import { Footer } from "@/components/footer";
@@ -11,8 +10,8 @@ import { SignUp } from "@/components/sign-up";
 import { FREE_MONTHS, compare, extras, features, founder, promises, questions, steps, verdict } from "@/content/site";
 import { Pocket } from "@/components/pocket";
 import { Icon } from "@/components/icon";
+import { Story } from "@/components/story";
 import { Sites } from "@/components/sites";
-import { Trip } from "@/components/trip";
 import { Plans } from "@/components/plans";
 import { whatsapp } from "@/lib/logic";
 
@@ -21,21 +20,19 @@ export default function Home() {
     <>
       <Header />
       <main id="main">
-        <section className="hero">
-          <h1><span>Your cafe.</span> <span>Your customers.</span></h1>
-          <div className="hero-copy">
+        <Story
+          first={<>
+            <h1>Your cafe.<br />Your customers.</h1>
             <p><b>The billing and ordering system for cafes.</b> With gift cards, coffee passes and WhatsApp offers that bring guests back.</p>
-            <div className="row">
-              <a className="btn" href="/start">Get CafeOS</a>
-              <SeeIt />
-            </div>
-          </div>
-          <Counter />
-        </section>
-
+            <div className="row"><a className="btn" href="/start">Get CafeOS</a><SeeIt /></div>
+          </>}
+          last={<>
+            <h2>One system for your cafe.</h2>
+            <p>From ₹499 a month.</p>
+            <div className="row"><a className="btn" href="/start">Get CafeOS</a><a className="btn line" href="/table" target="_blank" rel="noopener">Order as a guest</a></div>
+          </>}
+        />
         <Film />
-
-        <Trip />
 
         <Sites />
 

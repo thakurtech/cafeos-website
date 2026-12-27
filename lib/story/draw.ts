@@ -5,7 +5,7 @@ export type Pen = CanvasRenderingContext2D;
 export const INK = "#141a17", HOT = "#d9430f", GREEN = "#14392d", SOFT = "#5b655f";
 /** Keep in step with components/pocket.tsx: name, main, deep, page. */
 export const PAINTS = [["Orange", "#d2400d", "#a93209", "#f6ede8"], ["Blue", "#2453a6", "#193d7d", "#eaeff7"], ["Green", "#1f6b45", "#154d31", "#eaf1ec"], ["Plum", "#85305f", "#632246", "#f4ecf1"]] as const;
-const DISHES = ["cold", "cappuccino", "toast", "bun", "chai"] as const;
+const DISHES = ["cold", "cappuccino", "toast", "bun", "chai", "sandwich"] as const;
 const photos = new Map<string, HTMLImageElement>();
 
 export async function loadPictures() {
@@ -61,21 +61,20 @@ function ticket(g: Pen, x: number, t: Ticket, hot = false) {
   box(g, x + 20, y + 298, w - 40, 60, 30, hot ? INK : "#33423b"); say(g, hot ? "Start" : "Ready", x + w / 2, y + 337, { s: 26, a: "center", c: "#fff" });
 }
 /** The kitchen screen. 1004 by 656. k runs 0 to 1 as orders come in, n is how many have. */
-export function kitchen(g: Pen, k: number, n: number) {
+export function kitchen(g: Pen, k: number, lines: string[]) {
   g.fillStyle = "#141d19"; g.fillRect(0, 0, 1004, 656); say(g, "Kitchen", 42, 82, { s: 46, w: 800, c: "#fff" }); say(g, "8:30", 962, 80, { s: 33, w: 600, c: "#8c9a93", a: "right" });
-  const fresh = (i: number): Ticket => ({ n: 23 + i, from: "Table 4", ago: "Just now", lines: i % 2 ? ["Cold coffee", "Bun maska"] : ["Cappuccino", "Cheese toast"] });
-  const all = [...Array.from({ length: n }, (_, i) => fresh(n - i)), ...waiting], slide = (1 - (1 - k) ** 3) * 316;
+  const all: Ticket[] = [{ n: 24, from: "Table 4", ago: "Just now", lines }, ...waiting], slide = (1 - (1 - k) ** 3) * 316;
   all.slice(0, 4).forEach((t, i) => { const x = 42 + (i - 1) * 316 + slide; if (x < 1004 && x > -290) { g.globalAlpha = i ? 1 : k; ticket(g, x, t, i === 0); g.globalAlpha = 1; } });
-  say(g, `${waiting.length + n} orders waiting`, 42, 614, { s: 26, w: 600, c: "#8c9a93" });
+  say(g, `${waiting.length + (k > 0.5 ? 1 : 0)} orders waiting`, 42, 614, { s: 26, w: 600, c: "#8c9a93" });
 }
 
 /** The printed bill. 520 by 785. */
-export function bill(g: Pen) {
+export function bill(g: Pen, lines: [string, number][], total: number) {
   const W = 520; g.fillStyle = "#fffefb"; g.fillRect(0, 0, W, 785);
   const line = (y: number) => { g.strokeStyle = "#a9b0aa"; g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(40, y); g.lineTo(W - 40, y); g.stroke(); g.setLineDash([]); };
   say(g, "Your cafe", W / 2, 100, { s: 62, w: 800, a: "center" }); say(g, "Bill 24, Table 4", W / 2, 152, { s: 32, w: 600, a: "center", c: SOFT }); line(196);
-  [["Cold coffee", "₹150"], ["Bun maska", "₹80"]].forEach(([a, b], i) => { say(g, a, 44, 262 + i * 62, { s: 40 }); say(g, b, W - 44, 262 + i * 62, { s: 40, a: "right" }); }); line(366);
-  say(g, "Paid", 44, 450, { s: 62, w: 800 }); say(g, "₹230", W - 44, 450, { s: 62, w: 800, a: "right" }); say(g, "Includes GST ₹10.95", 44, 506, { s: 31, w: 600, c: SOFT });
+  const gap = lines.length > 2 ? 48 : 62, s = lines.length > 2 ? 35 : 40; lines.forEach(([a, b], i) => { say(g, a, 44, (lines.length > 2 ? 246 : 262) + i * gap, { s }); say(g, `₹${b}`, W - 44, (lines.length > 2 ? 246 : 262) + i * gap, { s, a: "right" }); }); line(366);
+  say(g, "Paid", 44, 450, { s: 62, w: 800 }); say(g, `₹${total}`, W - 44, 450, { s: 62, w: 800, a: "right" }); say(g, `Includes GST ₹${((total * 5) / 105).toFixed(2)}`, 44, 506, { s: 31, w: 600, c: SOFT });
   box(g, 44, 548, 232, 62, 31, "#1f6b45"); say(g, "Paid by UPI", 160, 590, { s: 32, a: "center", c: "#fff" }); say(g, "Thank you, Kabir", W / 2, 692, { s: 34, w: 600, a: "center", c: SOFT });
 }
 
@@ -117,4 +116,10 @@ export function stampCard(g: Pen) {
   g.fillStyle = "#fff6ea"; g.fillRect(0, 0, W, H); say(g, "Stamps", 48, 70, { s: 42, c: "#7d4720" }); say(g, "4 of 6", W - 48, 70, { s: 42, c: "#7d4720", a: "right" });
   for (let i = 0; i < 6; i++) { const x = 134 + (i % 3) * 186, y = 160 + (i > 2 ? 112 : 0); if (i < 4) { dot(g, x, y, 46, "#7d4720"); cup(g, x + 2, y - 2, 78, "#fff6ea"); } else ring(g, x, y, 44, "#c9a789", 5, true); }
   say(g, "A brownie, on us", 48, 372, { s: 38, w: 600, c: "#7d4720" });
+}
+
+/** A dish to tap. 320 by 404. n is how many the visitor has asked for. */
+export function dish(g: Pen, photoName: string, name: string, price: number, n: number) {
+  g.fillStyle = n ? INK : "#fff"; g.fillRect(0, 0, 320, 404); photo(g, photoName, 14, 14, 292, 282, 24, 1.12); const c = n ? "#fff" : INK;
+  say(g, name, 22, 342, { s: 34, w: 800, c }); say(g, `₹${price}`, 22, 380, { s: 29, w: 600, c: n ? "#fff" : SOFT }); dot(g, 270, 350, 30, HOT); say(g, n ? String(n) : "+", 270, n ? 363 : 366, { s: n ? 36 : 46, w: 800, a: "center", c: "#fff" });
 }

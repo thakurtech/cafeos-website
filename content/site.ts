@@ -19,26 +19,15 @@ export type Status = "ready" | "building";
 export type FeatureId = "gift" | "whatsapp";
 export type Feature = { id: FeatureId; name: string; title: string; text: string };
 
-/** The live 3D counter at the top of the homepage. The scene is in lib/counter/, the buttons in components/counter.tsx. */
-export const counter: { hint: string; acts: { id: "scan" | "kitchen" | "bill" | "app" | "gift" | "pickup"; name: string; title: string; text: string; link?: [string, string] }[] } = {
-  hint: "Tap anything. Pick it up. Throw it.",
-  acts: [
-    { id: "scan", name: "QR order", title: "One scan opens your menu.", text: "No app needed.", link: ["Try it as a guest", "/table"] },
-    { id: "kitchen", name: "Kitchen", title: "Straight to the kitchen.", text: "No shouting and no lost slips." },
-    { id: "bill", name: "Bill", title: "The bill is done.", text: "UPI, cash or card, with GST worked out." },
-    { id: "app", name: "Your app", title: "Your own app, in your colour.", text: "Tap again for the next colour." },
-    { id: "gift", name: "Gift cards", title: "Gift cards and coffee passes.", text: "You get paid first." },
-    { id: "pickup", name: "Order ahead", title: "Ordered ahead, ready to go.", text: "On your own page, with no commission." },
-  ],
-};
-
-/** One order, followed from the table and back again. The scene is in components/trip.tsx. */
-export const trip: { short: string; title: string; text: string }[] = [
-  { short: "Order", title: "A guest orders from the table.", text: "One scan opens your menu. No app and no waiting." },
-  { short: "Kitchen", title: "The kitchen already has it.", text: "It reaches the kitchen screen by itself. Nobody shouts, and nothing gets lost." },
-  { short: "Bill", title: "They pay. The bill is done.", text: "UPI, cash or card, with GST worked out and the day's total already added up." },
-  { short: "Return", title: "And they come back.", text: "Their stamps and their usual are on their phone, in your cafe's own app." },
+/** The scroll-through film at the top of the homepage, between the first scene and the last. Scenes are in lib/story. */
+export const story: { id: "menu" | "kitchen" | "bill" | "app" | "gift"; name: string; title: string; text: string }[] = [
+  { id: "menu", name: "Menu", title: "One scan. Your whole menu.", text: "Go on, tap what you'd like." },
+  { id: "kitchen", name: "Kitchen", title: "The kitchen already has it.", text: "No shouting and no lost slips." },
+  { id: "bill", name: "Bill", title: "The bill does itself.", text: "UPI, cash or card, with GST worked out. A sample bill." },
+  { id: "app", name: "Your app", title: "Your own app. Your own colour.", text: "Tap the phone or pick a colour." },
+  { id: "gift", name: "Gift cards", title: "Get paid before they visit.", text: "Gift cards and coffee passes. Tap the box." },
 ];
+export const storyDishes = [{ photo: "cold", name: "Cold coffee", price: 150 }, { photo: "bun", name: "Bun maska", price: 80 }, { photo: "cappuccino", name: "Cappuccino", price: 170 }, { photo: "toast", name: "Cheese toast", price: 160 }, { photo: "chai", name: "Masala chai", price: 60 }, { photo: "sandwich", name: "Sandwich", price: 180 }];
 
 /** The phone visitors can play with. It is in components/pocket.tsx. */
 export const pocket = { title: "Your own app, in your colour.", text: "Your name on the icon. Guests keep it on their phone, with the menu, their stamps, passes and gifts inside.", pick: "Pick your cafe's colour", note: "Tap a dish, drag the pile, open the wallet. It's a demo, so nothing is ordered." };
