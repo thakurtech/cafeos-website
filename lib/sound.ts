@@ -27,12 +27,19 @@ export const sound = {
   /** Quiet while the video has the floor. */
   hold(v: boolean) { held = v; if (!ctx || !on) return; if (v) { hush(); void ctx.suspend(); } else void ctx.resume(); },
 };
-export function hush() { turn++; try { voice?.stop(); } catch {} voice = null; if (ctx && on) ease(music, 0.16, 0.6); }
-/** Says a line. Tells the caller when it is over; false if there is nothing to hear. */
-export function speak(line: string, over: () => void) {
-  if (!on || !ctx) return false; hush(); const me = turn;
-  void load(`/voice/${voiceFile(line)}`).then((b) => { if (turn !== me || !on) return; const v = ctx!.createBufferSource(); v.buffer = b; v.connect(out); v.connect(listen); ease(music, 0.05, 0.2); v.onended = () => { if (turn === me) { ease(music, 0.16, 0.8); over(); } }; voice = v; v.start(); }).catch(() => { if (turn === me) over(); });
-  return true;
+type Line = { line: string; over: () => void; begin: (seconds: number) => void };
+let busy = false, next: Line | null = null;
+export function hush() { turn++; next = null; busy = false; try { voice?.stop(); } catch {} voice = null; if (ctx && on) ease(music, 0.16, 0.6); }
+/** Forgets the line that is waiting, but lets her finish the one she is saying. */
+export const forget = () => { next = null; };
+function play({ line, over, begin }: Line) {
+  const me = ++turn; busy = true; const end = () => { if (turn !== me) return; voice = null; busy = false; over(); if (next) { const n = next; next = null; play(n); } else if (on) ease(music, 0.16, 0.8); };
+  void load(`/voice/${voiceFile(line)}`).then((b) => { if (turn !== me || !on) return; const v = ctx!.createBufferSource(); v.buffer = b; v.connect(out); v.connect(listen); ease(music, 0.05, 0.2); v.onended = end; voice = v; v.start(); begin(b.duration); }).catch(end);
+}
+/** Says a line. She never stops in the middle of a sentence: a new line waits for the one before it, and only the newest one waits.
+ * begin gets the length when her voice starts, over is called when it ends. */
+export function speak(line: string, over: () => void = () => {}, begin: (seconds: number) => void = () => {}): "now" | "later" | false {
+  if (!on || !ctx) return false; const l = { line, over, begin }; if (busy) { next = l; return "later"; } play(l); return "now";
 }
 const wave = new Float32Array(512);
 /** How loud she is right now, so her face can keep up. */

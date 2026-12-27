@@ -203,7 +203,7 @@ export const guide: {
     { at: 3, say: "And there's your bill, with GST worked out. Maths was never my thing." },
     { at: 4, say: "Your own app! Pick a colour. Go on, there's no wrong answer.", wait: "paint" },
     { at: 5, say: "Guests pay today and visit later. Tap the box, this is my favourite bit." },
-    { at: "#compare", say: "How we compare, honest bits included. Flip any card you like." },
+    { at: "#compare .vs-switch", say: "How we compare, honest bits included. Flip any card you like." },
   ],
   end: "That's the tour{n}, and nobody got lost! What next?",
   fit: {
