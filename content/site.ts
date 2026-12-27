@@ -178,23 +178,42 @@ export const questions: { q: string; a: string }[] = [
   { q: "Can I stop?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for and doesn't renew by itself." },
 ];
 
-/** The helper cup. Set answers only: each one must stay true to the questions and plans above. */
+/** Tara, the animated guide. She must never claim to be a person. Everything she says about the product must stay true to the questions and plans above. */
 type Pick = { label: string } & ({ next: "more" } | { plan: Plan["id"]; name: string; say: string });
-export const barista: { name: string; note: string; hello: string; asks: { q: string; a: string }[]; fitAsk: string; fit: Record<"start" | "more", { say: string; picks: Pick[] }> } = {
-  name: "Ask the barista",
-  note: "Set answers from a talking cup",
-  hello: "Hi, I'm a cup. I know a lot for a cup. What would you like to know?",
-  fitAsk: "Which plan fits my cafe?",
+export type Mood = "idle" | "wave" | "talk" | "point" | "walk" | "cheer" | "think";
+/** at: a scene of the film (0 to 6) or a place on the page. did: what she says once the visitor has tried it. */
+export const guide: {
+  name: string; role: string; psst: string; hello: string; tickle: string[]; bye: string;
+  tour: { at: number | string; say: string; did?: string; next?: string }[]; end: string;
+  fit: Record<"start" | "more", { say: string; picks: Pick[] }>; form: string[]; formFix: string; formDone: string; asks: { q: string; a: string }[]; askMore: string;
+} = {
+  name: "Tara", role: "Animated guide",
+  psst: "Psst. Want me to show you around?",
+  hello: "I'm Tara. I'm animated, but my directions are excellent. Where shall we go?",
+  tickle: ["Hey, that tickles.", "Careful, I'm holding hot coffee. In my head.", "Again? You must be a regular."],
+  bye: "I'll be right here. I don't get coffee breaks.",
+  tour: [
+    { at: 1, say: "This is your menu on a guest's phone. Tap a dish. I won't judge.", did: "Ooh, good taste. Let's send it.", next: "Send to the kitchen" },
+    { at: 2, say: "Your order beat us here. Nobody had to shout, and nobody lost a slip." },
+    { at: 3, say: "And there's your bill, with GST worked out. Maths was never my thing." },
+    { at: 4, say: "Your own app! Pick a colour. I'm not biased, I just happen to wear orange.", did: "Bold choice. It suits you." },
+    { at: 5, say: "Guests pay today and visit later. Tap the box, this is my favourite bit." },
+    { at: "#compare", say: "How we compare, honest bits included. Flip any card you like." },
+  ],
+  end: "Tour done, and nobody got lost! What next?",
   fit: {
-    start: { say: "Two quick taps. What matters most right now?", picks: [{ label: "Faster orders and bills", plan: "starter", name: "Starter", say: "Starter. QR ordering, the kitchen screen, billing and reports for ₹499 a month. Strong and simple, like an espresso." }, { label: "Guests who come back", next: "more" }, { label: "Many outlets or stock", plan: "pro", name: "Pro", say: "That's Pro, ₹1,999 a month. But I'm an honest cup: outlets, stock and office orders are still being finished. We agree a date with you before you pay." }] },
-    more: { say: "Lovely. Do you want gift cards, passes and WhatsApp offers too?", picks: [{ label: "Yes, all of it", plan: "growth", name: "Growth", say: "Growth, ₹999 a month. Everything in Starter plus gift cards, coffee passes, stamps and WhatsApp offers. My favourite, and I'm full of coffee." }, { label: "Not yet", plan: "starter", name: "Starter", say: "Start with Starter at ₹499 a month, and move up when your regulars start asking for gift cards." }] },
+    start: { say: "Hmm, let me think. What matters most to you right now?", picks: [{ label: "Faster orders and bills", plan: "starter", name: "Starter", say: "Starter. Ordering, kitchen screen, billing and reports. Short and strong, like an espresso." }, { label: "Guests who come back", next: "more" }, { label: "Many outlets or stock", plan: "pro", name: "Pro", say: "Pro. But honestly, outlets, stock and office orders are still being finished. We agree a date with you before you pay." }] },
+    more: { say: "I like you already. Gift cards, passes and WhatsApp offers too?", picks: [{ label: "Yes, all of it", plan: "growth", name: "Growth", say: "Growth, this one here. Everything in Starter, plus gift cards, passes, stamps and WhatsApp offers." }, { label: "Not yet", plan: "starter", name: "Starter", say: "Then start with Starter. Move up when your regulars start asking for gift cards." }] },
   },
+  form: ["First, your name and email. Easy one.", "Now your cafe. Not open yet? A working name is fine.", "Tap what you want first. Greedy is allowed.", "Last one! Your number, and when to call. A real person rings you, not me."],
+  formFix: "Nearly! Check the bit in red and try again.",
+  formDone: "You did it! Our team will take it from here. I'm a little proud.",
   asks: [
     { q: "What if the internet drops?", a: "The counter keeps billing and catches up when you're back online. No panic, no spilled milk." },
-    { q: "Do you take a commission?", a: "Zero per order. You pay for your plan, that's it. Your payment company charges its own fee when a guest pays online." },
+    { q: "Do you take a commission?", a: "Zero per order. You pay for your plan. Your payment company charges its own fee when a guest pays online." },
     { q: "Do I need a new machine?", a: "No. Any phone, tablet or laptop with internet will do. We make the QR codes for your tables." },
     { q: "Should I leave Swiggy and Zomato?", a: "No, keep them for finding new guests. Then move your regulars to your own page." },
     { q: "Can I stop when I like?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for." },
-    { q: "Can you make me a coffee?", a: "I am the coffee. But I can help you sell a lot more of it." },
   ],
+  askMore: "Ask away. If I don't know, a real person on WhatsApp will.",
 };

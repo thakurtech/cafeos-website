@@ -21,7 +21,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Guest demo opened by the QR code | `app/table/`, `components/guest-table.tsx`, `components/order-menu.tsx` |
 | Day and earnings sections | `components/sell.tsx`, words in `content/site.ts` |
 | Comparison: cards that flip between a usual POS and CafeOS | `components/versus.tsx`, words in `compare` in `content/site.ts`. Keep the honest card ("Not yet.") until stock and outlets work |
-| "Ask the barista", the helper cup | `components/barista.tsx`, words in `barista` in `content/site.ts`. Set answers only, no typing, nothing stored, no AI. Each answer must match `questions` and `plans` |
+| Tara, the animated guide who walks visitors round | `components/guide.tsx` (where she walks, what she waits for), words in `guide` in `content/site.ts`. Her pictures are `public/guide/tara.webp`: seven moods of ten frames, made by `assets/tara-source.txt` (a page to put in `app/shoot/` for a moment and photograph). She says she is animated and never claims to be a person. No typing, no AI. She keeps one word in session storage so she only says hello once. If a scene or section moves, check `guide.tour` |
 | Founder section | `founder` in `content/site.ts`, layout in `app/page.tsx` |
 | Sign up (questions in `content/site.ts`) | `components/sign-up.tsx`, page `app/start/`, fields in `public/__forms.html` |
 | Google button in the sign up | `components/google-fill.tsx` |

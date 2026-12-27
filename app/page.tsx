@@ -11,7 +11,7 @@ import { FREE_MONTHS, extras, features, founder, promises, questions, steps, ver
 import { Pocket } from "@/components/pocket";
 import { Icon } from "@/components/icon";
 import { Versus } from "@/components/versus";
-import { Barista } from "@/components/barista";
+import { Guide } from "@/components/guide";
 import { Story } from "@/components/story";
 import { Sites } from "@/components/sites";
 import { Plans } from "@/components/plans";
@@ -125,7 +125,7 @@ export default function Home() {
       </main>
       <Footer />
       <ContactBar />
-      <Barista />
+      <Guide />
       <Alive />
     </>
   );
