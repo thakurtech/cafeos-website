@@ -541,3 +541,4 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
 @keyframes curtain { from { scale: 0.74 1; } } @media (min-width: 60rem) { @keyframes curtain { from { scale: 0.88 1; } } }
 /* On phones the bar at the bottom waits until the first screen, which has the same button, has gone. */
 @media (max-width: 47.5rem) and (prefers-reduced-motion: no-preference) { @supports (animation-timeline: scroll()) { main:has(.hero) ~ .contact-bar { animation: bar-in linear both; animation-timeline: scroll(root); animation-range: 30svh 48svh; } } } @keyframes bar-in { from { translate: 0 110%; } }
+.st-stage.held { cursor: grabbing; } .st-stage.held .st-phone { transition: none; }

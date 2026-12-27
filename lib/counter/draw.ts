@@ -85,10 +85,15 @@ export function tableCard(g: Pen, link: string) {
   g.fillStyle = "#fffdf9"; g.fillRect(0, 0, 512, 688); say(g, "Your cafe", 256, 84, { s: 53, w: 800, a: "center" }); code(g, link, 74, 126, 364);
   say(g, "Scan to order", 256, 574, { s: 47, w: 800, a: "center", c: HOT }); say(g, "Table 4", 256, 630, { s: 33, w: 600, a: "center", c: SOFT });
 }
-/** The phone looking at that card. k runs 0 to 1 as it finds the code. */
-export function camera(g: Pen, link: string, k: number) {
+/** Paints something once and keeps it, so an animation only has to copy it. */
+export function keep(draw: (g: Pen) => void, w = 554, h = 1194) { let c: HTMLCanvasElement | null = null; return (g: Pen) => { if (!c) { c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!); } g.drawImage(c, 0, 0); }; }
+/** The phone looking at that card. */
+export function camera(g: Pen, link: string) {
   const b = g.createLinearGradient(0, 0, 0, 1194); b.addColorStop(0, "#cfd6cd"); b.addColorStop(0.6, "#dfe2d8"); b.addColorStop(0.62, "#c59a6e"); b.addColorStop(1, "#a97a4e"); g.fillStyle = b; g.fillRect(0, 0, 554, 1194);
   box(g, 102, 276, 350, 470, 24, "#fff"); say(g, "Your cafe", 277, 336, { s: 38, w: 800, a: "center" }); code(g, link, 152, 366, 250); say(g, "Scan to order", 277, 690, { s: 34, w: 800, a: "center", c: HOT });
+}
+/** The four corners closing in on the code. k runs 0 to 1. */
+export function corners(g: Pen, k: number) {
   const h = 200 - 56 * k, y = 491; g.strokeStyle = k > 0.75 ? HOT : "#fff"; g.lineWidth = 11; g.lineCap = "round"; for (const [a, c] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.beginPath(); g.moveTo(277 + a * h, y + c * (h - 74)); g.lineTo(277 + a * h, y + c * (h - 28)); g.quadraticCurveTo(277 + a * h, y + c * h, 277 + a * (h - 28), y + c * h); g.lineTo(277 + a * (h - 74), y + c * h); g.stroke(); }
 }
 export function menu(g: Pen) {

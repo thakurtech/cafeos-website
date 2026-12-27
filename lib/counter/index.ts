@@ -1,5 +1,5 @@
 import { BoxGeometry, CanvasTexture, Color, DirectionalLight, Group, InstancedMesh, Mesh, MeshBasicMaterial, Object3D, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Raycaster, Scene, ShadowMaterial, SphereGeometry, Vector2, Vector3, WebGLRenderer, BackSide, DoubleSide, type Material } from "three";
-import { appScreen, bill, camera, giftCard, GREEN, HOT, INK, kitchen, loadPictures, menu, PAINTS, passCard, stampCard, tableCard } from "./draw";
+import { appScreen, bill, camera, corners, giftCard, GREEN, HOT, INK, keep, kitchen, loadPictures, menu, PAINTS, passCard, stampCard, tableCard } from "./draw";
 import * as make from "./things";
 
 export type Act = "scan" | "kitchen" | "bill" | "app" | "gift" | "pickup";
@@ -61,12 +61,13 @@ export async function mountCounter(host: HTMLElement, canvas: HTMLCanvasElement,
   const stopFlying = () => { cut("fly"); things.forEach(land); };
 
   // ---- what each thing does
+  const homes = PAINTS.map((_, i) => keep((g) => appScreen(g, i))), view = keep((g) => camera(g, opt.link)), list = keep(menu);
   const doing: Record<Act, () => void> = {
-    app() { const from = paint; paint = (paint + 1) % PAINTS.length; const to = paint; jump(get("app"), 2.9, Math.PI * 2); tween(300, (k) => app.paint((g) => { appScreen(g, from); g.save(); g.beginPath(); g.arc(277, 520, both(k) * 1000, 0, 7); g.clip(); appScreen(g, to); g.restore(); }), 60, undefined, "screen"); },
-    scan() { const a = get("app"), b = get("scan"), dx = b.spot[0] - a.spot[0] - 0.75 * b.spot[3], dz = b.spot[1] + 0.95 - a.spot[1], up = 0.42; if (opt.calm) return app.paint(menu);
-      app.paint((g) => camera(g, opt.link, 0)); fly(a, 300, (k) => { const e = out(k); return { x: dx * e, y: up * e + Math.sin(k * Math.PI) * 0.55, z: dz * e, turn: 0.1 * e, tip: Math.sin(k * Math.PI) * -0.22 }; });
-      tween(330, (k) => app.paint((g) => camera(g, opt.link, out(k))), 260, () => { jump(b, 1.4); splash(b.spot[0], b.spot[1] + 0.3, 3.4 * b.spot[3]); buzz(12); }, "fly");
-      tween(150, (k) => app.paint((g) => { camera(g, opt.link, 1); g.save(); g.beginPath(); g.arc(277, 491, k * 900, 0, 7); g.clip(); menu(g); g.restore(); }), 640, undefined, "fly");
+    app() { const from = paint; paint = (paint + 1) % PAINTS.length; const to = paint; jump(get("app"), 2.9, Math.PI * 2); tween(300, (k) => app.paint((g) => { homes[from](g); g.save(); g.beginPath(); g.arc(277, 520, both(k) * 1000, 0, 7); g.clip(); homes[to](g); g.restore(); }), 60, undefined, "screen"); },
+    scan() { const a = get("app"), b = get("scan"), dx = b.spot[0] - a.spot[0] - 0.75 * b.spot[3], dz = b.spot[1] + 0.95 - a.spot[1], up = 0.42; if (opt.calm) return app.paint(list);
+      app.paint((g) => { view(g); corners(g, 0); }); fly(a, 300, (k) => { const e = out(k); return { x: dx * e, y: up * e + Math.sin(k * Math.PI) * 0.55, z: dz * e, turn: 0.1 * e, tip: Math.sin(k * Math.PI) * -0.22 }; });
+      tween(330, (k) => app.paint((g) => { view(g); corners(g, out(k)); }), 260, () => { jump(b, 1.4); splash(b.spot[0], b.spot[1] + 0.3, 3.4 * b.spot[3]); buzz(12); }, "fly");
+      tween(150, (k) => app.paint((g) => { view(g); corners(g, 1); g.save(); g.beginPath(); g.arc(277, 491, k * 900, 0, 7); g.clip(); list(g); g.restore(); }), 640, undefined, "fly");
       fly(a, 320, (k) => { const e = both(k); return { x: dx * (1 - e), y: up * (1 - e) + Math.sin(k * Math.PI) * 0.6, z: dz * (1 - e), turn: 0.1 * (1 - e), tip: Math.sin(k * Math.PI) * 0.18 }; }, () => { land(a); jump(a, 1.1); }, 900); },
     kitchen() { orders += 1; const n = orders, a = get("app"), b = get("kitchen"), s = b.spot[3]; jump(a, 1.7); cut("slip"); slip.visible = !opt.calm;
       tween(420, (k) => { const e = both(k), h = Math.sin(k * Math.PI); slip.position.set(mix(a.spot[0], b.spot[0] - 0.95 * s, e), mix(1.6 * a.spot[3], 1.5 * s, e) + h * 0.9, mix(a.spot[1] + 0.4, b.spot[1] + 0.5, e) + h * 0.9); slip.rotation.set(-0.3 * h, mix(0.4, 0.3, e) - Math.sin(k * 6.3) * 0.5, -0.35 * h); slip.scale.setScalar(mix(0.35, 1.05, out(clamp(k * 3))) * s * 1.2); }, 60, () => { slip.visible = false; b.tip.v += 0.9; jump(b, 1.5); splash(b.spot[0], b.spot[1] + 0.3, 5 * s); buzz(12); tween(300, (k) => kds.paint((g) => kitchen(g, k, n)), 0, undefined, "slip"); }, "slip"); },
