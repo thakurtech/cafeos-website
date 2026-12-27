@@ -21,6 +21,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | Guest demo opened by the QR code | `app/table/`, `components/guest-table.tsx`, `components/order-menu.tsx` |
 | Day and earnings sections | `components/sell.tsx`, words in `content/site.ts` |
 | Comparison: cards that flip between a usual POS and CafeOS | `components/versus.tsx`, words in `compare` in `content/site.ts`. Keep the honest card ("Not yet.") until stock and outlets work |
+| "Ask the barista", the helper cup | `components/barista.tsx`, words in `barista` in `content/site.ts`. Set answers only, no typing, nothing stored, no AI. Each answer must match `questions` and `plans` |
 | Founder section | `founder` in `content/site.ts`, layout in `app/page.tsx` |
 | Sign up (questions in `content/site.ts`) | `components/sign-up.tsx`, page `app/start/`, fields in `public/__forms.html` |
 | Google button in the sign up | `components/google-fill.tsx` |

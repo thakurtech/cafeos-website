@@ -177,3 +177,24 @@ export const questions: { q: string; a: string }[] = [
   { q: "Yearly or monthly?", a: `Yearly costs the same as ${12 - FREE_MONTHS} months, so ${FREE_MONTHS} are free, and your price can't change during it. Monthly is paid by autopay and suits you if you want to try CafeOS first. You can move to yearly at any time.` },
   { q: "Can I stop?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for and doesn't renew by itself." },
 ];
+
+/** The helper cup. Set answers only: each one must stay true to the questions and plans above. */
+type Pick = { label: string } & ({ next: "more" } | { plan: Plan["id"]; name: string; say: string });
+export const barista: { name: string; note: string; hello: string; asks: { q: string; a: string }[]; fitAsk: string; fit: Record<"start" | "more", { say: string; picks: Pick[] }> } = {
+  name: "Ask the barista",
+  note: "Set answers from a talking cup",
+  hello: "Hi, I'm a cup. I know a lot for a cup. What would you like to know?",
+  fitAsk: "Which plan fits my cafe?",
+  fit: {
+    start: { say: "Two quick taps. What matters most right now?", picks: [{ label: "Faster orders and bills", plan: "starter", name: "Starter", say: "Starter. QR ordering, the kitchen screen, billing and reports for ₹499 a month. Strong and simple, like an espresso." }, { label: "Guests who come back", next: "more" }, { label: "Many outlets or stock", plan: "pro", name: "Pro", say: "That's Pro, ₹1,999 a month. But I'm an honest cup: outlets, stock and office orders are still being finished. We agree a date with you before you pay." }] },
+    more: { say: "Lovely. Do you want gift cards, passes and WhatsApp offers too?", picks: [{ label: "Yes, all of it", plan: "growth", name: "Growth", say: "Growth, ₹999 a month. Everything in Starter plus gift cards, coffee passes, stamps and WhatsApp offers. My favourite, and I'm full of coffee." }, { label: "Not yet", plan: "starter", name: "Starter", say: "Start with Starter at ₹499 a month, and move up when your regulars start asking for gift cards." }] },
+  },
+  asks: [
+    { q: "What if the internet drops?", a: "The counter keeps billing and catches up when you're back online. No panic, no spilled milk." },
+    { q: "Do you take a commission?", a: "Zero per order. You pay for your plan, that's it. Your payment company charges its own fee when a guest pays online." },
+    { q: "Do I need a new machine?", a: "No. Any phone, tablet or laptop with internet will do. We make the QR codes for your tables." },
+    { q: "Should I leave Swiggy and Zomato?", a: "No, keep them for finding new guests. Then move your regulars to your own page." },
+    { q: "Can I stop when I like?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for." },
+    { q: "Can you make me a coffee?", a: "I am the coffee. But I can help you sell a lot more of it." },
+  ],
+};
