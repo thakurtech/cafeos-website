@@ -19,6 +19,18 @@ export type Status = "ready" | "building";
 export type FeatureId = "gift" | "whatsapp";
 export type Feature = { id: FeatureId; name: string; title: string; text: string };
 
+/** The live 3D counter at the top of the homepage. The scene is in lib/counter/, the buttons in components/counter.tsx. */
+export const counter: { hint: string; acts: { id: "app" | "kitchen" | "gift" | "bill" | "scan"; name: string; title: string; text: string; link?: [string, string] }[] } = {
+  hint: "Tap anything on the counter. Drag it to turn it.",
+  acts: [
+    { id: "app", name: "Your app", title: "Your own app, in your colour.", text: "Tap again for the next colour." },
+    { id: "kitchen", name: "Kitchen", title: "Straight to the kitchen.", text: "No shouting and no lost slips." },
+    { id: "gift", name: "Gift cards", title: "Gift cards and coffee passes.", text: "You get paid first." },
+    { id: "bill", name: "Bill", title: "The bill is done.", text: "UPI, cash or card, with GST worked out." },
+    { id: "scan", name: "QR order", title: "One scan opens your menu.", text: "This code is real. Scan it, or", link: ["order as a guest", "/table"] },
+  ],
+};
+
 /** One order, followed from the table and back again. The scene is in components/trip.tsx. */
 export const trip: { short: string; title: string; text: string }[] = [
   { short: "Order", title: "A guest orders from the table.", text: "One scan opens your menu. No app and no waiting." },

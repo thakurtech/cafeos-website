@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ContactBar } from "@/components/contact-bar";
 import { Day, Earnings } from "@/components/sell";
-import { Drag } from "@/components/drag";
+import { Alive } from "@/components/alive";
+import { Counter } from "@/components/counter";
 import { FeatureCards } from "@/components/feature-cards";
-import { Film } from "@/components/film";
+import { Film, WatchFilm } from "@/components/film";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
@@ -21,26 +22,20 @@ export default function Home() {
       <Header />
       <main id="main">
         <section className="hero">
-          <h1>Your cafe.<br />Your customers.</h1>
-          <div className="hero-stage">
-            <img className="owner" src="/photos/owner.webp" width={603} height={1017} alt="A cafe owner in an apron holding a coffee and her phone" fetchPriority="high" />
-            <Drag className="h1c"><small>Table 4 ordered by QR</small><strong>₹410 paid</strong></Drag>
-            <Drag className="h2c hot"><small>Diwali gift card</small><strong>₹500</strong></Drag>
-            <Drag className="h3c"><small>WhatsApp to Kabir</small><p className="bubble">We miss you! Your next coffee is on us.</p></Drag>
-            <Drag className="h4c"><small>Aditi&rsquo;s monthly coffee pass</small><strong>7 of 10 used</strong><Cups used={7} /></Drag>
-          </div>
+          <h1><span>Your cafe.</span> <span>Your customers.</span></h1>
           <div className="hero-copy">
             <p><b>The billing and ordering system for cafes.</b> With gift cards, coffee passes and WhatsApp offers that bring guests back.</p>
             <div className="row">
               <a className="btn" href="/start">Get CafeOS</a>
-              <a className="btn line" href="/table" target="_blank" rel="noopener">Order as a guest</a>
+              <WatchFilm />
             </div>
           </div>
+          <Counter />
         </section>
 
-        <Trip />
-
         <Film />
+
+        <Trip />
 
         <Sites />
 
@@ -134,10 +129,7 @@ export default function Home() {
       </main>
       <Footer />
       <ContactBar />
+      <Alive />
     </>
   );
-}
-
-function Cups({ used }: { used: number }) {
-  return <span className="cups" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} className={i < used ? "on" : ""} />)}</span>;
 }
