@@ -1,16 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { guide, type Mood } from "@/content/site";
 import { whatsapp } from "@/lib/logic";
 
 type Do = { label: string; run?: () => void; href?: string; hot?: boolean };
 type Now = { say: string; mood: Mood; does?: Do[]; walking?: boolean };
-const ROW: Mood[] = ["idle", "wave", "talk", "point", "walk", "cheer", "think"], PACE: Partial<Record<Mood, string>> = { walk: "0.6s", cheer: "0.8s", idle: "2.4s", think: "2.4s", point: "1.6s" };
 const $ = (q: string) => document.querySelector<HTMLElement>(q), calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches && !$(".story.live:not(:has(.sy-move))");
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? "Up late?" : h < 12 ? "Good morning!" : h < 17 ? "Good afternoon!" : "Good evening!"; };
 
-/** Tara: an animated guide who walks to a part of the page, points at it, and waits while the visitor tries it. Words are in content/site.ts; her pictures are public/guide/tara.webp, seven moods of ten frames. */
+/** Tara: a virtual guide who goes to a part of the page with the visitor and waits while they try it. Words are in content/site.ts. Her photo, public/guide/tara-photo.webp, is AI-made; her moods are small movements of it, in app/globals.css. */
 export function Guide({ form = false }: { form?: boolean }) {
   const [now, setNow] = useState<Now | null>(null), [psst, setPsst] = useState(false), [side, setSide] = useState<"left" | "right">("right"), [flip, setFlip] = useState(false), [ready, setReady] = useState(false), [rest, setRest] = useState<Mood>("idle");
   const eye = useRef(0), glide = useRef(0), late = useRef<number[]>([]), marked = useRef<HTMLElement | null>(null), pokes = useRef(0), where = useRef<"left" | "right">("right"), who = useRef<HTMLButtonElement>(null);
@@ -73,7 +72,7 @@ export function Guide({ form = false }: { form?: boolean }) {
         {now.does && <div className="gd-do">{now.does.map((d) => d.href ? <a key={d.label} href={d.href} target="_blank" rel="noopener">{d.label}</a> : <button type="button" key={d.label} className={d.hot ? "hot" : undefined} onClick={d.run}>{d.label}</button>)}</div>}
       </section>}
       {!now && psst && <button type="button" className="gd-say gd-psst" onClick={poke}>{guide.psst}</button>}
-      <button type="button" ref={who} className="gd-who" aria-label={now ? `Tap ${guide.name}` : `${guide.name}: ${guide.psst}`} onClick={poke}>{ready && <i style={{ "--r": ROW.indexOf(mood), "--d": PACE[mood] } as CSSProperties} />}</button>
+      <button type="button" ref={who} className="gd-who" aria-label={now ? `Tap ${guide.name}` : `${guide.name}: ${guide.psst}`} onClick={poke}>{ready && <i><img src="/guide/tara-photo.webp" alt="" width={440} height={742} draggable={false} data-mood={mood} /></i>}</button>
     </aside>
   );
 }

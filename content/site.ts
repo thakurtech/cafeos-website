@@ -178,7 +178,7 @@ export const questions: { q: string; a: string }[] = [
   { q: "Can I stop?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for and doesn't renew by itself." },
 ];
 
-/** Tara, the animated guide. She must never claim to be a person. Everything she says about the product must stay true to the questions and plans above. */
+/** Tara, the virtual guide. She must never claim to be a person. Everything she says about the product must stay true to the questions and plans above. */
 type Pick = { label: string } & ({ next: "more" } | { plan: Plan["id"]; name: string; say: string });
 export type Mood = "idle" | "wave" | "talk" | "point" | "walk" | "cheer" | "think";
 /** at: a scene of the film (0 to 6) or a place on the page. did: what she says once the visitor has tried it. */
@@ -187,16 +187,16 @@ export const guide: {
   tour: { at: number | string; say: string; did?: string; next?: string }[]; end: string;
   fit: Record<"start" | "more", { say: string; picks: Pick[] }>; form: string[]; formFix: string; formDone: string; asks: { q: string; a: string }[]; askMore: string;
 } = {
-  name: "Tara", role: "Animated guide",
+  name: "Tara", role: "Virtual guide",
   psst: "Psst. Want me to show you around?",
-  hello: "I'm Tara. I'm animated, but my directions are excellent. Where shall we go?",
-  tickle: ["Hey, that tickles.", "Careful, I'm holding hot coffee. In my head.", "Again? You must be a regular."],
+  hello: "I'm Tara, your virtual guide. My directions are excellent. Where shall we go?",
+  tickle: ["Hey, that tickles.", "Careful, I'm holding hot coffee!", "Again? You must be a regular."],
   bye: "I'll be right here. I don't get coffee breaks.",
   tour: [
     { at: 1, say: "This is your menu on a guest's phone. Tap a dish. I won't judge.", did: "Ooh, good taste. Let's send it.", next: "Send to the kitchen" },
     { at: 2, say: "Your order beat us here. Nobody had to shout, and nobody lost a slip." },
     { at: 3, say: "And there's your bill, with GST worked out. Maths was never my thing." },
-    { at: 4, say: "Your own app! Pick a colour. I'm not biased, I just happen to wear orange.", did: "Bold choice. It suits you." },
+    { at: 4, say: "Your own app! Pick a colour. I'm not biased, but green looks good on everyone.", did: "Bold choice. It suits you." },
     { at: 5, say: "Guests pay today and visit later. Tap the box, this is my favourite bit." },
     { at: "#compare", say: "How we compare, honest bits included. Flip any card you like." },
   ],
