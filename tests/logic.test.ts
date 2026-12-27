@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { deal, cleanName, cleanPhone, isEmail, readGoogleProfile, kept, planAction, upfront, whatsapp } from "../lib/logic.ts";
-import { plans, site } from "../content/site.ts";
+import { plans, site, spoken } from "../content/site.ts";
+import { voiceFile } from "../lib/sound.ts";
 
 test("money collected in advance", () => assert.equal(upfront(20, 15), 24985));
 
@@ -48,3 +49,5 @@ test("the form Netlify reads has every field we send", () => {
   const html = readFileSync(new URL("../public/__forms.html", import.meta.url), "utf8");
   for (const k of ["name", "email", "phone", "cafe", "area", "needs", "time", "plan", "website"]) assert.match(html, new RegExp(`name="${k}"`));
 });
+
+test("every line the guide says has a recording", () => { for (const line of spoken()) assert.ok(existsSync(`public/voice/${voiceFile(line)}`), line); });

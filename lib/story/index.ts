@@ -1,5 +1,6 @@
 import { Color, DirectionalLight, DoubleSide, BackSide, Group, InstancedMesh, Mesh, MeshBasicMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Raycaster, Scene, ShaderMaterial, SphereGeometry, Vector2, WebGLRenderer, CanvasTexture, type Material } from "three";
 import { appScreen, bill, camera, corners, dish, giftCard, GREEN, HOT, INK, keep, kitchen, loadPictures, menu, PAINTS, passCard, stampCard, tableCard } from "./draw";
+import { fx } from "../sound";
 import * as make from "./things";
 
 export type Dish = { photo: string; name: string; price: number };
@@ -58,15 +59,15 @@ export async function mountStory(canvas: HTMLCanvasElement, opt: Options) {
   const doing: (() => void)[] = [
     () => { cut("screen"); app.paint((g) => { view(g); corners(g, 0); }); tween("screen", 420, (k) => app.paint((g) => { view(g); corners(g, out(k)); }), 350, () => hop(0, 2.4)); wipe((g) => { view(g); corners(g, 1); }, list, 1000); },
     () => {},
-    () => { cut("slip"); kds.paint((g) => kitchen(g, 0, short())); slip.visible = !opt.calm; tween("slip", 460, (k) => { const e = both(k), h = Math.sin(k * Math.PI); slip.position.set(mix(tall ? 1.6 : 3, -0.9, e), mix(-3.4, 0.2, e) + h * 0.5, mix(3, 0.4, e)); slip.rotation.set(-0.5 * h, h * 0.9, (1 - k) * 2.6); slip.scale.setScalar(mix(2, 1.1, e)); }, 120, () => { slip.visible = false; hop(2, -3); tween("slip", 320, (k) => kds.paint((g) => kitchen(g, k, short()))); }); },
-    () => { cut("bill"); print.paint((g) => bill(g, receipt(), hand().total)); roll.feed(0.05); tween("bill", 620, (k) => { roll.feed(mix(0.05, 1.62, k < 1 ? Math.floor(k * 14) / 14 : 1)); hops[3].v += k < 1 ? Math.sin(k * 95) * 0.35 : 0; }, 160); },
+    () => { cut("slip"); kds.paint((g) => kitchen(g, 0, short())); slip.visible = !opt.calm; tween("slip", 460, (k) => { const e = both(k), h = Math.sin(k * Math.PI); slip.position.set(mix(tall ? 1.6 : 3, -0.9, e), mix(-3.4, 0.2, e) + h * 0.5, mix(3, 0.4, e)); slip.rotation.set(-0.5 * h, h * 0.9, (1 - k) * 2.6); slip.scale.setScalar(mix(2, 1.1, e)); }, 120, () => { slip.visible = false; hop(2, -3); fx("bell"); tween("slip", 320, (k) => kds.paint((g) => kitchen(g, k, short()))); }); },
+    () => { cut("bill"); print.paint((g) => bill(g, receipt(), hand().total)); roll.feed(0.05); fx("print"); tween("bill", 620, (k) => { roll.feed(mix(0.05, 1.62, k < 1 ? Math.floor(k * 14) / 14 : 1)); hops[3].v += k < 1 ? Math.sin(k * 95) * 0.35 : 0; }, 160); },
     () => { const a = paint; paint = (paint + 1) % PAINTS.length; pick(a); },
-    () => { const to = open > 0.5 ? 0 : 1, from = open; cut("gift"); hop(5, 3.4); tween("gift", to ? 720 : 340, (k) => { open = mix(from, to, k); }, to ? 90 : 0); },
+    () => { const to = open > 0.5 ? 0 : 1, from = open; cut("gift"); hop(5, 3.4); if (to) fx("sparkle"); tween("gift", to ? 720 : 340, (k) => { open = mix(from, to, k); }, to ? 90 : 0); },
     () => { hop(6, 3.5); },
   ];
-  function pick(from: number) { cut("screen"); spinTo += Math.PI * 2; hop(4, 2.6); wipe(homes[from], homes[paint], 40, 300); opt.painted(paint); }
-  function arrive(i: number) { if (i === now) return; const was = now; now = i; if (was === 5) { cut("gift"); open = 0; } if (i === 4) { cut("screen"); app.paint(homes[paint]); opt.painted(paint); return; } if (i === 5) open = 0; doing[i](); }
-  function add(i: number) { order[i] = (order[i] + 1) % 4; const d = D[i]; faces[i].paint((g) => dish(g, d.photo, d.name, d.price, order[i])); bump[i].v += 9; buzz(9); opt.ordered([...order]); }
+  function pick(from: number) { fx("sweep", paint); cut("screen"); spinTo += Math.PI * 2; hop(4, 2.6); wipe(homes[from], homes[paint], 40, 300); opt.painted(paint); }
+  function arrive(i: number) { if (i === now) return; const was = now; now = i; if (was >= 0) fx("whoosh", i); if (was === 5) { cut("gift"); open = 0; } if (i === 4) { cut("screen"); app.paint(homes[paint]); opt.painted(paint); return; } if (i === 5) open = 0; doing[i](); }
+  function add(i: number) { order[i] = (order[i] + 1) % 4; const d = D[i]; faces[i].paint((g) => dish(g, d.photo, d.name, d.price, order[i])); bump[i].v += 9; buzz(9); fx("note", i); opt.ordered([...order]); }
 
   // ---- where everything is, for a place q along the scroll
   const put = (o: Group | Mesh, x: number, y: number, z: number, rx: number, ry: number, rz: number, s: number) => { o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.scale.setScalar(s); };

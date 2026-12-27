@@ -178,18 +178,18 @@ export const questions: { q: string; a: string }[] = [
   { q: "Can I stop?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for and doesn't renew by itself." },
 ];
 
-/** Tara, the virtual guide. She must never claim to be a person. Everything she says about the product must stay true to the questions and plans above. */
+/** Anna, the virtual guide. She must never claim to be a person. Everything she says about the product must stay true to the questions and plans above. */
 type Pick = { label: string } & ({ next: "more" } | { plan: Plan["id"]; name: string; say: string });
-export type Mood = "idle" | "wave" | "talk" | "point" | "walk" | "cheer" | "think";
+export type Mood = "idle" | "wave" | "talk" | "point" | "cheer" | "think";
 /** at: a scene of the film (0 to 6) or a place on the page. did: what she says once the visitor has tried it. */
 export const guide: {
   name: string; role: string; psst: string; hello: string; tickle: string[]; bye: string;
   tour: { at: number | string; say: string; did?: string; next?: string }[]; end: string;
-  fit: Record<"start" | "more", { say: string; picks: Pick[] }>; form: string[]; formFix: string; formDone: string; asks: { q: string; a: string }[]; askMore: string;
+  fit: Record<"start" | "more", { say: string; picks: Pick[] }>; form: string[]; formFix: string; formDone: string; askAgain: string; soundOn: string; asks: { q: string; a: string }[]; askMore: string;
 } = {
-  name: "Tara", role: "Virtual guide",
-  psst: "Psst. Want me to show you around?",
-  hello: "I'm Tara, your virtual guide. My directions are excellent. Where shall we go?",
+  name: "Anna", role: "Virtual guide",
+  psst: "Psst. Want to see the good bits?",
+  hello: "I'm Anna, your virtual guide. Where shall we go first?",
   tickle: ["Hey, that tickles.", "Careful, I'm holding hot coffee!", "Again? You must be a regular."],
   bye: "I'll be right here. I don't get coffee breaks.",
   tour: [
@@ -215,5 +215,14 @@ export const guide: {
     { q: "Should I leave Swiggy and Zomato?", a: "No, keep them for finding new guests. Then move your regulars to your own page." },
     { q: "Can I stop when I like?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for." },
   ],
+  askAgain: "Go on. I'm all ears.", soundOn: "There, that's better! Tap the dishes. Each one plays its own note.",
   askMore: "Ask away. If I don't know, a real person on WhatsApp will.",
 };
+
+export const greetings = ["Hello, night owl!", "Good morning!", "Good afternoon!", "Good evening!"];
+/** Everything Anna can say. Each line has a recording in public/voice/, named by voiceFile() in lib/sound.ts. */
+export const spoken = (): string[] => [
+  ...greetings.map((g) => `${g} ${guide.hello}`), ...guide.tickle, ...guide.tour.flatMap((t) => (t.did ? [t.say, t.did] : [t.say])), guide.end,
+  guide.fit.start.say, guide.fit.more.say, ...Object.values(guide.fit).flatMap((f) => f.picks.flatMap((p) => ("say" in p ? [p.say] : []))),
+  ...guide.form, guide.formFix, guide.formDone, ...guide.asks.map((a) => a.a), guide.askMore, guide.askAgain, guide.soundOn,
+];

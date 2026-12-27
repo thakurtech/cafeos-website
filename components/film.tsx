@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
+import { sound } from "@/lib/sound";
+
 const tallScreen = "(max-width: 45rem) and (orientation: portrait)";
 const Play = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l13-7.500z" /></svg>;
 
@@ -23,7 +25,7 @@ export function Film() {
     <section className="film" id="video" aria-label="CafeOS in 30 seconds">
       <h2>See it in action.</h2>
       <div className="fm" ref={card}>
-        <video ref={v} src={cut ? `/video/launch-${cut}.mp4` : undefined} poster={cut ? `/video/launch-${cut}.jpg` : undefined} preload="none" playsInline onClick={toggle} onPlay={() => { setGoing(true); setDone(false); }} onPause={() => setGoing(false)} onEnded={() => setDone(true)} onTimeUpdate={(e) => setT(e.currentTarget.currentTime / (e.currentTarget.duration || 30))}><track kind="captions" src="/video/launch.vtt" srcLang="en" label="English" /></video>
+        <video ref={v} src={cut ? `/video/launch-${cut}.mp4` : undefined} poster={cut ? `/video/launch-${cut}.jpg` : undefined} preload="none" playsInline onClick={toggle} onPlay={() => { sound.hold(true); setGoing(true); setDone(false); }} onPause={() => { sound.hold(false); setGoing(false); }} onEnded={() => setDone(true)} onTimeUpdate={(e) => setT(e.currentTarget.currentTime / (e.currentTarget.duration || 30))}><track kind="captions" src="/video/launch.vtt" srcLang="en" label="English" /></video>
         {!begun && <><video ref={loop} src={cut ? `/video/launch-${cut}-loop.mp4` : undefined} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} poster={cut ? `/video/launch-${cut}.jpg` : undefined} /><button type="button" className="fm-go" onClick={start}><Play />Play with sound</button></>}
         {done && <div className="fm-end"><a className="btn" href="/start">Get CafeOS</a><button type="button" className="btn dark" onClick={start}>Play again</button></div>}
         {begun && !done && <div className="fm-bar">
