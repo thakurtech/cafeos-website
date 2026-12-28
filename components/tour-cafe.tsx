@@ -42,6 +42,7 @@ export function SmallCafe({ cafe, scene, spot, seen, want, sum, tap, open, back,
       {scene === "night" && ready && sum > 0 && <p className="tr-take"><small ref={time}>{hour(now.current.part)}</small><b ref={money} /><small>taken so far</small></p>}
       {(scene === "spot" || scene === "sums") && <button type="button" className="tr-backto" onClick={back}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500" /></svg>Your cafe</button>}
       {scene === "spot" && spot && places.find((p) => p.id === spot)!.parts.length > 1 && <Picks ids={places.find((p) => p.id === spot)!.parts} seen={seen} mini={mini.current} open={open} />}
+      {scene === "sums" && ready && [false, true].map((us) => <Stack key={String(us)} mini={mini.current!} us={us} />)}
       {scene === "sums" && <Sums kind={kind} mini={mini.current} done={counted} />}
     </div>
   );
@@ -49,6 +50,9 @@ export function SmallCafe({ cafe, scene, spot, seen, want, sum, tap, open, back,
 function Pin({ mini, spot, name, icon, hot, done, tap }: { mini: Mini; spot: Spot; name: string; icon: IconName; hot: boolean; done: boolean; tap: () => void }) {
   const el = useRef<HTMLLIElement>(null); useEffect(() => mini.pin(el.current!, spot), [mini, spot]);
   return <li ref={el}><button type="button" className={hot ? "hot" : undefined} data-spot={spot} onClick={tap}><Icon name={icon} /><span>{name}</span>{done && <svg viewBox="0 0 24 24" role="img" aria-label="Seen"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg>}</button></li>;
+}
+function Stack({ mini, us }: { mini: Mini; us: boolean }) {
+  const el = useRef<HTMLSpanElement>(null); useEffect(() => mini.stack(el.current!, us), [mini, us]); return <span className="tr-stack" ref={el} aria-hidden="true">{us ? "CafeOS" : "Apps"}</span>;
 }
 /** What there is to see in one place. */
 function Picks({ ids, seen, mini, open }: { ids: string[]; seen: string[]; mini: Mini | null; open: (part: string) => void }) {
@@ -70,7 +74,7 @@ function Sums({ kind, mini, done }: { kind: Kind; mini: Mini | null; done: (gone
   const [v, setV] = useState<Numbers>(mine ?? { bills: 40, share: 25, each: sums.start[kind], cut: 25 }), gone = kept((v.bills * 30 * v.share) / 100, v.each, v.cut), box = useRef<HTMLElement>(null), was = useRef(0), tell = useRef(done);
   useEffect(() => { tell.current = done; }); useEffect(() => { if (!mine) return; const t = setTimeout(() => tell.current(gone), 1300); return () => clearTimeout(t); }, [gone]); // once they stop sliding
   useEffect(() => { mini?.coins(gone / 1000, 1); const n = Math.round(gone / 1000); if (n !== was.current) fx("note", n % 8); was.current = n; }, [gone, mini]);
-  useEffect(() => { const el = box.current!, f = () => mini?.room(0, innerWidth > 760 ? 0 : el.offsetHeight); f(); const o = new ResizeObserver(f); o.observe(el); return () => { o.disconnect(); mini?.room(0, 0); mini?.coins(0, 0); }; }, [mini]);
+  useEffect(() => { const el = box.current!, f = () => { if (innerWidth > 760) mini?.room(0, 0, el.offsetWidth + 32); else mini?.room(0, el.offsetHeight); }; f(); const o = new ResizeObserver(f); o.observe(el); return () => { o.disconnect(); mini?.room(0, 0); mini?.coins(0, 0); }; }, [mini]);
   return (
     <section className="tr-sums" ref={box} aria-label="Your own numbers">
       <p className="tr-gone" aria-live="polite"><b>{rupees(gone)}</b> <span>{sums.title}</span></p>
