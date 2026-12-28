@@ -69,13 +69,13 @@ export function Tour() {
   /** Their cafe as a map, the plain list of parts, or the questions. */
   const open = (v: "map" | "list" | "ask") => {
     fx("flip"); if (v === "ask") { before.current = now.current.line; setAsked(-1); setView("ask"); return talk(guide.askMore, [{ label: "Something else", href: whatsapp("Hi CafeOS, I have a question.") }, { label: "Done", run: shut, hot: true }]); }
-    const m = mini.current, n = now.current.seen.length; halt(); setStep(null); setOn(true); setSecond(true); setView(v === "map" && !m ? "list" : v); if (v === "map" && m) { m.settle(5 + n); m.look(null); void m.anna.go(null).then(() => { if (n) m.anna.cheer(); else m.anna.wave(); }); } talk(n < 1 ? list.first : n > 5 ? list.many : list.again, listDoes(), "talk");
+    const m = mini.current, n = now.current.seen.length; halt(); setStep(null); setOn(true); setSecond(true); setView(v === "map" && !m ? "list" : v); if (v === "map" && m) { m.settle(); m.look(null); void m.anna.go(null).then(() => { if (n) m.anna.cheer(); else m.anna.wave(); }); } talk(n < 1 ? list.first : n > 5 ? list.many : list.again, listDoes(), "talk");
   };
   /** Goes into one place of the cafe. With one thing to see it opens by itself, otherwise she asks. */
   const visit = async (id: Spot) => {
     const p = places.find((x) => x.id === id)!, m = mini.current, left = p.parts.filter((x) => !now.current.seen.includes(x)); if (!m) return; halt(); setStep(null); const me = run.current; m.look(id); void m.anna.go(id); setSpot(id); 
     if (id === "safe") { setView("sums"); return talk(p.say!, [{ label: "Done", run: () => open("map"), hot: true }]); } setView("map");
-    if (p.parts.length > 1) return talk(p.say!, [{ label: `Start with ${partOf(left[0] ?? p.parts[0]).name.replace(/^(A|The|Your|What) /, (w) => w.toLowerCase())}`, run: () => void play(left[0] ?? p.parts[0]), hot: true }]); put([]); await pause(800); if (me === run.current) void play(p.parts[0]);
+    if (p.parts.length > 1) return talk(p.say!, [{ label: left.length === p.parts.length ? "Start with the first" : left.length ? "Show me the next" : "Show me again", run: () => void play(left[0] ?? p.parts[0]), hot: true }]); put([]); await pause(800); if (me === run.current) void play(p.parts[0]);
   };
   const tapped = (x: Spot | Toy) => { const v = now.current.view; if (v !== "map" && v !== "sums") return; if (!(x in toys)) { if (x !== now.current.spot) void visit(x as Spot); return; } if (!now.current.quiet && now.current.line?.done) talk(toys[x as Toy], now.current.line.does, x === "cook" ? "think" : "cheer"); };
   const answer = (i: number) => { setAsked(i); fx("tap"); talk(asks[i].a, [{ label: "Something else", href: whatsapp(`Hi CafeOS, I have a question. `) }, { label: "Done", run: shut, hot: true }], "talk"); };
@@ -104,7 +104,7 @@ export function Tour() {
     void W.ready.then(() => dressed.current).then(() => W.tonight()).then((t) => { if (mini.current !== m) return; m.orders(t.orders, t.sum); setSum(t.sum); }).catch(() => {}); if (now.current.quiet || calm()) return after();
     setNight(true); for (const [i, x] of night.entries()) { const said = later(); talk(x.say, [{ label: "Skip", run: after }], x.act === "party" || x.act === "close" ? "cheer" : "talk", said.now); if (night[i + 1]) fetchVoice(night[i + 1].say); await Promise.all([m.act(x.act), said.then]); if (me !== run.current) return; } after();
   };
-  const after = () => { halt(); mini.current?.settle(5); mini.current?.look(null); if (now.current.quiet) return open("map"); chat(); };
+  const after = () => { halt(); mini.current?.settle(); mini.current?.look(null); if (now.current.quiet) return open("map"); chat(); };
   const chat = () => { halt(); setStep(null); talk(intro.today.say, intro.today.picks.map((p) => ({ label: p.label, run: () => { who.current.today = p.label; talk(p.say, intro.wants.map((x) => ({ label: x.label, run: () => { now.current.want = x.id; setWant(x.id); open("map"); } }))); } }))); };
 
   /* The end: the price, then WhatsApp or a call */
