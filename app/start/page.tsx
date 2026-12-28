@@ -1,17 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Guide } from "@/components/guide";
-import { Logo } from "@/components/logo";
-import { SignUp } from "@/components/sign-up";
+import { Tour } from "@/components/tour";
+import "./tour.css";
 
-export const metadata: Metadata = { title: "Sign up", description: "Four quick questions, then our team calls you to set up CafeOS for your cafe.", alternates: { canonical: "/start" } };
+export const metadata: Metadata = { title: "See your cafe on CafeOS", description: "Type your cafe's name and see its website, kitchen and sales working in front of you. Then get it for real.", alternates: { canonical: "/start" } };
 
-export default function Start() {
-  return (
-    <div className="start">
-      <header className="top"><Link className="logo" href="/"><Logo /></Link><Link href="/">Close</Link></header>
-      <main id="main" className="wrap"><h1 className="sr">Sign up for CafeOS</h1><SignUp /></main>
-      <Guide form />
-    </div>
-  );
-}
+export default function Start() { return <main id="main"><h1 className="sr">See your cafe on CafeOS</h1><Tour /></main>; }

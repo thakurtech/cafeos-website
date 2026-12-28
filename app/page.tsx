@@ -6,7 +6,7 @@ import { FeatureCards } from "@/components/feature-cards";
 import { Film, SeeIt } from "@/components/film";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { SignUp } from "@/components/sign-up";
+import { Yours } from "@/components/yours";
 import { FREE_MONTHS, extras, features, founder, promises, questions, steps, verdict } from "@/content/site";
 import { Pocket } from "@/components/pocket";
 import { Icon } from "@/components/icon";
@@ -26,12 +26,12 @@ export default function Home() {
           first={<>
             <h1>Your cafe.<br />Your customers.</h1>
             <p><b>The billing and ordering system for cafes.</b> With gift cards, coffee passes and WhatsApp offers that bring guests back.</p>
-            <div className="row"><a className="btn" href="/start">Get CafeOS</a><SeeIt /></div>
+            <div className="row"><a className="btn" href="/start">Try it with your cafe</a><SeeIt /></div>
           </>}
           last={<>
             <h2>One system for your cafe.</h2>
             <p>From ₹499 a month.</p>
-            <div className="row"><a className="btn" href="/start">Get CafeOS</a><a className="btn line" href="/table" target="_blank" rel="noopener">Order as a guest</a></div>
+            <div className="row"><a className="btn" href="/start">Try it with your cafe</a><a className="btn line" href="/table" target="_blank" rel="noopener">Order as a guest</a></div>
           </>}
         />
         <Film />
@@ -92,7 +92,7 @@ export default function Home() {
               {founder.text.map((t) => <p className="lead" key={t}>{t}</p>)}
               <p className="founder-role">{founder.name}, founder of CafeOS</p>
               <div className="row">
-                <a className="btn" href="/start">Get CafeOS</a>
+                <a className="btn" href="/start">Try it with your cafe</a>
                 <a className="btn line" href={whatsapp("Hi Sumit, I have a question about CafeOS.")} target="_blank" rel="noopener">Ask me on WhatsApp</a>
               </div>
             </div>
@@ -110,8 +110,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="band green" id="signup">
-          <div className="wrap"><SignUp /></div>
+        <section className="yours" id="signup" aria-labelledby="t-yours">
+          <Yours />
         </section>
 
         <section className="band white" id="questions">

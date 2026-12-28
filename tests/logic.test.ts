@@ -3,7 +3,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { deal, cleanName, cleanPhone, isEmail, readGoogleProfile, kept, planAction, upfront, whatsapp } from "../lib/logic.ts";
 import { plans, site, spoken } from "../content/site.ts";
+import { asks, devices, first, kinds, parts, sides, tourLines } from "../content/tour.ts";
+import { unnamed } from "../content/site.ts";
 import { voiceFile } from "../lib/sound.ts";
+import { looks, makeLink, paints, readLink, slugOf } from "../lib/tour.ts";
 
 test("money collected in advance", () => assert.equal(upfront(20, 15), 24985));
 
@@ -47,7 +50,24 @@ test("Google's reply fills in the name and email", () => {
 
 test("the form Netlify reads has every field we send", () => {
   const html = readFileSync(new URL("../public/__forms.html", import.meta.url), "utf8");
-  for (const k of ["name", "email", "phone", "cafe", "area", "needs", "time", "plan", "website"]) assert.match(html, new RegExp(`name="${k}"`));
+  for (const k of ["name", "email", "phone", "cafe", "area", "needs", "time", "plan", "kind", "today", "tables", "website"]) assert.match(html, new RegExp(`name="${k}"`));
 });
 
-test("every line the guide says has a recording", () => { for (const line of spoken()) assert.ok(existsSync(`public/voice/${voiceFile(line)}`), line); });
+test("every line the guide says has a recording", () => { for (const line of [...spoken(), ...tourLines().map(unnamed)]) assert.ok(existsSync(`public/voice/${voiceFile(line)}`), line); });
+
+test("the guided demo only names parts, screens, icons and photos that exist", () => {
+  const ids = parts.map((p) => p.id); assert.equal(new Set(ids).size, ids.length);
+  for (const id of [...Object.values(first).flat(), ...parts.flatMap((p) => p.then ?? [])]) assert.ok(ids.includes(id), id);
+  for (const p of parts) { assert.ok(p.side in sides && p.steps.length > 0, p.id); assert.ok(existsSync(`public/i3/${p.icon}.webp`), p.icon); for (const s of p.steps) { assert.ok(s.on in devices, s.say); assert.ok(!s.done || s.show?.length, `"${s.say}" needs something to show`); assert.ok(s.say.length < 96, s.say); } }
+  for (const k of Object.values(kinds)) { for (const d of [...k.stand, ...(k.menu?.dishes.map((x) => x[3]) ?? [])]) assert.ok(existsSync(`public/demo/cut/${d}.webp`) && existsSync(`public/demo/${d}.jpg`), d); if (k.menu) { assert.equal(k.menu.dishes.length, 10); for (const u of k.usual) assert.ok(k.menu.dishes.some((x) => x[0] === u), u); } }
+  assert.ok(asks[0].a.includes(String(plans[0].price)));
+});
+
+test("the demo's own files are there", () => { for (const f of ["index.html", "app.js", "app.css", "base.js", "cafe.json.gz", "pg/pglite.wasm.gz", "pg/pglite.data.gz", "pg/initdb.wasm.gz"]) assert.ok(existsSync(`public/demo/${f}`), f); });
+
+test("a personal demo link keeps what was chosen, and ignores what it doesn't know", () => {
+  const l = { cafe: "Chai & Charcha", name: "Aditi", color: "plum", look: "quiet", kind: "chai" as const, quiet: false }, link = makeLink(l, "https://x.in");
+  assert.deepEqual(readLink(new URL(link).hash), l); assert.equal(readLink(""), null); assert.equal(readLink("#name=A"), null);
+  const odd = readLink("#cafe=A&colour=<b>&design=toString&kind=constructor")!; assert.ok(odd.color in paints && Object.hasOwn(looks, odd.look) && Object.hasOwn(kinds, odd.kind));
+  assert.equal(slugOf("Chai & Charcha"), "chai-and-charcha"); assert.equal(slugOf("चाय"), "your-cafe");
+});

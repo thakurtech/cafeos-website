@@ -10,7 +10,7 @@ export function Header() {
         <Link href="/#plans">Plans</Link>
         <Link href="/contact">Contact</Link>
       </nav>
-      <Link className="btn dark" href="/start">Sign up</Link>
+      <Link className="btn dark" href="/start">Try it</Link>
     </header>
   );
 }

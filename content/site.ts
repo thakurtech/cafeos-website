@@ -61,7 +61,7 @@ export const features: Feature[] = [
 export const sampleMenu = [{ name: "Cold coffee", price: 150, photo: "/food/cold.webp" }, { name: "Masala chai", price: 60, photo: "/food/chai.webp" }, { name: "Bun maska", price: 80, photo: "/food/bun.webp" }];
 export const orderStages = ["The kitchen has it", "Being made", "Ready for you"];
 
-/** The sign up: one question at a time. */
+/** The short form on the contact page: one question at a time. */
 export const signUpSteps: { title: string; text: string }[] = [
   { title: "Who are we calling?", text: "Four quick questions. It takes under a minute." },
   { title: "Tell us about your cafe.", text: "Opening soon counts too." },
@@ -185,10 +185,10 @@ export type Mood = "idle" | "wave" | "talk" | "point" | "cheer" | "think";
 export const guide: {
   name: string; role: string; psst: string; hello: string; met: string; shy: string; again: string; tickle: string[]; react: { dish: string[]; paint: string[]; gift: string };
   tour: { at: number | string; say: string; wait?: "dish" | "paint"; next?: string }[]; end: string;
-  fit: Record<"start" | "more", { say: string; picks: Pick[] }>; form: string[]; formFix: string; formDone: string; askAgain: string; formNamed: string; asks: { q: string; a: string }[]; askMore: string;
+  fit: Record<"start" | "more", { say: string; picks: Pick[] }>; formDone: string; askAgain: string; asks: { q: string; a: string }[]; askMore: string;
 } = {
   name: "Anna", role: "Virtual guide",
-  psst: "Hi, I'm Anna. Want the tour?",
+  psst: "Hi, I'm Anna. Want to see your cafe on this?",
   hello: "I'm Anna, your virtual guide. What should I call you?",
   met: "Lovely to meet you{n}! Where shall we go first?", shy: "No problem at all. Where shall we go first?", again: "Good to see you again{n}. Where to next?",
   tickle: ["Hey, that tickles.", "Yes{n}? I'm listening.", "Again? You must be a regular."],
@@ -210,8 +210,6 @@ export const guide: {
     start: { say: "Hmm, let me think. What matters most to you right now?", picks: [{ label: "Faster orders and bills", plan: "starter", name: "Starter", say: "Starter. Ordering, kitchen screen, billing and reports. Short and strong, like an espresso." }, { label: "Guests who come back", next: "more" }, { label: "Many outlets or stock", plan: "pro", name: "Pro", say: "Pro. But honestly, outlets, stock and office orders are still being finished. We agree a date with you before you pay." }] },
     more: { say: "I like you already. Gift cards, passes and WhatsApp offers too?", picks: [{ label: "Yes, all of it", plan: "growth", name: "Growth", say: "Growth, this one here. Everything in Starter, plus gift cards, passes, stamps and WhatsApp offers." }, { label: "Not yet", plan: "starter", name: "Starter", say: "Then start with Starter. Move up when your regulars start asking for gift cards." }] },
   },
-  form: ["First, your name and email. Easy one.", "Now your cafe. Not open yet? A working name is fine.", "Tap what you want first. Greedy is allowed.", "Last one! Your number, and when to call. A real person rings you, not me."],
-  formFix: "Nearly! Check the bit in red and try again.",
   formDone: "You did it! Our team will take it from here. I'm a little proud.",
   asks: [
     { q: "What if the internet drops?", a: "The counter keeps billing and catches up when you're back online. No panic, no spilled milk." },
@@ -220,7 +218,7 @@ export const guide: {
     { q: "Should I leave Swiggy and Zomato?", a: "No, keep them for finding new guests. Then move your regulars to your own page." },
     { q: "Can I stop when I like?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for." },
   ],
-  askAgain: "Go on. I'm all ears.", formNamed: "I've filled in your name{n}. Now just your email.",
+  askAgain: "Go on. I'm all ears.",
   askMore: "Ask away. If I don't know, a real person on WhatsApp will.",
 };
 
@@ -231,5 +229,5 @@ export const greetings = ["Hello, night owl!", "Good morning!", "Good afternoon!
 export const spoken = (): string[] => [
   ...greetings.map((g) => `${g} ${guide.hello}`), ...guide.tickle, ...guide.tour.map((t) => t.say), guide.end,
   guide.fit.start.say, guide.fit.more.say, ...Object.values(guide.fit).flatMap((f) => f.picks.flatMap((p) => ("say" in p ? [p.say] : []))),
-  ...guide.form, guide.formFix, guide.formDone, ...guide.asks.map((a) => a.a), guide.askMore, guide.askAgain, guide.formNamed, guide.met, guide.shy, guide.again, ...guide.react.dish, ...guide.react.paint, guide.react.gift,
+  guide.formDone, ...guide.asks.map((a) => a.a), guide.askMore, guide.askAgain, guide.met, guide.shy, guide.again, ...guide.react.dish, ...guide.react.paint, guide.react.gift,
 ].map(unnamed);

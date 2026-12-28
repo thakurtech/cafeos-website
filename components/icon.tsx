@@ -3,7 +3,7 @@
 import { useEffect, useRef, type PointerEvent } from "react";
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export type IconName = "bag" | "bell" | "card" | "chef" | "coins" | "crown" | "cup" | "events" | "gear" | "gift" | "guests" | "khata" | "mic" | "moon" | "phone" | "plus" | "receipt" | "sales" | "star" | "table" | "ticket";
+export type IconName = "bag" | "bell" | "card" | "chef" | "coins" | "crown" | "cup" | "events" | "gear" | "gift" | "guests" | "home" | "khata" | "menu" | "mic" | "moon" | "phone" | "plus" | "receipt" | "sales" | "scooter" | "star" | "table" | "ticket";
 const N = 24, asked = new Map<string, Promise<unknown>>();
 /** The turning version is a strip of 24 pictures. It is fetched once, only when an icon is about to turn. */
 const strip = (n: string) => { const src = `/i3/${n}-t.webp`; if (!asked.has(src)) { const i = new Image(); i.src = src; asked.set(src, i.decode().catch(() => { asked.delete(src); throw new Error("no strip"); })); } return asked.get(src)!; };
