@@ -107,6 +107,7 @@ export const asks: { q: string; a: string }[] = [
 export const outro = {
   starter: "And that's your cafe{n}! From what you told me, Starter is enough. I won't oversell you.",
   growth: "And that's your cafe{n}! You want people to come back, so Growth is the one that fits.",
+  direct: "Good choice{n}. Here's what you get, and what it costs. There's nothing to pay now.",
   ask: "Want it for real? Message us on WhatsApp, or leave your number and a person calls you.",
   place: "Which city, and how many tables?", phone: "And your number? A real person calls, not me.", when: "When is a good time to call?",
   wa: "It's written for you. Just press send in WhatsApp.", failed: "That didn't send. Try again, or use WhatsApp.",
