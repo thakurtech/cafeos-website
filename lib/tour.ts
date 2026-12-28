@@ -1,5 +1,4 @@
 import { kinds, type Device, type Kind } from "../content/tour.ts";
-import { rupees } from "./logic.ts";
 
 /** The engine behind the guided demo: the sample cafe's database, running in the visitor's browser, and the screens that share it.
  * The files in public/demo/ are the real app, bundled by `demo/build.mjs` in the app's repo. Nothing the visitor does here leaves their browser. */
@@ -35,8 +34,7 @@ export function badge(name: string, color: string) {
 
 type News = { loaded?: number; ready?: true; failed?: string };
 export type World = ReturnType<typeof openCafe>;
-/** `after` is waited for before the big files are fetched, so the small cafe comes first on a slow line. */
-export function openCafe(news: (n: News) => void, after: Promise<unknown> = Promise.resolve()) {
+export function openCafe(news: (n: News) => void) {
   // The clock in the demo says twenty to nine in the evening, in India: the cafe's busy hour, whenever someone looks.
   const day = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), gap = Date.parse(`${day}T20:40:00+05:30`) - Date.now(), base = new URL(FILES, location.origin).href;
   const worker = new Worker(`${base}base.js`, { type: "module" }), waiting = new Map<number, (a: { rows?: unknown[]; error?: { message: string } }) => void>(), bells = new Set<() => void>(); let n = 1, open!: () => void; const ready = new Promise<void>((ok) => { open = ok; });
@@ -45,7 +43,7 @@ export function openCafe(news: (n: News) => void, after: Promise<unknown> = Prom
   const line = () => { const c = new MessageChannel(); worker.postMessage({ port: true }, [c.port1]); return c.port2; }, mine = line();
   mine.onmessage = ({ data }) => { if ("changed" in data) return bells.forEach((f) => f()); const f = waiting.get(data.id); waiting.delete(data.id); f?.(data); };
   const sql = <T = Record<string, unknown>>(text: string, params: unknown[] = []) => new Promise<T[]>((ok, no) => { const id = n++; waiting.set(id, (a) => (a.error ? no(new Error(a.error.message)) : ok((a.rows ?? []) as T[]))); mine.postMessage({ id, do: "query", text, params }); });
-  void after.then(() => worker.postMessage({ start: { files: base, gap, cafe: `${base}cafe.json.gz`, day } }));
+  worker.postMessage({ start: { files: base, gap, cafe: `${base}cafe.json.gz`, day } });
   const newest = async (): Promise<Order | undefined> => (await sql<Order>("select id::text, number, token, status, pay_status as pay from orders order by created_at desc limit 1"))[0], WHO = "0000000077";
   return {
     ready, sql, line, newest, src: (d: string) => `${base}index.html#d=${d}&t=${gap}`, onChange: (f: () => void) => { bells.add(f); return () => { bells.delete(f); }; }, stop: () => worker.terminate(),
@@ -70,11 +68,6 @@ export function openCafe(news: (n: News) => void, after: Promise<unknown> = Prom
       const t = crypto.randomUUID().replaceAll("-", "").slice(0, 24);
       await sql(`with was as (select * from orders where source = 'table' and prepaid is null and discount = 0 order by created_at desc limit 1), made as (insert into orders (cafe_id, token, client_key, number, source, table_id, table_name, guest_name, status, pay_status, subtotal, tax, gst_bp, gst_mode, round_off, total) select cafe_id, $1, $1, (select max(number) + 1 from orders where created_at > now() - interval '14 hours'), 'table', table_id, table_name, 'Meera', $2, 'unpaid', subtotal, tax, gst_bp, gst_mode, round_off, total from was returning id, cafe_id, number) insert into order_items (cafe_id, order_id, item_id, name, price, qty) select m.cafe_id, m.id, i.item_id, i.name, i.price, i.qty from order_items i, was w, made m where i.order_id = w.id`, [t, what === "cook" ? "new" : "ready"]);
       await sql("update counters set value = value + 1 where key like 'day:%' and key = (select max(key) from counters where key like 'day:%')"); return (await newest())!;
-    },
-    /** Tonight, for the busy evening: what was ordered where, and what it came to. */
-    async tonight() {
-      const all = await sql<{ where: string; what: string; total: number; pic: string }>(`select case when o.source = 'table' then coalesce(o.table_name, 'Table 4') when o.deliver then 'Home delivery' when o.source = 'online' then 'To collect' else 'Counter' end as "where", (select string_agg(case when i.qty > 1 then i.qty || ' ' || i.name else i.name end, ', ' order by i.id) from (select * from order_items where order_id = o.id order by id limit 2) i) as what, o.total, (select coalesce(m.photo, '') from order_items i join items m on m.id = i.item_id where i.order_id = o.id order by i.price desc limit 1) as pic from orders o where o.pay_status = 'paid' and o.prepaid is null and (o.created_at at time zone 'Asia/Kolkata')::date = (now() at time zone 'Asia/Kolkata')::date order by (o.source = 'table') desc, o.created_at`), [t] = await sql<{ sum: number; n: number }>("select coalesce(sum(paid_cash + paid_upi + paid_card + paid_online), 0)::int as sum, count(*)::int as n from orders where pay_status = 'paid' and (paid_at at time zone 'Asia/Kolkata')::date = (now() at time zone 'Asia/Kolkata')::date");
-      return { orders: all.map((o) => ({ where: o.where, what: o.what, total: rupees(o.total / 100), pic: o.pic })), sum: Number(t.sum) / 100 };
     },
     packed: (id: string) => sql("update orders set status = 'ready', ready_at = now() where id = $1 and status in ('new','making')", [id]),
     /** A few weeks later: seven visits, seven stamps, and a usual. */
