@@ -78,14 +78,14 @@ export function Asks({ at, ask }: { at: number; ask: (i: number) => void }) {
 }
 
 /** What it costs, on paper. The yearly total always stands next to the monthly price. */
-export function PlanSlip({ plan, pay, cafe, set, sent }: { plan: "starter" | "growth"; pay: Pay; cafe: Cafe; set: (p: "starter" | "growth", pay: Pay) => void; sent: boolean }) {
+export function PlanSlip({ plan, pay, cafe, gone, set, sent }: { plan: "starter" | "growth"; pay: Pay; cafe: Cafe; /** What they said goes to delivery apps in a month. */ gone: number; set: (p: "starter" | "growth", pay: Pay) => void; sent: boolean }) {
   const p = plans.find((x) => x.id === plan)!, d = deal(p.price), name = cafe.name || "Your cafe", year = pay === "yearly";
   return (
     <div className="tr-bill"><div className="tr-roll" key={plan + pay}><article className="tr-paper" aria-label={`${p.name} for ${name}`}>
       <h2 style={{ "--long": Math.max(6, span(name)).toFixed(1) } as CSSProperties}>{name}</h2><p className="tr-plan"><b>{p.name}</b><span>{p.forWhom}</span></p>
       <ul>{p.includes.map((i) => <li key={i.name}>{i.name}</li>)}</ul>
       {year ? <dl><div><dt>12 months</dt><dd><s>{rupees(d.full)}</s></dd></div><div><dt>{FREE_MONTHS} months free</dt><dd>&minus;{rupees(d.save)}</dd></div><div className="tr-total"><dt>For the year</dt><dd>{rupees(d.year)}</dd></div></dl> : <dl><div className="tr-total"><dt>Each month</dt><dd>{rupees(p.price)}</dd></div></dl>}
-      <p className="tr-each">{year ? `That's ${rupees(d.each)} a month. Your price can't change during the year.` : `Cancel before your next payment. A whole year is ${rupees(d.year)}, with ${FREE_MONTHS} months free.`}</p><p className="tr-each">Nothing to pay now.</p>{sent && <strong className="tr-stamp">Received</strong>}
+      <p className="tr-each">{year ? `That's ${rupees(d.each)} a month. Your price can't change during the year.` : `Cancel before your next payment. A whole year is ${rupees(d.year)}, with ${FREE_MONTHS} months free.`}</p><p className="tr-each">Nothing to pay now.</p>{gone >= p.price && <p className="tr-each tr-apps">You said about <b>{rupees(gone)}</b> a month goes to delivery apps.</p>}{sent && <strong className="tr-stamp">Received</strong>}
     </article></div>
       {!sent && <div className="tr-swap"><button type="button" onClick={() => set(plan === "growth" ? "starter" : "growth", pay)}>{plan === "growth" ? "See Starter" : "See Growth"}</button><button type="button" onClick={() => set(plan, year ? "monthly" : "yearly")}>{year ? "Pay monthly" : "Pay yearly"}</button></div>}
     </div>

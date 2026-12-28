@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { deal, cleanName, cleanPhone, isEmail, readGoogleProfile, kept, planAction, upfront, whatsapp } from "../lib/logic.ts";
 import { plans, site, spoken } from "../content/site.ts";
-import { asks, devices, first, kinds, parts, sides, tourLines } from "../content/tour.ts";
+import { asks, devices, first, kinds, night, parts, places, sides, sums, tourLines, toys } from "../content/tour.ts";
 import { unnamed } from "../content/site.ts";
 import { voiceFile } from "../lib/sound.ts";
 import { looks, makeLink, paints, readLink, slugOf } from "../lib/tour.ts";
@@ -61,6 +61,13 @@ test("the guided demo only names parts, screens, icons and photos that exist", (
   for (const p of parts) { assert.ok(p.side in sides && p.steps.length > 0, p.id); assert.ok(existsSync(`public/i3/${p.icon}.webp`), p.icon); for (const s of p.steps) { assert.ok(s.on in devices, s.say); assert.ok(!s.done || s.show?.length, `"${s.say}" needs something to show`); assert.ok(s.say.length < 96, s.say); } }
   for (const k of Object.values(kinds)) { for (const d of [...k.stand, ...(k.menu?.dishes.map((x) => x[3]) ?? [])]) assert.ok(existsSync(`public/demo/cut/${d}.webp`) && existsSync(`public/demo/${d}.jpg`), d); if (k.menu) { assert.equal(k.menu.dishes.length, 10); for (const u of k.usual) assert.ok(k.menu.dishes.some((x) => x[0] === u), u); } }
   assert.ok(asks[0].a.includes(String(plans[0].price)));
+});
+
+test("the small cafe has a place for every part, once", () => {
+  assert.deepEqual(places.flatMap((p) => p.parts).sort(), parts.map((p) => p.id).sort());
+  for (const p of places) { assert.ok(existsSync(`public/i3/${p.icon}.webp`), p.icon); assert.ok(p.parts.length === 1 || p.say, `${p.id} needs a line`); }
+  for (const x of [...night.map((n) => n.say), ...places.map((p) => p.say ?? ""), ...Object.values(toys), sums.lots, sums.few]) assert.ok(x.length < 96, x);
+  for (const f of ["cafe.bin.gz", "light-a.avif", "light-b.avif", "light-c.avif"]) assert.ok(existsSync(`public/cafe/${f}`), f);
 });
 
 test("the demo's own files are there", () => { for (const f of ["index.html", "app.js", "app.css", "base.js", "cafe.json.gz", "pg/pglite.wasm.gz", "pg/pglite.data.gz", "pg/initdb.wasm.gz"]) assert.ok(existsSync(`public/demo/${f}`), f); });

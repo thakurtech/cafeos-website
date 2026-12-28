@@ -62,7 +62,7 @@ export const parts: Part[] = [
     { say: "At closing time, print your day. This is my favourite button.", on: "owner", point: ".day-slot", done: { has: "dialog[open]" }, show: [["tap", ".day-slot"]] },
     { say: "Keep it, or send it to your partner. You can hide the money with one tap.", on: "owner" },
   ] },
-  { id: "money", side: "home", name: "What you keep", line: "After rent, wages and milk", icon: "sales", plan: "starter", steps: [{ say: "Rent, wages and milk go in once. Then this tells you what you really keep.", on: "owner", go: "/app/money" }] },
+  { id: "money", side: "home", name: "What you keep", line: "After rent, wages and milk", icon: "coins", plan: "starter", steps: [{ say: "Rent, wages and milk go in once. Then this tells you what you really keep.", on: "owner", go: "/app/money" }] },
   { id: "counter", side: "home", name: "The counter", line: "Bills, even without internet", icon: "receipt", plan: "starter", steps: [{ say: "Walk-ins? Bill them here. It keeps working when the internet doesn't.", on: "owner", go: "/app" }] },
 
   { id: "menu", side: "more", name: "Menu and prices", line: "", icon: "menu", plan: "starter", steps: [{ say: "Your menu. Change a price here, and every table sees it at once.", on: "owner", go: "/app/menu" }] },
@@ -84,7 +84,8 @@ export const sides: Record<Part["side"], string> = { guest: "Your guest's side",
 export const devices: Record<Device, string> = { guest: "Guest", kitchen: "Kitchen", owner: "You" };
 
 export const intro = {
-  cafe: "And your cafe? Its name goes on everything you're about to see.",
+  cafe: "And your cafe? Watch the sign while you type its name.",
+  colour: "Look at that! Now pick your colour.",
   kind: "What kind of place is it?",
   opening: "Let me open it for you. The orders are made up, the rest is real.",
   today: { say: "What do you bill with now?", picks: [{ label: "A POS", say: "Then this will feel familiar. What matters most to you?" }, { label: "Pen and paper", say: "Paper never crashes, I'll give it that. What matters most to you?" }, { label: "Not open yet", say: "How exciting. A clean start! What matters most to you?" }] },
@@ -93,7 +94,42 @@ export const intro = {
   slow: "Nearly there. I'm laying the tables.",
   old: "This phone is too old to run the whole cafe, sorry. Tell us about yours, and a person will show you.",
 };
-export const list = { first: "Here's everything it does. What you asked for is on top, but open anything you like.", again: "What shall we look at next?", many: "You've seen the best bits. Look around some more, or get it for your cafe." };
+/** The busy evening, one line for each scene of it (lib/mini). The orders in it are the sample cafe's own. */
+export const night: { act: "open" | "order" | "serve" | "ride" | "rush" | "party" | "close"; say: string }[] = [
+  { act: "open", say: "Let me open it for you. The orders are made up, the rest is real." },
+  { act: "order", say: "A couple takes table four, scans the code and orders. No app, no waiting for a waiter." },
+  { act: "serve", say: "The slip is in your kitchen before they've put the phone down. See it fly?" },
+  { act: "ride", say: "Someone's staying in tonight. They order from you, and your own rider takes it." },
+  { act: "rush", say: "And now everyone comes at once. Watch the kitchen, and watch the money." },
+  { act: "party", say: "A birthday on the roof! You knew, because your guest list keeps the date." },
+  { act: "close", say: "That's your evening so far, and every bill is counted. Now look closer." },
+];
+/** The small cafe is the map of the demo: every part has a place in it. The safe holds the visitor's own numbers. */
+export const places: { id: "sign" | "scooter" | "table" | "kitchen" | "till" | "menu" | "regulars" | "desk" | "safe" | "door" | "roof"; name: string; icon: string; parts: string[]; say?: string }[] = [
+  { id: "sign", name: "Website", icon: "phone", parts: ["site"] },
+  { id: "table", name: "Table 4", icon: "cup", parts: ["order", "tables"], say: "Table four. Order something yourself, or look at all your tables." },
+  { id: "kitchen", name: "Kitchen", icon: "chef", parts: ["kitchen"] },
+  { id: "till", name: "Till", icon: "receipt", parts: ["pay", "counter", "khata", "close"], say: "The till. Everything about bills and money happens here." },
+  { id: "menu", name: "Menu", icon: "menu", parts: ["menu", "passport"], say: "Your menu board. New prices, or a reason to try something new?" },
+  { id: "regulars", name: "Regulars", icon: "star", parts: ["back", "offers", "gifts", "rewards"], say: "Your regulars. This is how they keep coming back." },
+  { id: "desk", name: "Your desk", icon: "home", parts: ["day", "money", "sales", "guests", "settings"], say: "Your desk. Sit down, and see how it's really going." },
+  { id: "safe", name: "Savings", icon: "coins", parts: [], say: "Let's do your own numbers. Slide these until they look like a normal day." },
+  { id: "roof", name: "Roof", icon: "events", parts: ["events", "members"], say: "Up on the roof it's birthdays and open mic nights." },
+  { id: "scooter", name: "Delivery", icon: "scooter", parts: ["delivery"] },
+  { id: "door", name: "Bookings", icon: "table", parts: ["bookings"] },
+];
+/** What she says when someone taps the people in it. */
+export const toys: Record<"cat" | "guest" | "anna" | "owner" | "cook" | "singer" | "rider", string> = {
+  cat: "That's Biscuit. He doesn't work here, he just thinks he does.", guest: "A regular. Your app remembers the usual, so you don't have to.", anna: "Yes, that's me. I asked to be taller.", owner: "That's you, checking how tonight is going. Rather well, I'd say.",
+  cook: "Don't distract the kitchen. They're on a roll.", singer: "Open mic night. She knows three songs, and they're all good.", rider: "Careful, that's somebody's dinner.",
+};
+/** The visitor's own numbers. Only sums with what they put in, and it says so. */
+export const sums = {
+  lots: "That stack is what the apps take in a month. The little one is us.", few: "Not much goes to the apps. Good for you!",
+  title: "to the apps every month", keep: "If half ordered from you instead", us: "CafeOS starts at", note: "Your numbers, our maths. It's an estimate, and your own rider still costs something.", coin: "One coin is ₹1,000",
+  start: { coffee: 270, chai: 90, food: 350 },
+};
+export const list = { first: "It's all yours. Tap any place and I'll show you how it works. What you asked for is glowing.", again: "What shall we look at next?", many: "You've seen the best bits. Look around some more, or get it for your cafe." };
 /** Ready answers. The rest go to a person on WhatsApp. */
 export const asks: { q: string; a: string }[] = [
   { q: "What does it cost?", a: `From ${plans[0].price} rupees a month. Pay for the year, and ${FREE_MONTHS === 2 ? "two" : FREE_MONTHS} months are free.` },
@@ -127,4 +163,4 @@ export const kinds: Record<Kind, { label: string; stand: string[]; usual: [strin
 };
 /** What the stage says when something would leave the demo. Shown, not spoken. */
 export const outside = { wa: { title: "WhatsApp opens with this", text: "In your cafe it goes from your own number. Nothing is sent from here." }, upi: { title: "Their UPI app opens", text: "The amount is already filled in. This is a demo, so no money moves." }, tel: { title: "This calls them", text: "The demo doesn't make calls." }, map: { title: "Maps opens with the way", text: "In your cafe, this shows the road." }, file: { title: "This saves a file", text: "In your cafe it downloads to your phone or computer." }, print: { title: "This goes to your printer", text: "Any bill printer works. So does an ordinary one." }, other: { title: "This opens another page", text: "The demo stays here." } };
-export const tourLines = (): string[] => [...parts.flatMap((p) => p.steps.map((x) => x.say)), intro.cafe, intro.kind, intro.opening, intro.today.say, ...intro.today.picks.map((p) => p.say), intro.linked, intro.slow, intro.old, ...Object.values(list), ...asks.map((x) => x.a), ...Object.values(outro)];
+export const tourLines = (): string[] => [...parts.flatMap((p) => p.steps.map((x) => x.say)), intro.cafe, intro.colour, intro.kind, intro.opening, ...night.map((x) => x.say), ...places.flatMap((x) => (x.say ? [x.say] : [])), ...Object.values(toys), sums.lots, sums.few, intro.today.say, ...intro.today.picks.map((p) => p.say), intro.linked, intro.slow, intro.old, ...Object.values(list), ...asks.map((x) => x.a), ...Object.values(outro)];
