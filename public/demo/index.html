@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="app.css">
 <style>
 #cafe { display: contents }
+/* The screens are shown smaller than they are, and browsers draw a blurred background wrongly then. */
+::backdrop { backdrop-filter: none !important; -webkit-backdrop-filter: none !important }
 html { scrollbar-width: none } html::-webkit-scrollbar { display: none }
 .demo-ring { position: fixed; z-index: 2147483000; pointer-events: none; box-shadow: 0 0 0 3px #ff5a1f, 0 0 0 9px #ff5a1f40; transition: opacity .15s }
 .demo-finger { position: fixed; z-index: 2147483001; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; pointer-events: none; background: #11161280; border: 3px solid #fff; box-shadow: 0 4px 14px #0005 }
