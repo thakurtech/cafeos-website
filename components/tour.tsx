@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { callTimes, greetings, guide, plans, unnamed, type Mood } from "@/content/site";
-import { asks, chapters, devices, first, intro, kinds, main, outro, parts, story, sums, type Act, type Device, type Kind, type Part, type Step, type Want } from "@/content/tour";
+import { asks, chapters, devices, first, intro, kinds, main, outro, own, parts, story, sums, type Act, type Device, type Kind, type Part, type Step, type Want } from "@/content/tour";
 import { cleanName, cleanPhone, deal, rupees, whatsapp, type Pay } from "@/lib/logic";
 import { forget, fx, hush, ready as fetchVoice, sound, speak } from "@/lib/sound";
-import { frameOf, looks, openCafe, paints, readLink, slugOf, type Cafe, type Heard, type Screen, type World } from "@/lib/tour";
+import { kindFrom, usable, type Found, type Mark, type Own, type Reader } from "@/lib/own-menu";
+import { FILES, frameOf, looks, openCafe, paints, readLink, slugOf, type Cafe, type Heard, type Screen, type World } from "@/lib/tour";
 import { delay, Figure, spell } from "./figure";
-import { Asks, Board, Buzz, Choices, kindOf, Leaving, numbers, PlanSlip, Stage, Sums, type Choice, type Note, type Out, type Spot } from "./tour-stage";
+import { Asks, Board, Buzz, Choices, kindOf, Leaving, mark, MenuShot, numbers, PlanSlip, SAMPLE, Snap, Stage, Sums, type Choice, type Note, type Out, type Shot, type Spot } from "./tour-stage";
 
 type Btn = { label: string; run?: () => void; href?: string; hot?: boolean; /** Always in the right corner. */ end?: boolean };
 type Line = { line: string; say: string; mood: Mood; does: Btn[]; beat?: number; done?: boolean };
@@ -30,6 +31,7 @@ export function Tour() {
   const [pay, setPay] = useState<Pay>("yearly"), [seen, setSeen] = useState<string[]>([]), [want, setWant] = useState<Want | "">(""), [quiet, setQuiet] = useState(false), [step, setStep] = useState<{ part: Part; i: number } | null>(null), [wrong, setWrong] = useState(""), [asked, setAsked] = useState(-1), [choices, setChoices] = useState<Choice[] | null>(null), [paper, setPaper] = useState<HTMLCanvasElement | null>(null);
   const who = useRef({ name: "", today: "", city: "", tables: "", kind: "", phone: "", trap: "", by: "wa" as "wa" | "call" }), now = useRef({ cafe, want: "" as Want | "", seen: [] as string[], quiet: false, line: null as Line | null, step: null as { part: Part; i: number } | null, phase: "hello" as Phase, choices: null as Choice[] | null }), screens = useRef<{ guest?: Screen; staff?: Screen }>({}), run = useRef(0), eye = useRef(0), turn = useRef(0), late = useRef<number[]>([]), bell = useRef(0), left = useRef(false), dressed = useRef<Promise<unknown>>(Promise.resolve()), words = useRef<HTMLParagraphElement>(null), box = useRef<HTMLDivElement>(null), row = useRef<HTMLDivElement>(null), broken = useRef(false), order = useRef({ id: "", number: 0, token: "" }), w = useRef<World | null>(null), before = useRef<Line | null>(null);
   const [here] = useState(() => { const a = later(), b = later(); return { guest: a.then, staff: b.then, up: { guest: a.now, staff: b.now } }; }); // when each screen has said it is there
+  const [shot, setShot] = useState<Shot | null>(null), file = useRef<HTMLInputElement>(null), marks = useRef<SVGSVGElement>(null), lines = useRef<Mark[]>([]), count = useRef<HTMLElement>(null), reader = useRef<Reader | null>(null), reading = useRef(false), theirMenu = useRef(false); // their own menu, from a photo
   const loud = useSyncExternalStore(sound.watch, () => sound.on, () => false);
   useEffect(() => { now.current = { cafe, want, seen, quiet, line, step, phase, choices }; }, [cafe, want, seen, quiet, line, step, phase, choices]); // buttons she made a while ago must still see what is true now
 
@@ -44,7 +46,7 @@ export function Tour() {
 
   /* The screens */
   const fill = (t: string) => t.replace(/\{slug\}/g, slugOf(now.current.cafe.name)).replace(/\{token\}/g, order.current.token).replace(/\{order\}/g, String(order.current.number));
-  const halt = () => { run.current++; clearInterval(eye.current); screens.current.guest?.unpoint(); screens.current.staff?.unpoint(); setOut(null); setForm(""); setAsking(false); setChoices(null); setPaper(null); };
+  const halt = (keep = false) => { if (reading.current) { reading.current = false; reader.current?.stopReading(); } if (!keep) { setShot(null); lines.current = []; } run.current++; clearInterval(eye.current); screens.current.guest?.unpoint(); screens.current.staff?.unpoint(); setOut(null); setForm(""); setAsking(false); setChoices(null); setPaper(null); };
   const met = async (s: Step, scr: Screen) => { const d = s.done!; if (d.leave) return left.current; if (d.at) return scr.path().includes(d.at); if (d.has) return scr.has(fill(d.has)); return (await w.current!.sql(`select 1 from orders where id = $1 and (${d.sql})`, [order.current.id])).length > 0; };
   const opened = async () => { let slow = true; const t = setTimeout(() => { if (slow) talk(intro.slow, [], "think"); }, 7000); await Promise.all([w.current!.ready, here.guest, dressed.current]); slow = false; clearTimeout(t); setSecond(true); if (innerWidth > 760) void here.staff.then(() => { if (screens.current.staff?.path() === "/") void screens.current.staff.go("/app/kitchen"); }); };
   /** Makes true what a scene or a step needs, and opens its page. */
@@ -58,9 +60,9 @@ export function Tour() {
       else { await scr[what](fill(arg)); await pause(120); } } };
 
   /** One order, from the table to the money. One scene for each word in the menu. */
-  const tell = async (): Promise<void> => {
-    halt(); if (broken.current) return finish(); const me = run.current, go = () => me === run.current, skip: Btn[] = [{ label: "Skip this", run: chat }], up = later(); setStep(null); setPhase("hello"); setScene(-1); talk(intro.opening, skip, "cheer", up.now); await opened(); await here.staff; if (go()) await ready(story[0], go); await up.then;
-    for (const [i, s] of story.entries()) { if (!go()) return; if (i) await ready(s, go); if (!go()) return; if (i) setScene(i); else smooth(() => { setPhase("story"); setScene(0); }); const said = later(); talk(s.say, skip, "talk", said.now); if (story[i + 1]) fetchVoice(story[i + 1].say); await Promise.all([act(s.act, s.on, go), said.then]); } if (go()) chat();
+  const tell = async (line = intro.opening): Promise<void> => {
+    halt(line !== intro.opening); if (broken.current) return finish(); const me = run.current, go = () => me === run.current, skip: Btn[] = [{ label: "Skip this", run: chat }], up = later(); setStep(null); setPhase("hello"); setScene(-1); talk(line, skip, "cheer", up.now); await opened(); await here.staff; if (go()) await ready(story[0], go); await up.then;
+    for (const [i, s] of story.entries()) { if (!go()) return; if (i) await ready(s, go); if (!go()) return; if (i) setScene(i); else smooth(() => { setShot(null); setPhase("story"); setScene(0); }); const said = later(); talk(s.say, skip, "talk", said.now); if (story[i + 1]) fetchVoice(story[i + 1].say); await Promise.all([act(s.act, s.on, go), said.then]); } if (go()) chat();
   };
   const chat = () => {
     halt(); if (broken.current) return finish(); if (screens.current.staff?.has("dialog[open]")) void screens.current.staff.go("/app/today"); talk(intro.today.say); const picks: Choice[] = intro.today.picks.map((p) => ({ label: p.label, run: () => { who.current.today = p.label; talk(p.say); setChoices(intro.wants.map((x) => ({ label: x.label, run: () => { now.current.want = x.id; setWant(x.id); void play(first[x.id][0]); } }))); } })); smooth(() => { setPhase("story"); setScene(story.length); setChoices(picks); });
@@ -71,6 +73,7 @@ export function Tour() {
     if (broken.current) return finish(); const q = now.current.choices, asks = !!q || now.current.phase === "hello"; halt(); if (q) setChoices(q); const me = run.current, go = () => me === run.current, part = partOf(id), s = part.steps[i]; await opened(); if (!go()) return; const show = () => { setChoices(null); setPhase("tour"); setStep({ part, i }); }; if (asks) smooth(show); else show(); setSeen((x) => (x.includes(id) ? x : [...x, id])); left.current = false;
     if (!s.sheet) await ready(s, go); if (!go()) return; const scr = screens.current[frameOf(s.on)]!, last = i === part.steps.length - 1, next = () => void play(id, i + 1); if (s.see) void pause(450).then(() => { if (go()) scr.scroll(fill(s.see!)); });
     const on1 = last ? onward(part) : [{ label: "Next", run: next, hot: true }, cost];
+    if (s.sheet === "menu") return talk(s.say, [{ label: "Show me", run: () => void fetch(SAMPLE.url).then((r) => r.blob()).then((b) => { if (go()) void photo([b], true); }, () => go() && sorry(own.never, false)), hot: true }, { ...onward(part)[0], label: "Skip", hot: false }, cost]);
     talk(s.say, s.done ? [{ label: "Show me", run: () => void act(s.show ?? [], s.on, go), hot: true }, { label: "Skip", run: last ? () => put(on1) : next }, cost] : on1, s.point ? "point" : "talk"); const after = part.steps[i + 1]?.say; if (after) fetchVoice(after);
     if (!s.done) return; const things = now.current.quiet ? [] : [s.point ?? []].flat().map(fill), from = performance.now(); let busy = false, at = "";
     eye.current = window.setInterval(async () => {
@@ -91,6 +94,8 @@ export function Tour() {
   const answer = (i: number) => { setAsked(i); fx("tap"); talk(asks[i].a, [{ label: "Ask something else", href: whatsapp("Hi CafeOS, I have a question. ") }, { label: "Done", run: shut, hot: true }], "talk"); };
   const shut = () => { forget(); const was = before.current; turn.current++; late.current.forEach(clearTimeout); setAsking(false); if (was) setLine({ ...was, mood: "idle", done: true }); };
   const dress = (c: Partial<Cafe>) => { const C = { ...now.current.cafe, ...c }, W = w.current!, other = "kind" in c; now.current.cafe = C; setCafe(C); dressed.current = dressed.current.then(async () => { if (other) await W.menu(C.kind); await Promise.all([W.dress(C), W.owner(who.current.name)]); }); return dressed.current; };
+  /** Their own dishes, on everything. */
+  const serve = (list: Own[]) => { const kind = kindFrom(list), other = kind !== now.current.cafe.kind, C = { ...now.current.cafe, kind }, W = w.current!; now.current.cafe = C; setCafe(C); dressed.current = dressed.current.then(async () => { try { if (other) await W.menu(kind); await W.own(list); } catch (e) { console.error(e); } await Promise.all([W.dress(C), W.owner(who.current.name)]); for (const x of [screens.current.guest, screens.current.staff]) if (x && x.path() !== "/") await x.go(x.path()); }); return dressed.current; }; // what is open shows the old dishes
   const wear = async (look: string) => { fx("note", Object.keys(looks).indexOf(look) + 1); await dress({ look }); await screens.current.guest?.again(); };
 
   /* The questions she asks */
@@ -100,8 +105,32 @@ export function Tour() {
     e.preventDefault(); const n = String(new FormData(e.currentTarget).get("cafe") ?? "").replace(/\s+/g, " ").trim().slice(0, 32) || "Your Cafe"; (document.activeElement as HTMLElement | null)?.blur(); fx("bell"); now.current.cafe = { ...now.current.cafe, name: n }; setCafe(now.current.cafe);
     const q = new URLSearchParams(location.search), to = q.get("plan"); if (q.get("pay") === "monthly") setPay("monthly"); if (to === "starter" || to === "growth") { void dress({}); return finish(to); } smooth(() => setForm("colour")); talk(intro.colour, [], "cheer");
   };
-  const painted = () => { fx("tap"); smooth(() => setForm("kind")); talk(intro.kind); };
+  const painted = () => { fx("tap"); smooth(() => { setShot(null); setForm("kind"); }); talk(intro.kind); };
   const chosen = (k: Kind) => { fx("sparkle"); who.current.kind = kinds[k].label; void dress({ kind: k }); void tell(); };
+
+  /* Their own menu, from a photo. It is the app's own reader, and the photo never leaves this browser. */
+  const fetchReader = async () => (reader.current ??= (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ `${location.origin}${FILES}read/reader.js`)) as Reader);
+  const snap = () => { fx("tap"); void fetchReader().then((r) => r.warmReader()).catch(() => {}); file.current?.click(); }; // the reader is fetched while they take the photo
+  const sorry = (say: string, asked: boolean) => { halt(); if (asked) { smooth(() => { setShot(null); setForm("kind"); }); return talk(say, [], "think"); } const p = partOf("mine"); setStep({ part: p, i: 0 }); talk(say, [...(say === own.never ? [] : [{ label: own.again, run: snap, hot: true }]), { ...onward(p)[0], label: "Skip" }, cost], "think"); };
+  const photo = async (files: Blob[], ours = false) => {
+    if (broken.current || !files.length) return; const from = performance.now(), asked = now.current.phase === "hello"; halt(true); lines.current = []; reading.current = true; const me = run.current, go = () => me === run.current, said = later();
+    try {
+      const url = ours ? SAMPLE.url : URL.createObjectURL(files[0]), first = new Image(); first.src = url; await first.decode().catch(() => { throw new Error("photo"); }); if (!go()) return; fx("flip");
+      const show = () => { setForm(""); setChoices(null); setShot({ url, w: first.naturalWidth, h: first.naturalHeight, all: 0, ours }); }; if (asked) smooth(show); else { setPhase("tour"); setStep({ part: partOf("mine"), i: 0 }); show(); }
+      talk(own.reading, [{ label: own.stop, run: () => { halt(); if (asked) painted(); else void play("mine"); } }], "think", said.now); fetchVoice(asked ? own.done : partOf("mine").steps[1].say);
+      const R = await fetchReader(), found: Found[] = [];
+      for (const f of files.slice(0, 6)) {
+        if (!go()) return; lines.current = []; const p = await R.readPage(f, {
+          start: (q) => { if (go()) setShot({ url: ours ? SAMPLE.url : q.url, w: q.width, h: q.height, all: q.all, ours }); },
+          line: (l, n) => { if (!go()) return; if (l.text.trim()) { lines.current.push(l); mark(marks.current, l); } if (count.current) count.current.textContent = String(n); },
+        }); if (!go()) return; found.push(...R.menuFrom(p.lines, p.width, p.height).dishes);
+      }
+      reading.current = false; R.stopReading(); const list = usable(found, R.isMeat), parts = new Set(list.map((d) => d.section)).size, secs = Math.round((performance.now() - from) / 1000); if (list.length < 4) return sorry(own.blurry, asked);
+      fx("sparkle"); setShot((x) => x && { ...x, found: `${list.length} dishes in ${parts === 1 ? "one section" : `${parts} sections`}${secs < 100 ? `, read in ${secs} seconds` : ""}` }); setSeen((x) => (x.includes("mine") ? x : [...x, "mine"]));
+      if (!ours || !theirMenu.current) { if (!ours) { theirMenu.current = true; who.current.kind = `Own menu from a photo, ${list.length} dishes`; } await serve(list); } await said.then; if (!go()) return; await pause(700); if (!go()) return; // our sample never takes the place of their own
+      if (asked) void tell(own.done); else void play("mine", 1);
+    } catch (e) { if (!go()) return; const mess = (e as Error).message; if (mess !== "photo") console.error(e); sorry(mess === "photo" ? own.blurry : own.never, asked); }
+  };
 
   /* The end: the price, then WhatsApp or a call */
   const finish = (to?: "starter" | "growth") => { const was = now.current.choices; halt(); setSent(false); if (was || now.current.phase === "hello") smooth(() => { setStep(null); setPhase("price"); }); else { setStep(null); setPhase("price"); } const p = to ?? (now.current.want === "guests" ? "growth" : "starter"); setPlan(p); fx("print"); talk(to ? outro.direct : outro[p], enough(), "cheer", () => { if (!to) talk(outro.ask, enough(), "talk"); }); };
@@ -135,7 +164,7 @@ export function Tour() {
     },
     start: () => {
       const l = readLink(location.hash); who.current.name = l?.name || memo("guide-name");
-      if (l) { who.current.kind = kinds[l.kind].label; now.current.quiet = l.quiet; setQuiet(l.quiet); void dress({ name: l.cafe, color: l.color, look: l.look, kind: l.kind }); if (l.quiet) return void play("order"); return talk(intro.linked, [{ label: "Show me", run: () => void tell(), hot: true }], "wave"); }
+      if (l) { who.current.kind = kinds[l.kind].label; now.current.quiet = l.quiet; setQuiet(l.quiet); void dress({ name: l.cafe, color: l.color, look: l.look, kind: l.kind }); if (l.quiet) return void play("order"); return talk(intro.linked, [{ label: "Show me", run: () => void tell(), hot: true }, { label: "Use my own menu", run: snap }], "wave"); }
       if (who.current.name || memo("guide-asked")) return askCafe(); setForm("name"); talk(`${greeting()} ${guide.hello}`, [], "wave");
     },
   }; });
@@ -153,12 +182,13 @@ export function Tour() {
   }, [line?.say, line?.beat, line?.done]);
   useEffect(() => { const r = row.current, b = r?.querySelector<HTMLElement>("[aria-current]"); if (r && b) r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: "smooth" }); }, [step?.part.id]);
 
-  const p = paints[cafe.color], s = step?.part.steps[step.i], talking = !!line && !line.done && line.mood !== "think" && line.beat !== undefined, at = phase === "story" ? Math.min(scene, chapters.length - 1) : step && phase === "tour" ? chapters.indexOf(chapterOf(step.part.id)) : -1, covered = phase === "price" || phase === "hello" || asking || !!choices || (phase === "tour" && !!s?.sheet), told = phase === "story" ? story[scene] : undefined, spot: Spot = phase === "price" || (phase === "tour" && s?.sheet) ? "table" : front === "kitchen" ? "kitchen" : front === "owner" ? "counter" : (told ? told.home : step?.part.home) ? "home" : "table", big = phase === "hello" || !!choices; // when she asks something she is large, when she shows something she makes room
+  const p = paints[cafe.color], s = step?.part.steps[step.i], talking = !!line && !line.done && line.mood !== "think" && line.beat !== undefined, at = phase === "story" ? Math.min(scene, chapters.length - 1) : step && phase === "tour" ? chapters.indexOf(chapterOf(step.part.id)) : -1, covered = phase === "price" || phase === "hello" || asking || !!choices || !!shot || (phase === "tour" && !!s?.sheet), told = phase === "story" ? story[scene] : undefined, spot: Spot = phase === "price" || shot || (phase === "tour" && s?.sheet) ? "table" : front === "kitchen" ? "kitchen" : front === "owner" ? "counter" : (told ? told.home : step?.part.home) ? "home" : "table", big = (phase === "hello" && !shot) || !!choices; // when she asks something she is large, when she shows something she makes room
   const hear = () => { const v = !sound.on; sound.set(v); if (v && line) talk(line.line, line.does, line.mood === "idle" ? "talk" : line.mood); else if (!v) setLine((n) => n && { ...n, mood: "idle", done: true }); };
   const said = <p role="status" ref={words} key={`${line?.say}${line?.beat ?? "-"}`} className={line?.done ? "done" : undefined}>{line && spell(line)}</p>;
   const does = line && line.does.length > 0 && !form && <div className="tr-do" key={line.does.map((d) => d.label).join()}>{line.does.map((d) => d.href ? <a key={d.label} className={d.hot ? "hot" : undefined} href={d.href} target="_blank" rel="noopener">{d.label}</a> : <button type="button" key={d.label} className={d.hot ? "hot" : d.end ? "end" : undefined} onClick={() => { fx("tap"); d.run?.(); }}>{d.label}</button>)}</div>;
   return (
     <div className={`tr${quiet ? " quiet" : ""}`} data-at={phase} data-asks={big || undefined} ref={box} style={{ "--main": p.main, "--deep": p.deep, "--page": p.page, "--mid": p.mid } as CSSProperties}>
+      <input ref={file} className="tr-file" type="file" accept="image/*" multiple tabIndex={-1} aria-hidden="true" onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ""; void photo(f); }} />
       <header className="tr-top">
         <a className="tr-x" href="/" aria-label="Back to the website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></a>
         {phase === "tour" && step && !choices ? <div className="tr-tabs" key={chapterOf(step.part.id).id} onScroll={(e) => e.currentTarget.toggleAttribute("data-moved", e.currentTarget.scrollLeft > 4)} ref={row} role="group" aria-label={chapterOf(step.part.id).name}>{chapterOf(step.part.id).parts.map((id) => <button type="button" key={id} aria-current={!asking && id === step.part.id ? "true" : undefined} className={seen.includes(id) ? "seen" : undefined} onClick={() => { fx("tap"); void play(id); }}>{partOf(id).tab}</button>)}</div> : phase === "price" && !sent && !big ? <div className="tr-tabs" key="plans" role="group" aria-label="Plan">{plans.filter((x) => x.id === "starter" || x.id === "growth").map((x) => <button type="button" key={x.id} aria-current={x.id === plan ? "true" : undefined} onClick={() => { fx("print"); setPlan(x.id as "starter" | "growth"); }}>{x.name}</button>)}</div> : <p className="tr-where">{phase === "story" && !big ? (told && (told.on === front || paper) ? told.where : devices[front]) : "CafeOS"}</p>}
@@ -168,7 +198,8 @@ export function Tour() {
       <div className="tr-stage">
         {world && <Stage world={world} front={front} spot={spot} paper={paper} lead={phase === "story" ? 1250 : 700} where={told?.on === front ? told.where : devices[front]} second={second} hidden={covered} cafe={cafe} foot={phase === "tour" && s?.pick === "design" && !asking ? <div className="tr-looks" role="group" aria-label="Your design">{Object.entries(looks).map(([k, n]) => <button type="button" key={k} aria-pressed={cafe.look === k} onClick={() => void wear(k)}>{n}</button>)}</div> : undefined}>{note && !covered && <Buzz note={note} cafe={cafe.name} open={() => { const n = note; setNote(null); const g = n.to === "guest"; void screens.current[g ? "guest" : "staff"]?.go(n.url); setFront(g ? "guest" : "owner"); }} />}</Stage>}
         {phase === "price" && !asking && <PlanSlip plan={plan} pay={pay} cafe={cafe} gone={numbers()?.gone ?? 0} set={(y) => { fx("print"); setPay(y); }} sent={sent} />}
-        {phase === "tour" && s?.sheet && !asking && <Sums kind={cafe.kind} done={(n) => { const say = n >= 4000 ? sums.lots : sums.few; if (now.current.line?.line !== say && !now.current.quiet) talk(say, onward(step!.part), n >= 4000 ? "think" : "cheer"); }} />}
+        {(shot || (phase === "tour" && s?.sheet === "menu")) && !asking && !choices && <MenuShot shot={shot} marks={marks} lines={lines} count={count} take={snap} />}
+        {phase === "tour" && s?.sheet === "sums" && !asking && <Sums kind={cafe.kind} done={(n) => { const say = n >= 4000 ? sums.lots : sums.few; if (now.current.line?.line !== say && !now.current.quiet) talk(say, onward(step!.part), n >= 4000 ? "think" : "cheer"); }} />}
         {asking && <Asks at={asked} ask={answer} hush={() => { now.current.quiet = true; setQuiet(true); if (sound.on) sound.set(false); shut(); }} />}
         {out && <Leaving out={out} close={() => setOut(null)} />}
       </div>
@@ -180,7 +211,7 @@ export function Tour() {
             {form === "name" && <form className="tr-ask" onSubmit={named}><input name="called" aria-label="Your first name" placeholder="Your name" autoComplete="given-name" maxLength={24} enterKeyHint="go" /><button className="hot">Say hi</button></form>}
             {form === "cafe" && <form className="tr-ask" onSubmit={housed}><input name="cafe" aria-label="Your cafe's name" placeholder="Your cafe's name" autoComplete="organization" maxLength={32} enterKeyHint="go" defaultValue={cafe.name} onChange={(e) => { setCafe({ ...cafe, name: e.target.value }); fx("note", e.target.value.length); }} /><button className="hot">That&rsquo;s it</button></form>}
             {form === "colour" && <><div className="tr-dots" role="group" aria-label="Your colour">{Object.entries(paints).map(([k, c], i) => <button type="button" key={k} aria-label={c.name} aria-pressed={cafe.color === k} style={{ "--c": c.main } as CSSProperties} onClick={() => { fx("note", i + 1); now.current.cafe = { ...now.current.cafe, color: k }; setCafe(now.current.cafe); }} />)}</div><div className="tr-do"><button type="button" className="hot" onClick={painted}>This one</button></div></>}
-            {form === "kind" && <ul className="tr-kinds">{(Object.keys(kinds) as Kind[]).map((k) => <li key={k}><button type="button" onClick={() => chosen(k)}><img src={`/demo/cut/${kinds[k].stand[0]}.webp`} alt="" width={160} height={160} /><b>{kinds[k].label}</b></button></li>)}</ul>}
+            {form === "kind" && <Snap take={snap} />}{form === "kind" && <ul className="tr-kinds">{(Object.keys(kinds) as Kind[]).map((k) => <li key={k}><button type="button" onClick={() => chosen(k)}><img src={`/demo/cut/${kinds[k].stand[0]}.webp`} alt="" width={160} height={160} /><b>{kinds[k].label}</b></button></li>)}</ul>}
             {choices && <Choices of={choices} />}
             {does}
           </div>

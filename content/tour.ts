@@ -13,7 +13,7 @@ export type Step = {
   /** What she points at. With several, the last one that is on the screen, so she follows along when it takes more than one tap. */ point?: string | string[]; /** What she scrolls to. */ see?: string;
   /** Goes on by itself once this is true: something is on the screen, a page is open, the database says so, or a link was opened. */ done?: { has?: string; at?: string; sql?: string; leave?: true };
   /** Typed for them when it is empty, so nobody has to fill in a made-up guest. */ fill?: [string, string][]; /** Stays after it is done, so they can play with it. */ stay?: true; show?: Act[]; pick?: "design";
-  /** A page of our own instead of a screen of the app. */ sheet?: "sums";
+  /** A page of our own instead of a screen of the app. */ sheet?: "sums" | "menu";
 };
 export type Part = { id: string; name: string; /** Its short name in the row at the top. */ tab: string; plan: "starter" | "growth"; /** The part that naturally follows. */ then?: string; /** The guest is at home here, not at a table. */ home?: true; steps: Step[] };
 
@@ -28,6 +28,10 @@ export const parts: Part[] = [
     { say: "Now you're a guest at table four. You scanned the code. Tap the plus on something nice.", on: "guest", go: "/q/Table004", point: [".put", "dialog[open] .btn::add,"], done: { has: ".bar.tray" }, show: [["tap", ".put"], ["maybe", "dialog[open] .btn::add,"]] },
     { say: "Good taste. Now open your order.", on: "guest", point: ".bar.tray", done: { has: "dialog[open] .slide.ask" }, show: [["tap", ".bar.tray"]] },
     { say: "Slide it across. No app to install, no waiter to find.", on: "guest", point: ".slide.ask", done: { at: "/o/" }, show: [["slide", ".slide.ask button"]] },
+  ] },
+  { id: "mine", name: "Your menu, from a photo", tab: "Menu photo", plan: "starter", then: "order", steps: [
+    { say: "Nobody has to type your menu. I read it from a photo. Try yours, or watch me do this one.", on: "guest", sheet: "menu" },
+    { say: "There it is, on your guest's phone. In the app you check it once, and it's live.", on: "guest", go: "/q/Table004" },
   ] },
   { id: "kitchen", name: "Your kitchen", tab: "Kitchen screen", plan: "starter", then: "pay", steps: [
     { say: "And there it is, in your kitchen. Nobody ran, nobody shouted. Tap Start.", on: "kitchen", first: "cook", go: "/app/kitchen", point: ".ticket-card::{order} >> .btn", done: { sql: "status in ('making','ready','done')" }, show: [["tap", ".ticket-card::{order} >> .btn"]] },
@@ -81,7 +85,7 @@ export const parts: Part[] = [
 ];
 /** The menu at the bottom: the way of one order through the cafe. Every part is in exactly one of them. */
 export const chapters: { id: string; name: string; parts: string[] }[] = [
-  { id: "orders", name: "Orders", parts: ["order", "site", "delivery", "bookings", "menu", "tables"] },
+  { id: "orders", name: "Orders", parts: ["order", "mine", "site", "delivery", "bookings", "menu", "tables"] },
   { id: "kitchen", name: "Kitchen", parts: ["kitchen"] },
   { id: "payments", name: "Payments", parts: ["pay", "counter", "khata", "close"] },
   { id: "guests", name: "Guests", parts: ["back", "offers", "gifts", "rewards", "members", "passport", "events", "guests"] },
@@ -98,20 +102,28 @@ export const story: { on: Device; where: string; home?: true; say: string; first
 /** Where they start, by what matters most to them. */
 export const first: Record<Want, string[]> = { guests: ["back", "offers", "gifts"], speed: ["order", "kitchen", "counter"], fees: ["savings", "delivery", "pay"] };
 /** What comes next when nothing else follows by itself. */
-export const main = ["site", "order", "kitchen", "pay", "back", "offers", "gifts", "delivery", "day", "money", "counter", "savings"];
+export const main = ["mine", "site", "order", "kitchen", "pay", "back", "offers", "gifts", "delivery", "day", "money", "counter", "savings"];
 /** Whose screen it is, in words. */
 export const devices: Record<Device, string> = { guest: "Your guest's phone", kitchen: "Your kitchen", owner: "Your phone" };
 
 export const intro = {
   cafe: "And your cafe? Watch the sign while you type its name.",
   colour: "Look at that! Now pick your colour.",
-  kind: "What kind of place is it?",
+  kind: "And what do you serve? Show me a photo of your menu, or pick one of these.",
   opening: "Let me open it for you. The orders are made up, the rest is real.",
   today: { say: "That was one order, start to finish. What do you bill with today?", picks: [{ label: "A POS", say: "Then this will feel familiar. What matters most to you?" }, { label: "Pen and paper", say: "Then this will save you some evenings. What matters most to you?" }, { label: "Not open yet", say: "Then you can start with it from day one. What matters most to you?" }] },
   wants: [{ id: "guests", label: "Guests who come back" }, { id: "speed", label: "Faster orders" }, { id: "fees", label: "Less commission" }] as { id: Want; label: string }[],
   linked: "I've set up your cafe on CafeOS{n}. Want to see it?",
   slow: "Nearly there. I'm laying the tables.",
   old: "This phone is too old to run the whole cafe, sorry. Tell us about yours, and a person will show you.",
+};
+/** Their own menu, from a photo. It is the app's own reader, and it works in the visitor's browser. */
+export const own = {
+  button: "Use a photo of my menu", wait: "Looking for the words", line: "Line", of: "of", stop: "Stop", again: "Try another photo",
+  reading: "Let me read it. The photo stays here on your screen, it isn't sent anywhere.",
+  done: "That's your menu, typed in. The orders are made up, the rest is real.",
+  blurry: "I couldn't read that one. Try again from straight above, with more light.",
+  never: "I can't read photos on this phone, sorry. Let's go on without it.",
 };
 /** The visitor's own numbers. Only sums with what they put in, and it says so. */
 export const sums = {
@@ -152,4 +164,4 @@ export const kinds: Record<Kind, { label: string; stand: string[]; usual: [strin
 };
 /** What the stage says when something would leave the demo. Shown, not spoken. */
 export const outside = { wa: { title: "WhatsApp opens with this", text: "In your cafe it goes from your own number. Nothing is sent from here." }, upi: { title: "Their UPI app opens", text: "The amount is already filled in. This is a demo, so no money moves." }, tel: { title: "This calls them", text: "The demo doesn't make calls." }, map: { title: "Maps opens with the way", text: "In your cafe, this shows the road." }, file: { title: "This saves a file", text: "In your cafe it downloads to your phone or computer." }, print: { title: "This goes to your printer", text: "Any bill printer works. So does an ordinary one." }, other: { title: "This opens another page", text: "The demo stays here." } };
-export const tourLines = (): string[] => [...parts.flatMap((p) => p.steps.map((x) => x.say)), ...story.map((x) => x.say), intro.cafe, intro.colour, intro.kind, intro.opening, sums.lots, sums.few, intro.today.say, ...intro.today.picks.map((p) => p.say), intro.linked, intro.slow, intro.old, ...asks.map((x) => x.a), ...Object.values(outro)];
+export const tourLines = (): string[] => [...parts.flatMap((p) => p.steps.map((x) => x.say)), ...story.map((x) => x.say), intro.cafe, intro.colour, intro.kind, intro.opening, own.reading, own.done, own.blurry, own.never, sums.lots, sums.few, intro.today.say, ...intro.today.picks.map((p) => p.say), intro.linked, intro.slow, intro.old, ...asks.map((x) => x.a), ...Object.values(outro)];

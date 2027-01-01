@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { FREE_MONTHS, plans } from "@/content/site";
-import { asks, devices, kinds, outside, sums, type Device, type Kind } from "@/content/tour";
+import { asks, devices, kinds, outside, own, sums, type Device, type Kind } from "@/content/tour";
 import { deal, kept, rupees, type Pay } from "@/lib/logic";
 import { fx } from "@/lib/sound";
+import type { Mark } from "@/lib/own-menu";
 import { paints, type Cafe, type World } from "@/lib/tour";
 
 /* The visitor's cafe in photos: a table, a kitchen, a counter, someone's home. The real app runs on the phone or the tablet that stands in them, and the camera moves in on it. Everything else we show is paper on the same table. */
@@ -100,6 +101,27 @@ export const Choices = ({ of }: { of: Choice[] }) => <ul className="tr-pick" key
 export function Asks({ at, ask, hush }: { at: number; ask: (i: number) => void; hush: () => void }) {
   const box = useRef<HTMLDivElement>(null); useEffect(() => { box.current?.focus({ preventScroll: true }); }, []);
   return <div className="tr-sheet tr-asks" role="region" aria-label="Ask Anna" tabIndex={-1} ref={box}><ul>{asks.map((x, i) => <li key={x.q}><button type="button" aria-expanded={at === i} onClick={() => ask(i)}>{x.q}</button>{at === i && <p>{x.a}</p>}</li>)}</ul><button type="button" className="tr-hush" onClick={hush}>Look around without Anna</button></div>;
+}
+
+/** A photo of a menu, while it is being read: each line is marked when it really has been. */
+export type Shot = { url: string; w: number; h: number; /** How many lines there are, once that is known. */ all: number; /** What was in it. */ found?: string; ours?: boolean };
+/** The menu to try it with, for someone who doesn't have theirs at hand. Made by us, no real cafe. */
+export const SAMPLE: Shot = { url: "/start/menu.webp", w: 1015, h: 1500, all: 0, ours: true };
+export function mark(svg: SVGSVGElement | null, m: Mark) {
+  if (!svg) return; const N = "http://www.w3.org/2000/svg", g = document.createElementNS(N, "g"), r = document.createElementNS(N, "rect"); g.setAttribute("transform", `translate(${m.x} ${m.y}) rotate(${(m.t * 180) / Math.PI})`);
+  for (const [k, v] of Object.entries({ x: -m.w / 2, y: -m.h / 2, width: m.w, height: m.h, rx: m.h * 0.14 })) r.setAttribute(k, String(v)); g.append(r); svg.append(g);
+}
+const Camera = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8.500a2 2 0 0 1 2-2h2.200l1.500-2.200h5.600l1.500 2.200h2.200a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" /><circle cx="12" cy="12.600" r="3.500" /></svg>;
+export const Snap = ({ take }: { take: () => void }) => <button type="button" className="tr-cam" onClick={take}><Camera />{own.button}</button>;
+/** The photo lies on the table, like everything we show on paper. */
+export function MenuShot({ shot, marks, lines, count, take }: { shot: Shot | null; marks: RefObject<SVGSVGElement | null>; /** What has been read of this photo so far. */ lines: RefObject<Mark[]>; count: RefObject<HTMLElement | null>; take: () => void }) {
+  const s = shot ?? SAMPLE; useLayoutEffect(() => { marks.current?.replaceChildren(); lines.current.forEach((l) => mark(marks.current, l)); }, [s.url, marks, lines]); // the photo is turned the right way up while the first lines are already being read
+  return (
+    <section className={`tr-shot${!shot ? "" : shot.found ? " read" : shot.all ? " on" : " wait"}`} aria-label="A photo of a menu">
+      <div><figure key={s.url} style={{ "--r": s.w / s.h } as CSSProperties}><img src={s.url} alt={s.ours ? "A printed menu with coffee, chai, shakes, snacks and mains" : "Your menu"} draggable={false} /><svg ref={marks} viewBox={`0 0 ${s.w} ${s.h}`} aria-hidden="true" /></figure></div>
+      {shot ? <p role="status">{shot.found ?? (shot.all ? <>{own.line} <b ref={count}>0</b> {own.of} {shot.all}</> : own.wait)}</p> : <Snap take={take} />}
+    </section>
+  );
 }
 
 export type Numbers = { bills: number; share: number; each: number; cut: number };
