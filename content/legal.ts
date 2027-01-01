@@ -1,7 +1,7 @@
 import { FREE_MONTHS, site } from "./site";
 
 /** Policy pages. Each key is its address, for example /privacy. Update `updated` whenever the meaning changes. */
-export const updated = "28 December 2026";
+export const updated = "1 January 2027";
 
 export type Policy = { title: string; description: string; short: string[]; sections: { h: string; p: string[] }[] };
 
@@ -23,6 +23,7 @@ export const policies: Record<string, Policy> = {
       { h: "WhatsApp messages to guests", p: ["Send offers only to guests who agreed to receive them, and stop when a guest asks you to.", "Offers and bills open in your own WhatsApp, and you press send. We note which guest an offer was opened for and when, so nobody gets too many. If you type a number only to send a bill, we don't keep it."] },
       { h: "Gift cards", p: ["When someone sends a gift card from a cafe, we store the names and message they type and what is left on the card. Anyone who has the link can see and spend it."] },
       { h: "Home delivery", p: ["If a guest asks for delivery, we store the address they type. If they share where they are, we store that place too, to work out how far it is. Both stay on the order until the guest or the cafe asks for them to be deleted. The address is also kept on the guest's own phone for next time.", "Whoever carries the order gets a private link with the address, the phone number and what to collect. It stops showing them once the order is delivered, or after twelve hours."] },
+      { h: "Office orders", p: ["When a company asks your cafe for a price, we store what it types: its name, who is asking, a phone number, the address and, if it wants one on the bill, a GST number. Your cafe sees it, and so can anyone who has the private link to that order.", "What was typed also stays on that person's own device for two weeks, so they don't have to type it again."] },
       { h: "Bringing a friend", p: ["If a member shares their link and a friend joins with it, we note who sent it, so both get their treat. The friend sees the member's first name."] },
       { h: "Trying the demo with Anna", p: ["The demo runs inside your own browser. Your name, your cafe's name and everything you tap in it stay in that browser tab and are forgotten when you close it. We receive something only if you ask for a call, or send us the WhatsApp message Anna writes for you.", "If you use a photo of your menu, it is read inside your browser too. The photo and the dishes aren't sent to us. If you ask for a call or message us, we only see how many dishes there were.", "The guests, orders and phone numbers in the demo are made up. Your browser fetches the demo's database program, and the one that reads a menu photo, from jsDelivr, a public library of free software. It sees an ordinary request, such as your IP address, and nothing you type."] },
       { h: "Phone notifications", p: ["If a guest asks to be told when an order is ready, their browser gives us an address for that phone. We use it once, for that order, and then delete it. Owners can turn on alerts for their own device and turn them off again. Notifications travel through the browser maker, such as Google or Apple."] },
@@ -45,7 +46,7 @@ export const policies: Record<string, Policy> = {
     ],
     sections: [
       { h: "Using CafeOS", p: ["These terms apply when you use this website or CafeOS for your cafe. By asking us to set it up, you confirm that you can make decisions for that business."] },
-      { h: "Setup and features", p: ["Some features are still being finished. Before you pay, we send you a written message saying which features are included and when each will be available. That message is part of our agreement."] },
+      { h: "Setup and features", p: ["Before you pay, we send you a written message saying which features are included and from when. That message is part of our agreement."] },
       { h: "Price and payment", p: [`Plans are paid yearly or monthly, for each outlet. The current prices are on the plans page. Taxes, if any, are shown before you pay.`, `A yearly plan costs the same as ${12 - FREE_MONTHS} monthly payments. It is paid once, its price stays the same for that year, and it doesn't renew by itself.`, "A monthly plan is paid by autopay, which you approve with your bank or UPI app. They tell you before each payment, and you can cancel autopay with them or ask us to.", "Payment, WhatsApp and SMS companies may charge their own fees. If we change a monthly price, we tell you at least 30 days before."] },
       { h: "What you are responsible for", p: ["Your menu, prices, taxes, food licences and the quality of what you serve.", "Honouring the gift cards, passes, points and offers you sell or give to guests.", "Getting guests' permission before sending them offers.", "Keeping your passwords safe and giving access only to your own staff."] },
       { h: "What isn't allowed", p: ["Using CafeOS for anything illegal, sending spam, trying to break into it, or reselling it without our written permission."] },

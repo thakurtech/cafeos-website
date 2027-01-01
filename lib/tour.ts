@@ -7,6 +7,8 @@ export type Cafe = { name: string; color: string; look: string; kind: Kind };
 export type Screen = {
   go(to: string): Promise<void>; back(): void; again(): Promise<void>; path(): string; wake(on: boolean): void; cookie(k: string, v: string): void; line(p: MessagePort): void; keep(k: string, v: unknown): void; recall(k: string): unknown;
   point(what: string): Promise<boolean>; unpoint(): void; has(what: string): boolean; tap(what: string): Promise<boolean>; maybe(what: string): Promise<boolean>; slide(what: string): Promise<boolean>; scroll(what: string): void; value(what: string): string | null; type(what: string, text: string): Promise<boolean>;
+  /** Stock, office orders and a second outlet, set up with the app's own code (demo/pro.ts in the app's repo). Only on the staff's screen. */
+  bare(): Promise<boolean>; week(): Promise<string>; office(want: "asked" | "offered" | "agreed"): Promise<{ token: string; number: number }>; second(): Promise<void>; alone(): Promise<void>; company: object;
 };
 export type Order = { id: string; number: number; token: string; status: string; pay: string };
 export const FILES = "/demo/";
@@ -51,13 +53,15 @@ export function openCafe(news: (n: News) => void) {
       await sql("update order_items x set name = i.name, price = i.price, cost = i.cost, detail = '' from items i where i.id = x.item_id");
       await sql(`with a as (select order_id, sum(price * qty)::int as sub from order_items group by 1), b as (select order_id, sub, round(sub * 0.05)::int as tax from a), c as (select *, round((sub + tax) / 100.0)::int * 100 as total from b) update orders o set subtotal = c.sub, discount = 0, treat_off = 0, treat_cost = 0, treat_name = '', club_off = 0, club_bp = 0, pass_off = 0, tax = c.tax, round_off = c.total - c.sub - c.tax, total = c.total, paid_gift = 0, pay_method = case when o.pay_status in ('paid', 'refunded') then case when o.pay_method in ('cash', 'card') then o.pay_method else 'upi' end end, paid_cash = case when o.pay_status in ('paid', 'refunded') and o.pay_method = 'cash' then c.total else 0 end, paid_card = case when o.pay_status in ('paid', 'refunded') and o.pay_method = 'card' then c.total else 0 end, paid_upi = case when o.pay_status in ('paid', 'refunded') and o.pay_method not in ('cash', 'card') then c.total else 0 end, paid_online = 0 from c where c.order_id = o.id and o.prepaid is null`); // gift cards, passes and seats keep their price
   };
+  /** Other dishes: what was on the shelves and what an office asked for was for the old ones. */
+  const clear = async () => { for (const t of ["recipes", "stock_moves", "stock"]) await sql(`delete from ${t}`); await sql("update items set left_now = null, left_daily = null, left_day = null"); await sql("with gone as (delete from office_orders returning order_id) delete from orders where id in (select order_id from gone)"); await sql("update order_items set used = null where used is not null"); };
   let theirs: string[] | null = null; // what a regular has, when the menu is the visitor's own
-  const newest = async (): Promise<Order | undefined> => (await sql<Order>("select id::text, number, token, status, pay_status as pay from orders order by created_at desc limit 1"))[0], WHO = "0000000077";
+  const newest = async (): Promise<Order | undefined> => (await sql<Order>("select id::text, number, token, status, pay_status as pay from orders where start_at is null order by created_at desc limit 1"))[0], WHO = "0000000077";
   return {
     ready, sql, line, newest, src: (d: string) => `${base}index.html#d=${d}&t=${gap}`, onChange: (f: () => void) => { bells.add(f); return () => { bells.delete(f); }; }, stop: () => worker.terminate(),
     /** The visitor's own menu. Ten of their dishes take over the two months of old orders, the rest are added. */
     async own(list: Own[]) {
-      const { shelves: names, dishes } = arrange(list), shelves = names.map((n) => n.slice(0, 40)), rows = dishes.map((d, n) => ({ n, slot: d.slot, shelf: d.shelf, name: d.name.slice(0, 80), about: d.about.slice(0, 200), price: Math.round((d.sizes[0]?.price ?? d.price) * 100), sizes: d.sizes.length > 1 ? d.sizes.map((z) => ({ name: z.name, price: Math.round(z.price * 100) })) : [], veg: d.veg, photo: d.pic ? `/demo/${d.pic}.jpg` : "", cut: d.pic ? `/demo/cut/${d.pic}.webp` : "", star: [1, 2, 8].includes(d.slot) })), most = Math.min(10, rows.length), top = rows.find((r) => r.slot === 1)!, D = JSON.stringify(rows);
+      await clear(); const { shelves: names, dishes } = arrange(list), shelves = names.map((n) => n.slice(0, 40)), rows = dishes.map((d, n) => ({ n, slot: d.slot, shelf: d.shelf, name: d.name.slice(0, 80), about: d.about.slice(0, 200), price: Math.round((d.sizes[0]?.price ?? d.price) * 100), sizes: d.sizes.length > 1 ? d.sizes.map((z) => ({ name: z.name, price: Math.round(z.price * 100) })) : [], veg: d.veg, photo: d.pic ? `/demo/${d.pic}.jpg` : "", cut: d.pic ? `/demo/cut/${d.pic}.webp` : "", star: [1, 2, 8].includes(d.slot) })), most = Math.min(10, rows.length), top = rows.find((r) => r.slot === 1)!, D = JSON.stringify(rows);
       // Which of the sample's dishes each old order had, so a second photo starts from the same two months as the first. What the first one added makes room.
       await sql("create table if not exists sample_had as select x.id, i.sort as slot from order_items x join items i on i.id = x.item_id where i.sort between 1 and 10 and not i.club");
       await sql("update order_items x set item_id = i.id from sample_had h, items i where h.id = x.id and i.sort = h.slot and not i.club and x.item_id <> i.id"); await sql("update order_items x set item_id = (select id from items where sort = 1 and not club) from items i where i.id = x.item_id and i.sort >= 20 and not i.club"); await sql("update items set archived = sort >= 20 where not club");
@@ -73,7 +77,7 @@ export function openCafe(news: (n: News) => void) {
     },
     /** Another kind of place: other dishes and prices, and every old bill worked out again from them. */
     async menu(kind: Kind) {
-      const m = kinds[kind].menu; if (!m) return; const dishes = m.dishes.map(([name, about, price, photo, shelf, star], i) => ({ slot: i + 1, name, about, price: price * 100, photo: `/demo/${photo}.jpg`, cut: `/demo/cut/${photo}.webp`, shelf, star: !!star, veg: photo !== "sandwich" }));
+      const m = kinds[kind].menu; if (!m) return; await clear(); const dishes = m.dishes.map(([name, about, price, photo, shelf, star], i) => ({ slot: i + 1, name, about, price: price * 100, photo: `/demo/${photo}.jpg`, cut: `/demo/cut/${photo}.webp`, shelf, star: !!star, veg: photo !== "sandwich" }));
       await sql("update categories c set name = x.name from unnest($1::text[]) with ordinality x(name, n) where c.sort = x.n", [m.shelves]);
       await sql(`update items i set name = d.name, about = d.about, price = d.price, photo = d.photo, cut = d.cut, star = d.star, veg = d.veg, sizes = '[]', addons = '[]', cost = d.price * 3 / 10, member_off = case when d.star then d.price / 1000 * 100 else 0 end, gift = d.price <= 9000, category_id = (select id from categories where sort = d.shelf) from jsonb_to_recordset($1::jsonb) d(slot int, name text, about text, price int, photo text, cut text, shelf int, star boolean, veg boolean) where i.sort = d.slot and not i.club`, [JSON.stringify(dishes)]);
       await recount();
@@ -102,6 +106,8 @@ export function openCafe(news: (n: News) => void) {
       const usual = await sql<{ itemId: string }>(`select id::text as "itemId" from items where name = any($1::text[]) and not archived order by array_position($1::text[], name)`, [theirs ?? kinds[c.kind].usual]);
       guest.keep(key, { orders: [...had, ...past.map((o) => ({ token: o.token, at: 0 }))], usual: usual.map((u) => ({ id: u.itemId, itemId: u.itemId, qty: 1, name: "", price: 0 })) });
     },
+    /** An office fills in the form for food. Who they are is filled in, so they only choose. */
+    form: (guest: Screen, name: string, company: object) => guest.keep(`cafeos-office:${slugOf(name)}`, { people: 25, picks: {}, who: company, at: Date.now() }),
     /** They are at home now, a little over a kilometre away. */
     home: (guest: Screen, name: string) => guest.keep(`cafeos-home:${slugOf(name)}`, { way: "deliver", at: { house: "Flat 12, Rose Court", area: "Behind the park", landmark: "The blue gate", spot: { lat: 28.6421, lng: 77.2098 } } }),
   };

@@ -8,19 +8,20 @@ export type Want = "guests" | "speed" | "fees";
 export type Act = ["tap" | "maybe" | "slide" | "scroll" | "go", string] | ["wait", number] | ["on", Device] | /** Puts what the app has printed on the table. */ ["paper"];
 export type Step = {
   say: string; on: Device;
-  /** Opens this page first. {slug}, {token} and {order} are filled in. */ go?: string;
-  /** Something that has to be true before it starts. */ first?: "regular" | "home" | "packed" | "cook" | "pay";
-  /** What she points at. With several, the last one that is on the screen, so she follows along when it takes more than one tap. */ point?: string | string[]; /** What she scrolls to. */ see?: string;
+  /** Opens this page first. {slug}, {token}, {order}, {ask} (an office order) and {dish} (the one that is nearly gone) are filled in. */ go?: string;
+  /** Something that has to be true before it starts. "bare" is an empty shelf, "week" the same shelf a week later. An office has "asked", we "offered" a price, or they "agreed"; "form" fills in who they are. "second" is another outlet, which is there only for its part. */
+  first?: "regular" | "home" | "packed" | "cook" | "pay" | "bare" | "week" | "form" | "asked" | "offered" | "agreed" | "second";
+  /** What she points at. With several, the last one that is on the screen, so she follows along when it takes more than one tap. */ point?: string | string[]; /** What she scrolls to. */ see?: string; /** How long the page is seen before she points, in milliseconds. */ wait?: number;
   /** Goes on by itself once this is true: something is on the screen, a page is open, the database says so, or a link was opened. */ done?: { has?: string; at?: string; sql?: string; leave?: true };
   /** Typed for them when it is empty, so nobody has to fill in a made-up guest. */ fill?: [string, string][]; /** Stays after it is done, so they can play with it. */ stay?: true; show?: Act[]; pick?: "design";
   /** A page of our own instead of a screen of the app. */ sheet?: "sums" | "menu";
 };
-export type Part = { id: string; name: string; /** Its short name in the row at the top. */ tab: string; plan: "starter" | "growth"; /** The part that naturally follows. */ then?: string; /** The guest is at home here, not at a table. */ home?: true; steps: Step[] };
+export type Part = { id: string; name: string; /** Its short name in the row at the top. */ tab: string; plan: "starter" | "growth" | "pro"; /** The part that naturally follows. */ then?: string; /** Where the guest is, when it isn't a table. */ at?: "home" | "office"; /** Whose phone it is, when it isn't a guest's. */ who?: string; steps: Step[] };
 
 const order: Act[] = [["tap", ".put"], ["maybe", "dialog[open] .btn::add,"], ["wait", 350], ["tap", ".bar.tray"], ["wait", 500], ["slide", ".slide.ask button"]];
 
 export const parts: Part[] = [
-  { id: "site", name: "Your website", tab: "Website", plan: "starter", home: true, steps: [
+  { id: "site", name: "Your website", tab: "Website", plan: "starter", at: "home", steps: [
     { say: "This is your website. Same menu, five designs. Try one that feels like your place.", on: "guest", go: "/{slug}", pick: "design" },
     { say: "People can order right here, book a table, or find the way to you.", on: "guest" },
   ] },
@@ -43,7 +44,7 @@ export const parts: Part[] = [
     { say: "You see who paid. When the money is in your account, one tap.", on: "owner", go: "/app/orders", point: ".order-card::{order} >> button::Money received", done: { sql: "pay_status = 'paid'" }, show: [["tap", ".order-card::{order} >> button::Money received"]] },
     { say: "Paid. And look, a little something on their phone. Go on, scratch it.", on: "guest", go: "/o/{token}", point: ".scratch-box", done: { has: ".scratch-box.open" }, stay: true, show: [["tap", "button::Show me without scratching"]] },
   ] },
-  { id: "back", name: "Guests come back", tab: "Regulars", plan: "growth", then: "offers", home: true, steps: [
+  { id: "back", name: "Guests come back", tab: "Regulars", plan: "growth", then: "offers", at: "home", steps: [
     { say: "Let's skip a few weeks. This guest is a regular now, and your app is on their phone.", on: "guest", first: "regular", go: "/{slug}/app" },
     { say: "Stamps, treats and the usual, all waiting. One more visit and the card is full.", on: "guest", see: ".wallet" },
     { say: "Can't decide? They swipe through your menu until something looks right. Try it.", on: "guest", go: "/{slug}/order", point: "button::Help me choose", done: { has: "dialog[open]" }, stay: true, show: [["tap", "button::Help me choose"]] },
@@ -52,11 +53,11 @@ export const parts: Part[] = [
     { say: "Some regulars have gone quiet. Pick who, and the message is already written.", on: "owner", go: "/app/customers/offers", point: "button::Start with", done: { has: ".offer-go .btn" }, show: [["tap", "button::Start with"]] },
     { say: "It goes from your own WhatsApp, one guest at a time. Open one and see.", on: "owner", point: ".offer-go .btn", done: { leave: true }, stay: true, show: [["tap", ".offer-go .btn"]] },
   ] },
-  { id: "gifts", name: "Gift cards and passes", tab: "Gift cards", plan: "growth", home: true, steps: [
+  { id: "gifts", name: "Gift cards and passes", tab: "Gift cards", plan: "growth", at: "home", steps: [
     { say: "Someone's birthday? A friend buys a gift card here, and you are paid today.", on: "guest", go: "/{slug}/app/gift" },
     { say: "Or a pass for ten visits. You get the money now, and they come back ten times.", on: "guest", go: "/{slug}/app/passes" },
   ] },
-  { id: "delivery", name: "Home delivery", tab: "Delivery", plan: "starter", home: true, steps: [
+  { id: "delivery", name: "Home delivery", tab: "Delivery", plan: "starter", at: "home", steps: [
     { say: "Some days they stay home. They order here, and your own rider takes it.", on: "guest", first: "home", go: "/{slug}/order", point: [".put", ".bar.tray", "dialog[open] .btn::add,", "dialog[open] .slide.ask"], done: { at: "/o/" }, fill: [["dialog[open] input[name=name]", "Riya"], ["dialog[open] input[name=phone]", "0000000077"]], show: order },
     { say: "It's packed, and the address is on it. Send it out.", on: "owner", first: "packed", go: "/app/orders", point: [".order-card::{order} >> button::Send it out", "dialog[open] .riders button"], done: { sql: "out_at is not null" }, show: [["tap", ".order-card::{order} >> button::Send it out"], ["wait", 450], ["tap", "dialog[open] .riders button"]] },
     { say: "The guest sees it leave. No commission to anyone, only your own delivery charge.", on: "guest", go: "/{slug}/o/{token}" },
@@ -78,31 +79,47 @@ export const parts: Part[] = [
   { id: "close", name: "Closing the day", tab: "Day end", plan: "starter", steps: [{ say: "Count the cash at night. It tells you if something is missing.", on: "owner", go: "/app/close" }] },
   { id: "members", name: "Members and birthdays", tab: "Birthdays", plan: "growth", steps: [{ say: "Your regulars by name, with their birthdays. So the free cake is never late.", on: "owner", go: "/app/members" }] },
   { id: "rewards", name: "Rewards", tab: "Rewards", plan: "growth", steps: [{ say: "You decide what is free, and how often. It stops at your limit.", on: "owner", go: "/app/rewards" }] },
-  { id: "passport", name: "Tasting passport", tab: "Passport", plan: "growth", home: true, steps: [{ say: "A tasting passport. New dishes earn a treat, so they try more than the usual.", on: "guest", first: "regular", go: "/{slug}/app/passport" }] },
-  { id: "events", name: "Events", tab: "Events", plan: "growth", home: true, steps: [{ say: "Open mic night? Sell the seats here, and check people in at the door.", on: "guest", go: "/{slug}/app/events" }] },
+  { id: "passport", name: "Tasting passport", tab: "Passport", plan: "growth", at: "home", steps: [{ say: "A tasting passport. New dishes earn a treat, so they try more than the usual.", on: "guest", first: "regular", go: "/{slug}/app/passport" }] },
+  { id: "events", name: "Events", tab: "Events", plan: "growth", at: "home", steps: [{ say: "Open mic night? Sell the seats here, and check people in at the door.", on: "guest", go: "/{slug}/app/events" }] },
   { id: "settings", name: "Staff, printer and GST", tab: "Staff and GST", plan: "starter", steps: [{ say: "Staff, printer, tax and opening hours. Set it once, then forget it.", on: "owner", go: "/app/settings" }] },
+  { id: "stock", name: "Stock", tab: "Stock", plan: "pro", steps: [
+    { say: "Nobody likes typing in stock, so it starts from your menu. Tap this and see.", on: "owner", first: "bare", go: "/app/stock", point: ["button::Start from my menu", "dialog[open] .op-foot .btn"], done: { sql: "exists (select 1 from recipes)" }, show: [["tap", "button::Start from my menu"], ["wait", 2200], ["tap", "dialog[open] .op-foot .btn"]] },
+    { say: "A week later. What's nearly gone, how long it lasts, and what to buy.", on: "owner", first: "week", go: "/app/stock" },
+    { say: "Only one of these left. Tap minus, as if you've just sold it.", on: "owner", go: "/app/stock", point: ".kp-dishes li::{dish} >> .stepper button", done: { sql: "exists (select 1 from items where left_now = 0)" }, show: [["tap", ".kp-dishes li::{dish} >> .stepper button"]] },
+    { say: "Sold out on every phone, by itself. Nobody has to say sorry at the table.", on: "guest", go: "/q/Table004", see: ".stand.gone||.dish.gone" },
+  ] },
+  { id: "office", name: "Office orders", tab: "Office orders", plan: "pro", at: "office", who: "Someone at an office", steps: [
+    { say: "An office near you wants food for twenty-five. They choose it here and ask your price.", on: "guest", first: "form", go: "/{slug}/office", wait: 2600, point: [".of-add", ".of[data-next=when] .bk-times button", ".of-bar .btn::Ask for a price"], done: { at: "/office/" }, show: [["tap", ".of-add"], ["wait", 700], ["tap", ".bk-times button::1:00 pm||.bk-times button"], ["wait", 700], ["tap", ".of-bar .btn::Ask for a price"]] },
+    { say: "You see who asks, what they'd like, and when. Check it, and send your price.", on: "owner", first: "asked", go: "/app/office", point: [".order-card button::Send a price", "dialog[open] .btn::Send this price"], done: { sql: "exists (select 1 from office_orders where token = '{ask}' and status <> 'asked')" }, show: [["tap", ".order-card button::Send a price"], ["wait", 900], ["tap", "dialog[open] .btn::Send this price"]] },
+    { say: "They say yes on their own phone. No calls back and forth.", on: "guest", first: "offered", go: "/{slug}/office/{ask}", point: "button::Yes, order it", done: { sql: "exists (select 1 from office_orders where token = '{ask}' and status = 'agreed')" }, show: [["tap", "button::Yes, order it"]] },
+    { say: "Now it's an order. Your kitchen sees it coming, and when to start.", on: "kitchen", first: "agreed", go: "/app/kitchen", point: "details.later:not([open]) summary", done: { has: "details.later[open]" }, stay: true, show: [["tap", "details.later summary"]] },
+  ] },
+  { id: "outlets", name: "More than one outlet", tab: "Outlets", plan: "pro", steps: [
+    { say: "Two places, one login. Both days side by side, and where someone needs you.", on: "owner", first: "second", go: "/app/outlets" },
+    { say: "Open the other one with one tap. Its menu, staff and money stay its own.", on: "owner", go: "/app/outlets", point: ".ou .btn::Open", done: { at: "/app/today" }, stay: true, show: [["tap", ".ou .btn::Open"]] },
+  ] },
   { id: "savings", name: "Your savings", tab: "Savings", plan: "starter", steps: [{ say: "Let's do your own numbers. Slide these until they look like a normal day.", on: "owner", sheet: "sums" }] },
 ];
 /** The menu at the bottom: the way of one order through the cafe. Every part is in exactly one of them. */
 export const chapters: { id: string; name: string; parts: string[] }[] = [
-  { id: "orders", name: "Orders", parts: ["order", "mine", "site", "delivery", "bookings", "menu", "tables"] },
-  { id: "kitchen", name: "Kitchen", parts: ["kitchen"] },
+  { id: "orders", name: "Orders", parts: ["order", "mine", "site", "delivery", "office", "bookings", "menu", "tables"] },
+  { id: "kitchen", name: "Kitchen", parts: ["kitchen", "stock"] },
   { id: "payments", name: "Payments", parts: ["pay", "counter", "khata", "close"] },
   { id: "guests", name: "Guests", parts: ["back", "offers", "gifts", "rewards", "members", "passport", "events", "guests"] },
-  { id: "money", name: "Money", parts: ["day", "money", "sales", "savings", "settings"] },
+  { id: "money", name: "Money", parts: ["day", "money", "sales", "savings", "outlets", "settings"] },
 ];
 /** One order from start to finish. It plays by itself, one scene for each word in the menu, so people learn the menu by watching. */
-export const story: { on: Device; where: string; home?: true; say: string; first?: Step["first"]; go: string; act: Act[] }[] = [
+export const story: { on: Device; where: string; at?: Part["at"]; say: string; first?: Step["first"]; go: string; act: Act[] }[] = [
   { on: "guest", where: "Table 4, 8:40 pm", say: "Someone sits down at table four, scans the code and orders. No app, no waiting.", go: "/q/Table004", act: [["wait", 2500], ["tap", ".put"], ["maybe", "dialog[open] .btn::add,"], ["wait", 800], ["tap", ".bar.tray"], ["wait", 900], ["slide", ".slide.ask button"], ["wait", 1400]] },
   { on: "kitchen", where: "Your kitchen, the same minute", say: "It's in your kitchen before they've put the phone down. Start, then ready.", first: "cook", go: "/app/kitchen", act: [["wait", 2600], ["tap", ".ticket-card::{order} >> .btn"], ["wait", 1300], ["tap", ".ticket-card::{order} >> .btn"], ["wait", 800]] },
   { on: "guest", where: "Table 4 pays", say: "They pay by UPI, straight into your bank account. We never touch it.", first: "pay", go: "/o/{token}", act: [["wait", 2400], ["tap", "button::I have paid by UPI"], ["wait", 1300], ["on", "owner"], ["go", "/app/orders"], ["wait", 2100], ["tap", ".order-card::{order} >> button::Money received"], ["wait", 1000]] },
-  { on: "guest", where: "A few weeks later", home: true, say: "Your own app keeps their stamps and treats. That's why they come back.", first: "regular", go: "/{slug}/app", act: [["wait", 2700], ["scroll", ".wallet"], ["wait", 1700]] },
+  { on: "guest", where: "A few weeks later", at: "home", say: "Your own app keeps their stamps and treats. That's why they come back.", first: "regular", go: "/{slug}/app", act: [["wait", 2700], ["scroll", ".wallet"], ["wait", 1700]] },
   { on: "owner", where: "Closing time", say: "At closing time your day prints on one slip. Keep it, or send it to your partner.", go: "/app/today", act: [["wait", 2300], ["tap", ".day-slot"], ["wait", 2600], ["paper"], ["wait", 3600]] },
 ];
 /** Where they start, by what matters most to them. */
 export const first: Record<Want, string[]> = { guests: ["back", "offers", "gifts"], speed: ["order", "kitchen", "counter"], fees: ["savings", "delivery", "pay"] };
 /** What comes next when nothing else follows by itself. */
-export const main = ["mine", "site", "order", "kitchen", "pay", "back", "offers", "gifts", "delivery", "day", "money", "counter", "savings"];
+export const main = ["mine", "site", "order", "kitchen", "pay", "back", "offers", "gifts", "delivery", "stock", "office", "day", "money", "outlets", "counter", "savings"];
 /** Whose screen it is, in words. */
 export const devices: Record<Device, string> = { guest: "Your guest's phone", kitchen: "Your kitchen", owner: "Your phone" };
 
@@ -139,11 +156,13 @@ export const asks: { q: string; a: string }[] = [
   ...guide.asks,
   { q: "Which printer do I need?", a: "Any printer your phone or computer can use, small bill printers too. Or send bills on WhatsApp and skip the paper." },
   { q: "Does it do GST?", a: "Yes, every bill shows it. And there's a file for your accountant." },
+  { q: "Can it run more than one cafe?", a: "Yes. One login opens all of them, side by side. Each keeps its own menu, staff and money." },
   { q: "Who owns my guest list?", a: "You do. Your menu, orders and guest list are yours to download, whenever you like." },
 ];
 export const outro = {
   starter: "That's your cafe on CafeOS{n}. From what you told me, Starter is enough.",
   growth: "That's your cafe on CafeOS{n}. You want guests to come back, so Growth fits.",
+  pro: "That's your cafe on CafeOS{n}. Stock, offices and a second place come with Pro.",
   direct: "Good choice{n}. Here's what you get, and what it costs. There's nothing to pay now.",
   ask: "Want it for real? Message us on WhatsApp, or leave your number and a person calls you.",
   place: "Which city, and how many tables?", phone: "And your number? A real person calls, not me.", when: "When is a good time to call?",

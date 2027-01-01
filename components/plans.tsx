@@ -30,7 +30,7 @@ export function Plans() {
           );
         })}
       </div>
-      <p className="note">{yearly ? "Your price stays fixed for the whole year, and it doesn't renew by itself. We ask you first." : "Your bank or UPI app tells you at least a day before each payment, and you can cancel autopay there at any time."} Prices are per outlet. Some features are still being finished, so we agree your start date and what is included before you pay.</p>
+      <p className="note">{yearly ? "Your price stays fixed for the whole year, and it doesn't renew by itself. We ask you first." : "Your bank or UPI app tells you at least a day before each payment, and you can cancel autopay there at any time."} Prices are per outlet. We agree your start date and what is included before you pay.</p>
     </>
   );
 }

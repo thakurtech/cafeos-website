@@ -89,10 +89,10 @@ export const compare: { what: string; big: string; pos: string; us: string; icon
   { what: "Guests ordering by QR", big: "In every plan.", pos: "Many offer it. Ask if it costs extra.", us: "Works today.", icon: "table", colour: "#ffc55c", dark: true },
   { what: "Orders from your own page", big: "No commission.", pos: "Some offer it, often as an add-on.", us: "Works today.", icon: "bag", colour: "#2453a6" },
   { what: "Bringing guests back", big: "They come back.", pos: "It varies. Ask if it is a separate plan.", us: "Your own app, members, gift cards, passes and WhatsApp offers, together in Growth.", icon: "gift", colour: "#1f6b45", wide: true },
-  { what: "Stock and more than one outlet", big: "Not yet.", pos: "Often available today.", us: "Being finished. We agree a date first.", icon: "gear", colour: "#dfe3dc", dark: true },
+  { what: "Orders from delivery apps", big: "Not yet.", pos: "Often come in by themselves.", us: "You add them at the counter for now.", icon: "scooter", colour: "#dfe3dc", dark: true },
   { what: "Price", big: "From ₹499.", pos: "Ask for the yearly total with add-ons.", us: "Up to ₹1,999 a month, less by the year. All below.", icon: "coins", colour: "#85305f" },
 ];
-export const verdict = "Need stock or many outlets today? A usual POS may suit you better for now. Want guests to order, gift and come back? That is what we build for.";
+export const verdict = "Do most of your orders come from delivery apps? A usual POS may suit you better for now. Want guests to order with you, gift and come back? That is what we build for.";
 
 export const founder = {
   name: "Sumit",
@@ -119,6 +119,10 @@ export const extras: { icon: IconName; name: string; text: string }[] = [
   { icon: "star", name: "Google review requests", text: "Ask every guest for a review, right after a good visit is over." },
   { icon: "coins", name: "What you really keep", text: "Sales, less ingredients, rent and wages, worked out every day." },
   { icon: "khata", name: "Khata", text: "Let regulars pay later, up to a limit you set." },
+  { icon: "scooter", name: "Home delivery", text: "Guests order from home and your own rider takes it. You set the charge and how far you go." },
+  { icon: "jar", name: "Stock", text: "Every sale takes off what it used, so you know what to buy before it runs out." },
+  { icon: "office", name: "Office orders", text: "A company asks for lunch for thirty. You send a price, and they say yes online." },
+  { icon: "outlets", name: "More than one outlet", text: "One login opens all of them, side by side. Each keeps its own menu, staff and money." },
   { icon: "chef", name: "Staff access", text: "Each person sees only the screens they need." },
   { icon: "plus", name: "Simple to start", text: "Begin with bills and orders. Switch on the rest when you want it." },
 ];
@@ -160,17 +164,17 @@ export const plans: Plan[] = [
     id: "pro", name: "Pro", price: 1999, forWhom: "Sell beyond the cafe", payLinks: { yearly: process.env.NEXT_PUBLIC_PAY_PRO_YEARLY, monthly: process.env.NEXT_PUBLIC_PAY_PRO_MONTHLY },
     includes: [
       { name: "Everything in Growth", status: "ready" },
-      { name: "Office bulk orders", status: "building" },
-      { name: "More than one outlet", status: "building" },
-      { name: "Stock", status: "building" },
+      { name: "Office bulk orders", status: "ready" },
+      { name: "More than one outlet", status: "ready" },
+      { name: "Stock", status: "ready" },
       { name: "Staff access", status: "ready" },
     ],
   },
 ];
 
 export const questions: { q: string; a: string }[] = [
-  { q: "Is everything ready today?", a: "Ordering, billing, the kitchen screen, reports, staff access, membership, gift cards, passes, review requests and WhatsApp offers work today. You send each offer from your own WhatsApp, one guest at a time. Office orders, stock and more than one outlet are being finished. We give you a date for each one you need before you pay anything." },
-  { q: "Can it replace my current POS?", a: "Yes, for billing, day closing and kitchen slips. Stock isn't ready yet. Run CafeOS beside your current POS first, then switch when you are comfortable." },
+  { q: "Is everything ready today?", a: "Yes, everything in the plans works today. Two things to know: you send each WhatsApp offer from your own number, one guest at a time, and orders from delivery apps don't come in by themselves yet. Try all of it with Anna before you pay anything." },
+  { q: "Can it replace my current POS?", a: "Yes, for billing, stock, day closing and kitchen slips. Run CafeOS beside your current POS first, then switch when you are comfortable." },
   { q: "Do you take a commission?", a: "No. You pay for your plan and nothing per order. Your payment company charges its own fee when a guest pays online." },
   { q: "Should I leave Swiggy and Zomato?", a: "No. Keep them for finding new guests, and move your regulars to your own page." },
   { q: "What do I need?", a: "An internet connection and any phone, tablet or laptop. We make the QR codes for your tables." },
@@ -207,7 +211,7 @@ export const guide: {
   ],
   end: "That's the tour{n}, and nobody got lost! What next?",
   fit: {
-    start: { say: "Hmm, let me think. What matters most to you right now?", picks: [{ label: "Faster orders and bills", plan: "starter", name: "Starter", say: "Starter. Ordering, kitchen screen, billing and reports. Short and strong, like an espresso." }, { label: "Guests who come back", next: "more" }, { label: "Many outlets or stock", plan: "pro", name: "Pro", say: "Pro. But honestly, outlets, stock and office orders are still being finished. We agree a date with you before you pay." }] },
+    start: { say: "Hmm, let me think. What matters most to you right now?", picks: [{ label: "Faster orders and bills", plan: "starter", name: "Starter", say: "Starter. Ordering, kitchen screen, billing and reports. Short and strong, like an espresso." }, { label: "Guests who come back", next: "more" }, { label: "Many outlets or stock", plan: "pro", name: "Pro", say: "Pro. Stock, office orders and every outlet under one login." }] },
     more: { say: "I like you already. Gift cards, passes and WhatsApp offers too?", picks: [{ label: "Yes, all of it", plan: "growth", name: "Growth", say: "Growth, this one here. Everything in Starter, plus gift cards, passes, stamps and WhatsApp offers." }, { label: "Not yet", plan: "starter", name: "Starter", say: "Then start with Starter. Move up when your regulars start asking for gift cards." }] },
   },
   formDone: "You did it! Our team will take it from here. I'm a little proud.",

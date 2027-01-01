@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { FREE_MONTHS, plans } from "@/content/site";
-import { asks, devices, kinds, outside, own, sums, type Device, type Kind } from "@/content/tour";
+import { asks, devices, kinds, outside, own, sums, type Device, type Kind, type Part } from "@/content/tour";
 import { deal, kept, rupees, type Pay } from "@/lib/logic";
 import { fx } from "@/lib/sound";
 import type { Mark } from "@/lib/own-menu";
@@ -32,8 +32,8 @@ export function Board({ cafe, opening }: { cafe: Cafe; opening: boolean }) {
 }
 
 /** The photos in public/start/. `base` is where something can stand, as a part of the photo's height. */
-export type Spot = "table" | "kitchen" | "counter" | "home";
-const SPOTS: Record<Spot, { base: number }> = { table: { base: 0.985 }, kitchen: { base: 0.765 }, counter: { base: 0.87 }, home: { base: 0.86 } }, SHOT = { w: 1024, h: 1536 };
+export type Spot = "table" | "kitchen" | "counter" | "home" | "office";
+const SPOTS: Record<Spot, { base: number }> = { table: { base: 0.985 }, kitchen: { base: 0.765 }, counter: { base: 0.87 }, home: { base: 0.86 }, office: { base: 0.9 } }, SHOT = { w: 1024, h: 1536 };
 /** Sizes in the app's own pixels: the screen, its edge, and the line with the time on top. */
 const PHONE = { w: 396, h: 812, edge: 10, bar: 28 }, PAD = { w: 480, h: 660, edge: 18, bar: 28 }, LAP = { w: 1120, h: 700, edge: 16, bar: 28 }, HEAD = 48;
 type Place = { w: number; h: number; s: number; x: number; y: number; edge: number };
@@ -49,7 +49,7 @@ function places(W: number, H: number, front: Device, spot: Spot, near: boolean, 
   const out = (d: typeof PHONE) => ({ w: d.w + 2 * d.edge, h: d.h + d.bar + 2 * d.edge }), P = out(PHONE), L = out(LAP), gap = 34, room = H - 52 - foot, guest = front === "guest", a = Math.min(1.02, room / P.h) * (guest ? 1 : 0.6), b = Math.min(guest ? 0.6 : 1.1, (W - 56 - gap - P.w * a) / L.w, room / L.h), x = (W - (P.w * a + gap + L.w * b)) / 2, floor = H - 44 - foot;
   return { one: false, guest: { w: PHONE.w, h: PHONE.h, s: a, x, y: floor - P.h * a, edge: PHONE.edge }, staff: { w: LAP.w, h: LAP.h, s: b, x: x + P.w * a + gap, y: floor - L.h * b, edge: LAP.edge } };
 }
-export function Stage({ world, front, spot, where, second, hidden, cafe, foot, paper, lead, children }: { world: World; front: Device; spot: Spot; /** Whose screen this is, in words. */ where: string; second: boolean; hidden: boolean; cafe: Cafe; /** A row under the screens. */ foot?: ReactNode; /** The day, printed by the app itself, to put on the table. */ paper: HTMLCanvasElement | null; /** How long a new place is seen whole, before the camera moves in. */ lead: number; children?: ReactNode }) {
+export function Stage({ world, front, spot, where, phone, second, hidden, cafe, foot, paper, lead, children }: { world: World; front: Device; spot: Spot; /** Whose screen this is, in words. */ where: string; /** And whose phone stands next to it. */ phone: string; second: boolean; hidden: boolean; cafe: Cafe; /** A row under the screens. */ foot?: ReactNode; /** The day, printed by the app itself, to put on the table. */ paper: HTMLCanvasElement | null; /** How long a new place is seen whole, before the camera moves in. */ lead: number; children?: ReactNode }) {
   const box = useRef<HTMLDivElement>(null), guest = useRef<HTMLDivElement>(null), staff = useRef<HTMLDivElement>(null), [size, setSize] = useState<[number, number]>([0, 0]), shot = `${paper ? "paper" : spot}-${front}`, [near, setNear] = useState(""), [rest, setRest] = useState("");
   useLayoutEffect(() => { const el = box.current!, f = () => setSize([el.clientWidth, el.clientHeight]); f(); const o = new ResizeObserver(f); o.observe(el); return () => o.disconnect(); }, []);
   useEffect(() => { // every new place is seen whole for a moment, then the camera moves in; the app gets its final height once it stands still
@@ -64,7 +64,7 @@ export function Stage({ world, front, spot, where, second, hidden, cafe, foot, p
       <div className={p.one ? "tr-counter one" : "tr-counter"} ref={box}>
         <div className={`tr-dev phone${front === "guest" ? " now" : ""}`} ref={guest} style={css(p.guest)}>{bar}<iframe data-screen="guest" title={`${cafe.name || "The cafe"} on a guest's phone`} src={world.src("guest")} />{children}</div>
         {(second || !p.one) && <div className={`tr-dev ${p.one && front !== "kitchen" ? "phone" : "wide"}${front === "guest" ? "" : " now"}`} ref={staff} style={css(p.staff)}>{bar}<iframe data-screen="staff" title={front === "kitchen" ? "The kitchen's screen" : "Your own screen"} src={world.src("staff")} /></div>}
-        {!p.one && !paper && <><p className="tr-cap" style={{ left: p.guest.x + ((PHONE.w + 20) * p.guest.s) / 2 }}>{front === "guest" ? where : devices.guest}</p><p className="tr-cap" style={{ left: p.staff.x + ((LAP.w + 32) * p.staff.s) / 2 }}>{wide}</p></>}
+        {!p.one && !paper && <><p className="tr-cap" style={{ left: p.guest.x + ((PHONE.w + 20) * p.guest.s) / 2 }}>{front === "guest" ? where : phone}</p><p className="tr-cap" style={{ left: p.staff.x + ((LAP.w + 32) * p.staff.s) / 2 }}>{wide}</p></>}
         {paper && <Printed from={paper} size={size} />}
       </div>
       {foot}
@@ -144,7 +144,7 @@ export function Sums({ kind, done }: { kind: Kind; done: (gone: number) => void 
 }
 
 /** What it costs, on paper. The yearly total always stands next to the monthly price. */
-export function PlanSlip({ plan, pay, cafe, gone, set, sent }: { plan: "starter" | "growth"; pay: Pay; cafe: Cafe; /** What they said goes to delivery apps in a month. */ gone: number; set: (pay: Pay) => void; sent: boolean }) {
+export function PlanSlip({ plan, pay, cafe, gone, set, sent }: { plan: Part["plan"]; pay: Pay; cafe: Cafe; /** What they said goes to delivery apps in a month. */ gone: number; set: (pay: Pay) => void; sent: boolean }) {
   const p = plans.find((x) => x.id === plan)!, d = deal(p.price), name = cafe.name || "Your cafe", year = pay === "yearly";
   return (
     <div className="tr-bill"><div className="tr-roll" key={plan + pay}><article className="tr-paper" style={{ "--main": paints[cafe.color].main } as CSSProperties} aria-label={`${p.name} for ${name}`}>
