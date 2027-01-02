@@ -210,15 +210,15 @@ export function Tour() {
         {out && <Leaving out={out} close={() => setOut(null)} />}
       </div>
       {big ? (
-        <section className={`tr-hello${choices ? " pick" : ""}`} aria-label={`${guide.name}, ${guide.role.toLowerCase()}`}>
+        <section className={`tr-hello${form === "kind" || choices ? " lay" : ""}`} aria-label={`${guide.name}, ${guide.role.toLowerCase()}`}>
           <div className="tr-room" aria-hidden="true" />
           <Board cafe={cafe} opening={phase === "hello" && (scene === -1 || quiet)} />
+          {form === "kind" && <div className="tr-on"><ul className="tr-kinds">{(["chai", "coffee", "food"] as Kind[]).map((k) => <li key={k}><button type="button" aria-label={kinds[k].label} onClick={() => chosen(k)}><img src={`/demo/cut/${kinds[k].stand[0]}.webp`} alt="" width={160} height={160} draggable={false} /><b>{kinds[k].short}</b></button></li>)}</ul><Snap take={snap} /></div>}
+          {choices && <div className="tr-on"><Choices of={choices} /></div>}
           <div className="tr-words">{said}
             {form === "name" && <form className="tr-ask" onSubmit={named}><input name="called" aria-label="Your first name" placeholder="Your name" autoComplete="given-name" maxLength={24} enterKeyHint="go" /><button className="hot">Say hi</button></form>}
             {form === "cafe" && <form className="tr-ask" onSubmit={housed}><input name="cafe" aria-label="Your cafe's name" placeholder="Your cafe's name" autoComplete="organization" maxLength={32} enterKeyHint="go" defaultValue={cafe.name} onChange={(e) => { setCafe({ ...cafe, name: e.target.value }); fx("note", e.target.value.length); }} /><button className="hot">That&rsquo;s it</button></form>}
             {form === "colour" && <><div className="tr-dots" role="group" aria-label="Your colour">{Object.entries(paints).map(([k, c], i) => <button type="button" key={k} aria-label={c.name} aria-pressed={cafe.color === k} style={{ "--c": c.main } as CSSProperties} onClick={() => { fx("note", i + 1); now.current.cafe = { ...now.current.cafe, color: k }; setCafe(now.current.cafe); }} />)}</div><div className="tr-do"><button type="button" className="hot" onClick={painted}>This one</button></div></>}
-            {form === "kind" && <Snap take={snap} />}{form === "kind" && <ul className="tr-kinds">{(Object.keys(kinds) as Kind[]).map((k) => <li key={k}><button type="button" onClick={() => chosen(k)}><img src={`/demo/cut/${kinds[k].stand[0]}.webp`} alt="" width={160} height={160} /><b>{kinds[k].label}</b></button></li>)}</ul>}
-            {choices && <Choices of={choices} />}
             {does}
           </div>
           <span className="tr-fig" aria-hidden="true"><Figure mood={line?.mood ?? "wave"} says={talking} /></span>
@@ -239,4 +239,4 @@ export function Tour() {
   );
 }
 /** On a phone the demo's own menu is enough, so the app's bar at the bottom makes room for the page. */
-function plain(d: Document) { const s = d.createElement("style"); s.textContent = "@media (max-width: 48rem) { .nav { display: none !important; } .page { padding-bottom: 2rem !important; } }"; d.head.append(s); }
+function plain(d: Document) { const s = d.createElement("style"); s.textContent = "@media (max-width: 48rem) { :root { --foot: 0rem; } .rm-bar { display: none !important; } }"; d.head.append(s); }

@@ -18,7 +18,8 @@ export type Step = {
 };
 export type Part = { id: string; name: string; /** Its short name in the row at the top. */ tab: string; plan: "starter" | "growth" | "pro"; /** The part that naturally follows. */ then?: string; /** Where the guest is, when it isn't a table. */ at?: "home" | "office"; /** Whose phone it is, when it isn't a guest's. */ who?: string; steps: Step[] };
 
-const order: Act[] = [["tap", ".put"], ["maybe", "dialog[open] .btn::add,"], ["wait", 350], ["tap", ".bar.tray"], ["wait", 500], ["slide", ".slide.ask button"]];
+const plus = ".sg-one.on .sg-add", slip = ".bar.rm-tray"; // the dish that stands on the counter, and the order on paper
+const order: Act[] = [["tap", plus], ["maybe", "dialog[open] .btn::add,"], ["wait", 350], ["tap", slip], ["wait", 500], ["slide", ".slide.ask button"]];
 
 export const parts: Part[] = [
   { id: "site", name: "Your website", tab: "Website", plan: "starter", at: "home", steps: [
@@ -26,8 +27,8 @@ export const parts: Part[] = [
     { say: "People can order right here, book a table, or find the way to you.", on: "guest" },
   ] },
   { id: "order", name: "A guest orders", tab: "At the table", plan: "starter", then: "kitchen", steps: [
-    { say: "Now you're a guest at table four. You scanned the code. Tap the plus on something nice.", on: "guest", go: "/q/Table004", point: [".put", "dialog[open] .btn::add,"], done: { has: ".bar.tray" }, show: [["tap", ".put"], ["maybe", "dialog[open] .btn::add,"]] },
-    { say: "Good taste. Now open your order.", on: "guest", point: ".bar.tray", done: { has: "dialog[open] .slide.ask" }, show: [["tap", ".bar.tray"]] },
+    { say: "Now you're a guest at table four. You scanned the code. Tap the plus on something nice.", on: "guest", go: "/q/Table004", point: [plus, "dialog[open] .btn::add,"], done: { has: slip }, show: [["tap", plus], ["maybe", "dialog[open] .btn::add,"]] },
+    { say: "Good taste. Now open your order.", on: "guest", point: slip, done: { has: "dialog[open] .slide.ask" }, show: [["tap", slip]] },
     { say: "Slide it across. No app to install, no waiter to find.", on: "guest", point: ".slide.ask", done: { at: "/o/" }, show: [["slide", ".slide.ask button"]] },
   ] },
   { id: "mine", name: "Your menu, from a photo", tab: "Menu photo", plan: "starter", then: "order", steps: [
@@ -41,7 +42,7 @@ export const parts: Part[] = [
   ] },
   { id: "pay", name: "Getting paid", tab: "UPI", plan: "starter", steps: [
     { say: "They pay from the table, by UPI, straight into your bank account. We never touch it.", on: "guest", first: "pay", go: "/o/{token}", point: "button::I have paid by UPI", done: { sql: "pay_status in ('claimed','paid')" }, show: [["tap", "button::I have paid by UPI"]] },
-    { say: "You see who paid. When the money is in your account, one tap.", on: "owner", go: "/app/orders", point: ".order-card::{order} >> button::Money received", done: { sql: "pay_status = 'paid'" }, show: [["tap", ".order-card::{order} >> button::Money received"]] },
+    { say: "You see who paid. When the money is in your account, one tap.", on: "owner", go: "/app/today", point: ".tw-slip::says it >> .btn", done: { sql: "pay_status = 'paid'" }, show: [["tap", ".tw-slip::says it >> .btn"]] },
     { say: "Paid. And look, a little something on their phone. Go on, scratch it.", on: "guest", go: "/o/{token}", point: ".scratch-box", done: { has: ".scratch-box.open" }, stay: true, show: [["tap", "button::Show me without scratching"]] },
   ] },
   { id: "back", name: "Guests come back", tab: "Regulars", plan: "growth", then: "offers", at: "home", steps: [
@@ -58,7 +59,7 @@ export const parts: Part[] = [
     { say: "Or a pass for ten visits. You get the money now, and they come back ten times.", on: "guest", go: "/{slug}/app/passes" },
   ] },
   { id: "delivery", name: "Home delivery", tab: "Delivery", plan: "starter", at: "home", steps: [
-    { say: "Some days they stay home. They order here, and your own rider takes it.", on: "guest", first: "home", go: "/{slug}/order", point: [".put", ".bar.tray", "dialog[open] .btn::add,", "dialog[open] .slide.ask"], done: { at: "/o/" }, fill: [["dialog[open] input[name=name]", "Riya"], ["dialog[open] input[name=phone]", "0000000077"]], show: order },
+    { say: "Some days they stay home. They order here, and your own rider takes it.", on: "guest", first: "home", go: "/{slug}/order", point: [plus, slip, "dialog[open] .btn::add,", "dialog[open] .slide.ask"], done: { at: "/o/" }, fill: [["dialog[open] input[name=name]", "Riya"], ["dialog[open] input[name=phone]", "0000000077"]], show: order },
     { say: "It's packed, and the address is on it. Send it out.", on: "owner", first: "packed", go: "/app/orders", point: [".order-card::{order} >> button::Send it out", "dialog[open] .riders button"], done: { sql: "out_at is not null" }, show: [["tap", ".order-card::{order} >> button::Send it out"], ["wait", 450], ["tap", "dialog[open] .riders button"]] },
     { say: "The guest sees it leave. No commission to anyone, only your own delivery charge.", on: "guest", go: "/{slug}/o/{token}" },
   ] },
@@ -86,7 +87,7 @@ export const parts: Part[] = [
     { say: "Nobody likes typing in stock, so it starts from your menu. Tap this and see.", on: "owner", first: "bare", go: "/app/stock", point: ["button::Start from my menu", "dialog[open] .op-foot .btn"], done: { sql: "exists (select 1 from recipes)" }, show: [["tap", "button::Start from my menu"], ["wait", 2200], ["tap", "dialog[open] .op-foot .btn"]] },
     { say: "A week later. What's nearly gone, how long it lasts, and what to buy.", on: "owner", first: "week", go: "/app/stock" },
     { say: "Only one of these left. Tap minus, as if you've just sold it.", on: "owner", go: "/app/stock", point: ".kp-dishes li::{dish} >> .stepper button", done: { sql: "exists (select 1 from items where left_now = 0)" }, show: [["tap", ".kp-dishes li::{dish} >> .stepper button"]] },
-    { say: "Sold out on every phone, by itself. Nobody has to say sorry at the table.", on: "guest", go: "/q/Table004", see: ".stand.gone||.dish.gone" },
+    { say: "Sold out on every phone, by itself. Nobody has to say sorry at the table.", on: "guest", go: "/q/Table004", see: ".sg-one.gone" },
   ] },
   { id: "office", name: "Office orders", tab: "Office orders", plan: "pro", at: "office", who: "Someone at an office", steps: [
     { say: "An office near you wants food for twenty-five. They choose it here and ask your price.", on: "guest", first: "form", go: "/{slug}/office", wait: 2600, point: [".of-add", ".of[data-next=when] .bk-times button", ".of-bar .btn::Ask for a price"], done: { at: "/office/" }, show: [["tap", ".of-add"], ["wait", 700], ["tap", ".bk-times button::1:00 pm||.bk-times button"], ["wait", 700], ["tap", ".of-bar .btn::Ask for a price"]] },
@@ -110,9 +111,9 @@ export const chapters: { id: string; name: string; parts: string[] }[] = [
 ];
 /** One order from start to finish. It plays by itself, one scene for each word in the menu, so people learn the menu by watching. */
 export const story: { on: Device; where: string; at?: Part["at"]; say: string; first?: Step["first"]; go: string; act: Act[] }[] = [
-  { on: "guest", where: "Table 4, 8:40 pm", say: "Someone sits down at table four, scans the code and orders. No app, no waiting.", go: "/q/Table004", act: [["wait", 2500], ["tap", ".put"], ["maybe", "dialog[open] .btn::add,"], ["wait", 800], ["tap", ".bar.tray"], ["wait", 900], ["slide", ".slide.ask button"], ["wait", 1400]] },
+  { on: "guest", where: "Table 4, 8:40 pm", say: "Someone sits down at table four, scans the code and orders. No app, no waiting.", go: "/q/Table004", act: [["wait", 2500], ["tap", plus], ["maybe", "dialog[open] .btn::add,"], ["wait", 800], ["tap", slip], ["wait", 900], ["slide", ".slide.ask button"], ["wait", 1400]] },
   { on: "kitchen", where: "Your kitchen, the same minute", say: "It's in your kitchen before they've put the phone down. Start, then ready.", first: "cook", go: "/app/kitchen", act: [["wait", 2600], ["tap", ".ticket-card::{order} >> .btn"], ["wait", 1300], ["tap", ".ticket-card::{order} >> .btn"], ["wait", 800]] },
-  { on: "guest", where: "Table 4 pays", say: "They pay by UPI, straight into your bank account. We never touch it.", first: "pay", go: "/o/{token}", act: [["wait", 2400], ["tap", "button::I have paid by UPI"], ["wait", 1300], ["on", "owner"], ["go", "/app/orders"], ["wait", 2100], ["tap", ".order-card::{order} >> button::Money received"], ["wait", 1000]] },
+  { on: "guest", where: "Table 4 pays", say: "They pay by UPI, straight into your bank account. We never touch it.", first: "pay", go: "/o/{token}", act: [["wait", 2400], ["tap", "button::I have paid by UPI"], ["wait", 1300], ["on", "owner"], ["go", "/app/today"], ["wait", 2100], ["tap", ".tw-slip::says it >> .btn"], ["wait", 1000]] },
   { on: "guest", where: "A few weeks later", at: "home", say: "Your own app keeps their stamps and treats. That's why they come back.", first: "regular", go: "/{slug}/app", act: [["wait", 2700], ["scroll", ".wallet"], ["wait", 1700]] },
   { on: "owner", where: "Closing time", say: "At closing time your day prints on one slip. Keep it, or send it to your partner.", go: "/app/today", act: [["wait", 2300], ["tap", ".day-slot"], ["wait", 2600], ["paper"], ["wait", 3600]] },
 ];
@@ -172,12 +173,12 @@ export const outro = {
 /** The menu of each kind of place. The photos are AI-made and live in the app's repo. Coffee is the sample cafe as it is; the others change its ten dishes. */
 export type Kind = "coffee" | "chai" | "food";
 type Dish = [name: string, about: string, price: number, photo: string, shelf: 1 | 2 | 3, star?: boolean];
-export const kinds: Record<Kind, { label: string; stand: string[]; usual: [string, string]; menu?: { shelves: [string, string, string]; dishes: Dish[]; pass: { name: string; price: number }; news: [string, string]; event: [string, string, string]; photos: string[] } }> = {
-  coffee: { label: "Coffee", stand: ["cappuccino", "cold", "banana", "filter", "toast"], usual: ["Filter coffee", "Bun maska"] },
-  chai: { label: "Chai and snacks", stand: ["chai", "bun", "lemon", "filter", "toast"], usual: ["Masala chai", "Bun maska"], menu: { shelves: ["Chai", "Coffee", "Snacks"], pass: { name: "10 chais", price: 270 }, news: ["Bun maska, fresh at 4", "Out of the oven, into the butter. When they're gone, they're gone."], event: ["Learn to brew cutting chai", "One hour, one kettle, and all the ginger you can take.", "chai"], photos: ["cafe", "chai", "bun", "toast", "lemon"], dishes: [
+export const kinds: Record<Kind, { label: string; /** on its tag on the counter */ short: string; stand: string[]; usual: [string, string]; menu?: { shelves: [string, string, string]; dishes: Dish[]; pass: { name: string; price: number }; news: [string, string]; event: [string, string, string]; photos: string[] } }> = {
+  coffee: { label: "Coffee", short: "Coffee", stand: ["cappuccino", "cold", "banana", "filter", "toast"], usual: ["Filter coffee", "Bun maska"] },
+  chai: { label: "Chai and snacks", short: "Chai", stand: ["chai", "bun", "lemon", "filter", "toast"], usual: ["Masala chai", "Bun maska"], menu: { shelves: ["Chai", "Coffee", "Snacks"], pass: { name: "10 chais", price: 270 }, news: ["Bun maska, fresh at 4", "Out of the oven, into the butter. When they're gone, they're gone."], event: ["Learn to brew cutting chai", "One hour, one kettle, and all the ginger you can take.", "chai"], photos: ["cafe", "chai", "bun", "toast", "lemon"], dishes: [
     ["Masala chai", "Ginger, cardamom and a long boil", 30, "chai", 1, true], ["Kadak chai", "Extra strong, in a brass tumbler", 35, "filter", 1], ["Lemon tea", "Fresh lemon, ginger and honey", 40, "lemon", 1], ["Cold coffee", "Shaken with ice, a little cocoa on top", 90, "cold", 2, true], ["Cappuccino", "Thick foam, a double shot", 90, "cappuccino", 2],
     ["Iced black coffee", "Long, strong and cold", 70, "americano", 2], ["Bun maska", "Soft bun, a lot of butter", 50, "bun", 3, true], ["Chilli cheese toast", "Two slices, green chilli, too much cheese", 90, "toast", 3], ["Chicken sandwich", "Grilled, with herbs and a little pepper", 120, "sandwich", 3], ["Banana cake", "One loaf a day, still warm", 60, "banana", 3]] } },
-  food: { label: "Food and meals", stand: ["burger", "pasta", "matcha", "sandwich", "lemon"], usual: ["Garden burger", "Ginger lemon tea"], menu: { shelves: ["Mains", "Bites", "Drinks"], pass: { name: "10 lunches", price: 2200 }, news: ["Fresh pasta on Fridays", "One big pot at seven. When it's gone, it's gone."], event: ["Learn to make pasta sauce", "One hour, one pan, and a lot of basil.", "pasta"], photos: ["cafe", "burger", "pasta", "sandwich", "matcha"], dishes: [
+  food: { label: "Food and meals", short: "Food", stand: ["burger", "pasta", "matcha", "sandwich", "lemon"], usual: ["Garden burger", "Ginger lemon tea"], menu: { shelves: ["Mains", "Bites", "Drinks"], pass: { name: "10 lunches", price: 2200 }, news: ["Fresh pasta on Fridays", "One big pot at seven. When it's gone, it's gone."], event: ["Learn to make pasta sauce", "One hour, one pan, and a lot of basil.", "pasta"], photos: ["cafe", "burger", "pasta", "sandwich", "matcha"], dishes: [
     ["Garden burger", "Crisp veg patty, cheese and a soft sesame bun", 240, "burger", 1, true], ["Tomato cream pasta", "Penne, basil and too much parmesan", 290, "pasta", 1, true], ["Chicken sandwich", "Grilled, with herbs and a little pepper", 220, "sandwich", 1], ["Chilli cheese toast", "Two slices, green chilli, too much cheese", 160, "toast", 2, true], ["Bun maska", "Soft bun, a lot of butter", 80, "bun", 2],
     ["Banana bread", "One loaf a day, still warm", 140, "banana", 2], ["Iced matcha", "Stone-ground matcha over cold milk", 230, "matcha", 3, true], ["Cold coffee", "Shaken with ice, a little cocoa on top", 160, "cold", 3], ["Vietnamese coffee", "Slow drip over sweet milk", 190, "viet", 3], ["Ginger lemon tea", "Fresh ginger, lemon and honey", 90, "lemon", 3]] } },
 };
