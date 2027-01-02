@@ -1,7 +1,7 @@
 import { FREE_MONTHS, site } from "./site";
 
 /** Policy pages. Each key is its address, for example /privacy. Update `updated` whenever the meaning changes. */
-export const updated = "1 January 2027";
+export const updated = "2 January 2027";
 
 export type Policy = { title: string; description: string; short: string[]; sections: { h: string; p: string[] }[] };
 
