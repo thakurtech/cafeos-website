@@ -59,7 +59,7 @@ The screens at `/start` are the real app, not pictures or copies of it. `public/
 - One order plays by itself first (`story`), from the table to the owner's day, one scene for each word in the menu, so people learn the menu by watching. It uses the real screens and can be skipped.
 - When Anna asks something she is large, with large words and large answers. When she shows something she is small, between the screen and the menu, and never covers a screen. `smooth()` moves her between the two.
 - It is made of posters, like the app: each of the five words has its colour (orders orange, kitchen green, payments mango, guests plum, money blue), the place stands behind the screen in giant letters ("Table 4", "Kitchen", "At home"), and Anna stands on white. Anna asks her questions in front of the visitor's own name in giant letters, in their colour. The name is split and sized by `lines()` and `width()`, so it always fits. Each place is seen whole for a moment, then the screen grows until it can be used (`SPOTS` in `components/tour-stage.tsx`, `at` and `who` of a part).
-- The owner turned down photos of a room around the screens (2 Jan 2027: "terrible") and a small 3D cafe (Dec 2026). He likes Anna and big letters. Don't bring the other two back.
+- The owner turned down photos of a room around the screens (Jan 2027) and a small 3D cafe (Dec 2026). He likes Anna and big letters. Don't bring the other two back.
 - What is written is on paper: the savings, Ask Anna, the price as a printed bill. The order that plays ends with the day printed by the app itself and shown large (`Printed`); it is a copy of the app's own drawing, so it is always right.
 - Flat colour, giant letters, food and white paper: no icons beside words, no pills, no shadows, no cards floating about. Only `translate`, `scale` and `opacity` move. Class names here start with `tr-`; short ones like `story`, `big`, `away` and `foot` may already mean something elsewhere.
 - What it says must stay true. The savings are only the visitor's own numbers, called an estimate.
@@ -80,7 +80,7 @@ The screens at `/start` are the real app, not pictures or copies of it. `public/
 
 ## Design
 
-Posters. The owner chose this on 2 January 2027 from drawings ("Yes, but bolder"), after turning down photos of a room, 3D icons and anything that looked like a usual software page. The app has the same look (`AGENTS.md` there, rules 82 to 121).
+Posters. The owner chose this on 2 January 2027 from drawings, after turning down photos of a room, 3D icons and anything that looked like a usual software page. The app has the same look (`AGENTS.md` there, rules 82 to 121).
 
 - Every part has one flat colour to the edges, one line in giant letters (Anton, capitals, exactly as wide as its place) and one thing to use. Everything else is Rethink Sans.
 - Colours: orange `#d2400d`, deep orange `#a93209`, mango `#f6b03c`, green `#14392d`, plum `#6d2350`, blue `#1f4b99`, peach `#f7b196`, pale `#e9ece6`, ink `#141a17`. No two neighbours have the same ground. Text always has enough contrast on its ground.
