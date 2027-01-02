@@ -1,4 +1,3 @@
-import type { IconName } from "@/components/icon";
 /**
  * Everything the site says about CafeOS lives here.
  * Change prices, features, answers and contact details in this file.
@@ -16,56 +15,58 @@ export const site = {
 /** "ready" = works end to end in the product today. "building" = we agree a date with the cafe before it pays. */
 export type Status = "ready" | "building";
 
-export type FeatureId = "gift" | "whatsapp";
-export type Feature = { id: FeatureId; name: string; title: string; text: string };
-
-/** The scroll-through film at the top of the homepage, between the first scene and the last. Scenes are in lib/story. */
-export const story: { id: "menu" | "kitchen" | "bill" | "app" | "gift"; name: string; title: string; text: string }[] = [
-  { id: "menu", name: "Menu", title: "One scan. Your whole menu.", text: "Go on, tap what you'd like." },
-  { id: "kitchen", name: "Kitchen", title: "The kitchen already has it.", text: "No shouting and no lost slips." },
-  { id: "bill", name: "Bill", title: "The bill does itself.", text: "UPI, cash or card, with GST worked out. A sample bill." },
-  { id: "app", name: "Your app", title: "Your own app. Your own colour.", text: "Tap the phone or pick a colour." },
-  { id: "gift", name: "Gift cards", title: "Get paid before they visit.", text: "Gift cards and coffee passes. Tap the box." },
+/** The dishes on the homepage's table. The photos are in public/demo/cut. */
+export const dishes: { photo: string; name: string; about: string; price: number }[] = [
+  { photo: "cold", name: "Cold coffee", about: "Shaken with ice, a little cocoa on top", price: 160 },
+  { photo: "cappuccino", name: "Cappuccino", about: "Double shot, thick foam", price: 150 },
+  { photo: "chai", name: "Masala chai", about: "Ginger, cardamom and a long boil", price: 60 },
+  { photo: "toast", name: "Chilli cheese toast", about: "Two slices, green chilli, too much cheese", price: 160 },
+  { photo: "bun", name: "Bun maska", about: "Soft bun, a lot of butter", price: 80 },
 ];
-export const storyDishes = [{ photo: "cold", name: "Cold coffee", price: 150 }, { photo: "bun", name: "Bun maska", price: 80 }, { photo: "cappuccino", name: "Cappuccino", price: 170 }, { photo: "toast", name: "Cheese toast", price: 160 }, { photo: "chai", name: "Masala chai", price: 60 }, { photo: "sandwich", name: "Sandwich", price: 180 }];
-
-/** The phone visitors can play with. It is in components/pocket.tsx. */
-export const pocket = { title: "Your own app, in your colour.", text: "Your name on the icon. Guests keep it on their phone, with the menu, their stamps, passes and gifts inside.", pick: "Pick your cafe's colour", note: "Tap a dish, drag the pile, open the wallet. It's a demo, so nothing is ordered." };
-export const pocketMenu: { name: string; price: number; photo: string; about: string }[] = [
-  { name: "Cold coffee", price: 150, photo: "/food/cold.webp", about: "Shaken with ice, cocoa on top." },
-  { name: "Cappuccino", price: 170, photo: "/food/cappuccino.webp", about: "Double shot, thick foam." },
-  { name: "Bun maska", price: 80, photo: "/food/bun.webp", about: "Soft bun, cold butter." },
-  { name: "Cheese toast", price: 160, photo: "/food/toast.webp", about: "Green chilli and lots of cheese." },
-  { name: "Masala chai", price: 60, photo: "/food/chai.webp", about: "Boiled slowly with ginger." },
-  { name: "Banana bread", price: 140, photo: "/food/banana.webp", about: "One loaf a day, still warm." },
-  { name: "Filter coffee", price: 80, photo: "/food/filter.webp", about: "Strong, milky and frothy." },
-  { name: "Sandwich", price: 180, photo: "/food/sandwich.webp", about: "Grilled, with mint chutney." },
+/** One order on its way through the cafe: the five places visitors scroll through. What Anna says there is in `lines`. */
+export const stops: { id: "table" | "kitchen" | "paid" | "home" | "night"; title: string; text: string }[] = [
+  { id: "table", title: "They scan and order.", text: "No app, no waiting." },
+  { id: "kitchen", title: "It’s already in your kitchen.", text: "No shouting, no lost slips." },
+  { id: "paid", title: "Paid, straight to your bank.", text: "By UPI, cash or card." },
+  { id: "home", title: "And they come back.", text: "For their stamps, gifts and passes." },
+  { id: "night", title: "Your day, on one slip.", text: "What sold, when it was busy, and what you took." },
 ];
 
-/** Five real designs of a cafe's own website. Films of them are in public/sites. The phones are in components/sites.tsx. */
-export const sites = { title: "A website they'll play with.", text: "Guests order from the page, book a table and pick up their usual. Choose one of five designs and make it yours.", note: "Real CafeOS websites. Meridian Cafe is a sample.", looks: [
-  { id: "photo", name: "Film", line: "Your photo fills the screen and the scenes slide past." },
-  { id: "bold", name: "Poster", line: "Huge letters in your colour, and cards that stack up." },
-  { id: "quiet", name: "Journal", line: "Calm, with fine lettering and photos that unveil." },
-  { id: "table", name: "Tabletop", line: "Photos on a table that guests can pick up and throw." },
-  { id: "night", name: "After dark", line: "A light in a dark room that follows the finger." },
+/** Five real designs of a cafe's own website. Films of them are in public/sites. The phone is in components/sites.tsx. */
+export const sites = { title: "Your own website comes with it.", text: "Guests order from it, book a table and find you. Pick one of five designs.", note: "Real CafeOS websites. Meridian Cafe is a sample.", looks: [
+  { id: "bold", name: "Poster", line: "Huge letters in your colour." },
+  { id: "photo", name: "Film", line: "Your photo fills the screen." },
+  { id: "quiet", name: "Journal", line: "Calm, with fine lettering." },
+  { id: "table", name: "Tabletop", line: "Photos guests can pick up." },
+  { id: "night", name: "After dark", line: "A light that follows the finger." },
 ] };
 
-/** The big feature blocks, in page order. Their cards are in components/feature-cards.tsx. */
-export const features: Feature[] = [
-  { id: "gift", name: "Gift cards", title: "Sell Diwali before Diwali.", text: "Guests buy a gift card today and someone new walks in to spend it. You get paid first." },
-  { id: "whatsapp", name: "WhatsApp marketing", title: "Bring them back.", text: "Send the right offer to guests who agreed to hear from you, on the app they already open all day." },
+type In = "Starter" | "Growth" | "Pro";
+/** Everything there is, as a printed menu. The plan stands where the price would. Keep it in step with `plans` below and with the parts in content/tour.ts. */
+export const card: { id: string; name: string; items: [name: string, text: string, plan: In][] }[] = [
+  { id: "orders", name: "Orders", items: [["QR ordering", "Guests scan the table and order on their own phone.", "Starter"], ["Your own online ordering", "They order ahead and collect at a time they choose.", "Starter"], ["Order together", "Friends choose on their own phones. It goes out as one.", "Starter"], ["Table bookings", "They ask online, and you say yes or no.", "Starter"], ["Home delivery", "Your own rider, your charge, as far as you like.", "Starter"], ["Menu from a photo", "We read your menu. You check it, and it’s live.", "Starter"], ["Office orders", "A company asks for lunch for thirty. You send a price.", "Pro"]] },
+  { id: "kitchen", name: "Kitchen", items: [["Kitchen screen", "Every order on one rail, oldest first.", "Starter"], ["Kitchen slips", "For those who like paper, on your own printer.", "Starter"], ["Sold out in one tap", "Every open menu knows within a minute.", "Starter"], ["Stock", "Every sale takes off what it used, so you know what to buy.", "Pro"]] },
+  { id: "payments", name: "Payments", items: [["Bills with GST", "UPI, cash or card. On paper or on WhatsApp.", "Starter"], ["Works without internet", "The counter keeps billing and catches up later.", "Starter"], ["Speak the order", "Say two cappuccinos and a bun maska. Check it, then bill it.", "Starter"], ["Khata", "Regulars pay later, up to a limit you set.", "Starter"], ["Closing the day", "Count the cash. It tells you if something is missing.", "Starter"]] },
+  { id: "guests", name: "Guests", items: [["Stamps and treats", "On their phone, in your own app. No paper cards.", "Growth"], ["Gift cards", "You are paid today, and someone new visits later.", "Growth"], ["Coffee and lunch passes", "Ten visits, paid up front.", "Growth"], ["WhatsApp offers", "To guests who said yes, from your own number.", "Growth"], ["Members and birthdays", "Member prices, and a treat in their birthday week.", "Growth"], ["Events", "Sell the seats, and check people in at the door.", "Growth"], ["Google review requests", "Every guest is asked, after the visit.", "Growth"]] },
+  { id: "money", name: "Money", items: [["Sales and busy hours", "With a file for your accountant.", "Starter"], ["What you really keep", "Sales, less ingredients, rent and wages, every day.", "Starter"], ["Your day on one slip", "Print it, keep it, or send it to your partner.", "Starter"], ["More than one outlet", "One login opens all of them, side by side.", "Pro"], ["Staff access", "Each person sees only what they need.", "Pro"]] },
 ];
 
-/** Samples used by the demos. */
-export const sampleMenu = [{ name: "Cold coffee", price: 150, photo: "/food/cold.webp" }, { name: "Masala chai", price: 60, photo: "/food/chai.webp" }, { name: "Bun maska", price: 80, photo: "/food/bun.webp" }];
-export const orderStages = ["The kitchen has it", "Being made", "Ready for you"];
+/** A fair comparison. Other systems differ, so say "many" or "ask", never "none". Keep our column in step with `plans`, and keep one honest "Not yet". */
+export const compare: { what: string; pos: string; us: string }[] = [
+  { what: "Taking bills", pos: "Strong. It is what they do best.", us: "Yes, even when the internet drops." },
+  { what: "Guests ordering by QR", pos: "Many offer it. Ask if it costs extra.", us: "In every plan." },
+  { what: "Orders from your own page", pos: "Some offer it, often as an add-on.", us: "In every plan, no commission." },
+  { what: "Bringing guests back", pos: "It varies. Ask if it is a separate plan.", us: "Stamps, gifts, passes and WhatsApp offers, in Growth." },
+  { what: "Orders from delivery apps", pos: "Often come in by themselves.", us: "Not yet. You add them at the counter for now." },
+  { what: "Price", pos: "Ask for the yearly total with add-ons.", us: "From ₹499 a month. All prices are below." },
+];
+export const verdict = "Do most of your orders come from delivery apps? A usual POS may suit you better for now.";
 
 /** The short form on the contact page: one question at a time. */
 export const signUpSteps: { title: string; text: string }[] = [
   { title: "Who are we calling?", text: "Four quick questions. It takes under a minute." },
   { title: "Tell us about your cafe.", text: "Opening soon counts too." },
-  { title: "What should we set up first?", text: "Pick as many as you like. We'll tell you what is ready today." },
+  { title: "What should we set up first?", text: "Pick as many as you like. We’ll tell you what is ready today." },
   { title: "Where do we call you?", text: "A person from our team calls. No automated calls." },
 ];
 export const needs = ["Billing and kitchen", "QR ordering", "Our own online ordering", "Gift cards and passes", "WhatsApp offers", "Office bulk orders"];
@@ -73,31 +74,10 @@ export const callTimes = [{ name: "Morning", when: "in the morning" }, { name: "
 /** A promise. Change it if the team cannot keep it. */
 export const replyTime = "within 1 working day";
 
-/** One working day, hour by hour. */
-export const day: { time: string; title: string; text: string; card: [string, string] }[] = [
-  { time: "8:30 am", title: "Regulars walk past the queue", text: "They show their coffee pass, you tap once and hand over the cup.", card: ["Aditi's pass", "Coffee 8 of 10"] },
-  { time: "11 am", title: "Someone orders ahead", text: "They pick a time on your own page, and it's ready when they walk in.", card: ["Pickup at 11:30", "₹460 paid"] },
-  { time: "1:30 pm", title: "Full house, calm kitchen", text: "Tables order from their phones and the kitchen works from one list.", card: ["Kitchen", "6 orders in line"] },
-  { time: "4 pm", title: "The quiet hour fills up", text: "One WhatsApp offer goes to guests who have not visited in a while.", card: ["Sent on WhatsApp", "Cold coffee, ₹50 off till 6"] },
-  { time: "7 pm", title: "Someone buys a birthday gift", text: "They pick a gift card on your page. You are paid today, and a new guest visits later.", card: ["Gift card sold", "₹1,000"] },
-  { time: "10 pm", title: "You close and go home", text: "The day's bills are already added up. No calculator and no pile of slips.", card: ["Today", "All bills in one place"] },
-];
-
-/** A fair comparison. Other systems differ, so say "many" or "ask", never "none". Keep our column in step with `plans`. */
-export const compare: { what: string; big: string; pos: string; us: string; icon: IconName; colour: string; dark?: boolean; wide?: boolean }[] = [
-  { what: "Taking bills", big: "Bills, even offline.", pos: "Strong. It is what they do best.", us: "Works today, even when the internet drops.", icon: "receipt", colour: "#d2400d", wide: true },
-  { what: "Guests ordering by QR", big: "In every plan.", pos: "Many offer it. Ask if it costs extra.", us: "Works today.", icon: "table", colour: "#ffc55c", dark: true },
-  { what: "Orders from your own page", big: "No commission.", pos: "Some offer it, often as an add-on.", us: "Works today.", icon: "bag", colour: "#2453a6" },
-  { what: "Bringing guests back", big: "They come back.", pos: "It varies. Ask if it is a separate plan.", us: "Your own app, members, gift cards, passes and WhatsApp offers, together in Growth.", icon: "gift", colour: "#1f6b45", wide: true },
-  { what: "Orders from delivery apps", big: "Not yet.", pos: "Often come in by themselves.", us: "You add them at the counter for now.", icon: "scooter", colour: "#dfe3dc", dark: true },
-  { what: "Price", big: "From ₹499.", pos: "Ask for the yearly total with add-ons.", us: "Up to ₹1,999 a month, less by the year. All below.", icon: "coins", colour: "#85305f" },
-];
-export const verdict = "Do most of your orders come from delivery apps? A usual POS may suit you better for now. Want guests to order with you, gift and come back? That is what we build for.";
-
 export const founder = {
   name: "Sumit",
-  title: "Hi, I'm Sumit.",
-  text: ["I'm building CafeOS so that small cafes get what the big chains have, without paying a commission to get it.", "When you sign up, you hear from me. I'll set it up with you, and you'll have my number if anything goes wrong."],
+  title: "Hi, I’m Sumit.",
+  text: ["I’m building CafeOS so that small cafes get what the big chains have, without paying a commission to get it.", "When you sign up, you hear from me. I’ll set it up with you, and you’ll have my number if anything goes wrong."],
 };
 
 /** Shown beside the plans. Must match content/legal.ts. */
@@ -106,31 +86,6 @@ export const promises: { name: string; text: string }[] = [
   { name: "Full refund before setup", text: "Change your mind before we start and get everything back." },
   { name: "Agreed in writing", text: "You know what is included, and when, before you pay." },
   { name: "Your guests stay yours", text: "Leave with a copy of your menu, orders and guest list." },
-];
-
-export const extras: { icon: IconName; name: string; text: string }[] = [
-  { icon: "table", name: "Table bookings", text: "Guests ask for a table online. You say yes or no, and they see it straight away." },
-  { icon: "bag", name: "Order ahead", text: "Regulars order on your own page and collect at a time they choose. No commission." },
-  { icon: "guests", name: "Order together", text: "Friends at a table each choose on their own phone. It goes out as one." },
-  { icon: "mic", name: "Speak the order", text: "Say two cappuccinos and a bun maska. Check it, then bill it." },
-  { icon: "receipt", name: "Works without internet", text: "The counter keeps billing and catches up when you're back online." },
-  { icon: "crown", name: "Members", text: "Know their birthday and their favourite, and give them a reason to return." },
-  { icon: "events", name: "Events", text: "Sell seats for a tasting or a music night, and check guests in at the door." },
-  { icon: "star", name: "Google review requests", text: "Ask every guest for a review, right after a good visit is over." },
-  { icon: "coins", name: "What you really keep", text: "Sales, less ingredients, rent and wages, worked out every day." },
-  { icon: "khata", name: "Khata", text: "Let regulars pay later, up to a limit you set." },
-  { icon: "scooter", name: "Home delivery", text: "Guests order from home and your own rider takes it. You set the charge and how far you go." },
-  { icon: "jar", name: "Stock", text: "Every sale takes off what it used, so you know what to buy before it runs out." },
-  { icon: "office", name: "Office orders", text: "A company asks for lunch for thirty. You send a price, and they say yes online." },
-  { icon: "outlets", name: "More than one outlet", text: "One login opens all of them, side by side. Each keeps its own menu, staff and money." },
-  { icon: "chef", name: "Staff access", text: "Each person sees only the screens they need." },
-  { icon: "plus", name: "Simple to start", text: "Begin with bills and orders. Switch on the rest when you want it." },
-];
-
-export const steps: { name: string; text: string }[] = [
-  { name: "Tell us about your cafe", text: "Your menu, your tables and what you use today." },
-  { name: "We set it up", text: "Your menu, QR codes, ordering page and offers, in your name and colours." },
-  { name: "You start taking orders", text: "We train your team and stay on WhatsApp for questions." },
 ];
 
 export type Plan = { id: string; name: string; price: number; forWhom: string; includes: { name: string; status: Status }[]; payLinks?: { yearly?: string; monthly?: string } };
@@ -173,47 +128,21 @@ export const plans: Plan[] = [
 ];
 
 export const questions: { q: string; a: string }[] = [
-  { q: "Is everything ready today?", a: "Yes, everything in the plans works today. Two things to know: you send each WhatsApp offer from your own number, one guest at a time, and orders from delivery apps don't come in by themselves yet. Try all of it with Anna before you pay anything." },
+  { q: "Is everything ready today?", a: "Yes, everything in the plans works today. Two things to know: you send each WhatsApp offer from your own number, one guest at a time, and orders from delivery apps don’t come in by themselves yet. Try all of it with Anna before you pay anything." },
   { q: "Can it replace my current POS?", a: "Yes, for billing, stock, day closing and kitchen slips. Run CafeOS beside your current POS first, then switch when you are comfortable." },
   { q: "Do you take a commission?", a: "No. You pay for your plan and nothing per order. Your payment company charges its own fee when a guest pays online." },
   { q: "Should I leave Swiggy and Zomato?", a: "No. Keep them for finding new guests, and move your regulars to your own page." },
   { q: "What do I need?", a: "An internet connection and any phone, tablet or laptop. We make the QR codes for your tables." },
-  { q: "Yearly or monthly?", a: `Yearly costs the same as ${12 - FREE_MONTHS} months, so ${FREE_MONTHS} are free, and your price can't change during it. Monthly is paid by autopay and suits you if you want to try CafeOS first. You can move to yearly at any time.` },
-  { q: "Can I stop?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for and doesn't renew by itself." },
+  { q: "Yearly or monthly?", a: `Yearly costs the same as ${12 - FREE_MONTHS} months, so ${FREE_MONTHS} are free, and your price can’t change during it. Monthly is paid by autopay and suits you if you want to try CafeOS first. You can move to yearly at any time.` },
+  { q: "Can I stop?", a: "Yes. Cancel monthly before your next payment and you aren’t charged again. A yearly plan runs to the end of the year you paid for and doesn’t renew by itself." },
 ];
 
-/** Anna, the virtual guide. She must never claim to be a person. Everything she says about the product must stay true to the questions and plans above. */
-type Pick = { label: string } & ({ next: "more" } | { plan: Plan["id"]; name: string; say: string });
 export type Mood = "idle" | "wave" | "talk" | "point" | "cheer" | "think";
-/** at: a scene of the film (0 to 6) or a place on the page. wait: she stays until the visitor has tried it, and answers with a line from react. {n} is where the visitor's name goes; recordings leave it out. */
-export const guide: {
-  name: string; role: string; psst: string; hello: string; met: string; shy: string; again: string; tickle: string[]; react: { dish: string[]; paint: string[]; gift: string };
-  tour: { at: number | string; say: string; wait?: "dish" | "paint"; next?: string }[]; end: string;
-  fit: Record<"start" | "more", { say: string; picks: Pick[] }>; formDone: string; askAgain: string; asks: { q: string; a: string }[]; askMore: string;
-} = {
+/** Anna, the virtual guide. She must never claim to be a person. Everything she says about the product must stay true to the questions and plans above.
+ * These lines are for the guided demo (content/tour.ts has the rest of it). {n} is where the visitor's name goes; recordings leave it out. */
+export const guide = {
   name: "Anna", role: "Virtual guide",
-  psst: "Hi, I'm Anna. Want to see your cafe on this?",
   hello: "I'm Anna, your virtual guide. What should I call you?",
-  met: "Lovely to meet you{n}! Where shall we go first?", shy: "No problem at all. Where shall we go first?", again: "Good to see you again{n}. Where to next?",
-  tickle: ["Hey, that tickles.", "Yes{n}? I'm listening.", "Again? You must be a regular."],
-  react: {
-    dish: ["Cold coffee. A classic.", "Bun maska! Extra butter, always.", "Cappuccino. Very smooth.", "Cheese toast. Yes, please.", "Chai! Now you're talking.", "A sandwich. Somebody's hungry."],
-    paint: ["Orange. Warm and bold.", "Blue. Cool and calm.", "Green. Fresh, I like it.", "Plum! Now that's fancy."],
-    gift: "Surprise! That one never gets old.",
-  },
-  tour: [
-    { at: 1, say: "This is your menu on a guest's phone. Tap a dish. I won't judge.", wait: "dish", next: "Send to the kitchen" },
-    { at: 2, say: "Your order beat us here. Nobody had to shout, and nobody lost a slip." },
-    { at: 3, say: "And there's your bill, with GST worked out. Maths was never my thing." },
-    { at: 4, say: "Your own app! Pick a colour. Go on, there's no wrong answer.", wait: "paint" },
-    { at: 5, say: "Guests pay today and visit later. Tap the box, this is my favourite bit." },
-    { at: "#compare .vs-switch", say: "How we compare, honest bits included. Flip any card you like." },
-  ],
-  end: "That's the tour{n}, and nobody got lost! What next?",
-  fit: {
-    start: { say: "Hmm, let me think. What matters most to you right now?", picks: [{ label: "Faster orders and bills", plan: "starter", name: "Starter", say: "Starter. Ordering, kitchen screen, billing and reports. Short and strong, like an espresso." }, { label: "Guests who come back", next: "more" }, { label: "Many outlets or stock", plan: "pro", name: "Pro", say: "Pro. Stock, office orders and every outlet under one login." }] },
-    more: { say: "I like you already. Gift cards, passes and WhatsApp offers too?", picks: [{ label: "Yes, all of it", plan: "growth", name: "Growth", say: "Growth, this one here. Everything in Starter, plus gift cards, passes, stamps and WhatsApp offers." }, { label: "Not yet", plan: "starter", name: "Starter", say: "Then start with Starter. Move up when your regulars start asking for gift cards." }] },
-  },
   formDone: "You did it! Our team will take it from here. I'm a little proud.",
   asks: [
     { q: "What if the internet drops?", a: "The counter keeps billing and catches up when you're back online. No panic, no spilled milk." },
@@ -221,17 +150,27 @@ export const guide: {
     { q: "Do I need a new machine?", a: "No. Any phone, tablet or laptop with internet will do. We make the QR codes for your tables." },
     { q: "Should I leave Swiggy and Zomato?", a: "No, keep them for finding new guests. Then move your regulars to your own page." },
     { q: "Can I stop when I like?", a: "Yes. Cancel monthly before your next payment and you aren't charged again. A yearly plan runs to the end of the year you paid for." },
-  ],
-  askAgain: "Go on. I'm all ears.",
+  ] as { q: string; a: string }[],
   askMore: "Ask away. If I don't know, a real person on WhatsApp will.",
+};
+/** What she says on the homepage, in her bar at the bottom, one line for each place. Keep them under 66 letters, so they fit beside her on a small phone. */
+export const lines: Record<(typeof stops)[number]["id"] | "sites" | "card" | "compare" | "plans" | "founder" | "questions" | "end", string> = {
+  table: "I'm Anna. Table four is hungry. Swipe, then tap the plus.",
+  kitchen: "Nobody ran, and nobody shouted. Tap Start, then Ready.",
+  paid: "When the money is in your account, one tap. We never touch it.",
+  home: "A few weeks later. One more stamp and the card is full. Go on.",
+  night: "Keep it, or send it to your partner. This one is my favourite.",
+  sites: "They all take orders. Tap a name to try another design.",
+  card: "This is everything, on one card. Tap a word to turn it over.",
+  compare: "How we compare. The honest bit is in there too.",
+  plans: "Ten months paid, twelve months used. There's nothing to pay now.",
+  founder: "That's Sumit. When you sign up, you hear from him.",
+  questions: "If yours isn't here, a real person on WhatsApp will answer.",
+  end: "Your sign is still empty. Shall we put your name on it?",
 };
 
 /** A line without the visitor's name, as it is recorded. */
 export const unnamed = (line: string) => line.replace("{n}", "");
 export const greetings = ["Hello, night owl!", "Good morning!", "Good afternoon!", "Good evening!"];
-/** Everything Anna can say. Each line has a recording in public/voice/, named by voiceFile() in lib/sound.ts. */
-export const spoken = (): string[] => [
-  ...greetings.map((g) => `${g} ${guide.hello}`), ...guide.tickle, ...guide.tour.map((t) => t.say), guide.end,
-  guide.fit.start.say, guide.fit.more.say, ...Object.values(guide.fit).flatMap((f) => f.picks.flatMap((p) => ("say" in p ? [p.say] : []))),
-  guide.formDone, ...guide.asks.map((a) => a.a), guide.askMore, guide.askAgain, guide.met, guide.shy, guide.again, ...guide.react.dish, ...guide.react.paint, guide.react.gift,
-].map(unnamed);
+/** Everything Anna can say, apart from the demo's own lines. Each has a recording in public/voice/, named by voiceFile() in lib/sound.ts. */
+export const spoken = (): string[] => [...greetings.map((g) => `${g} ${guide.hello}`), guide.formDone, ...guide.asks.map((a) => a.a), guide.askMore, ...Object.values(lines)].map(unnamed);

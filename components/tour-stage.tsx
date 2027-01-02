@@ -13,17 +13,6 @@ import { paints, type Cafe, type World } from "@/lib/tour";
 /** About how many ordinary letters wide a name is, so the sign always fits. */
 const span = (t: string) => [...t].reduce((n, c) => n + (/[mw@]/i.test(c) ? 1.55 : /[iljtfr1' .,]/i.test(c) ? 0.62 : /[A-Z]/.test(c) ? 1.2 : 1), 0);
 
-/** The sign over the door, at the end of the homepage and on the page where the team makes links. */
-export function Sign({ cafe }: { cafe: Cafe }) {
-  const name = cafe.name || "Your cafe", all = name.split(" "), long = Math.max(4.2, ...all.map(span), all.length > 2 ? span(name) / 2.1 : 0); let n = 0;
-  return (
-    <div className="tr-shop">
-      <div className={cafe.name ? "tr-sign" : "tr-sign blank"} style={{ "--long": long.toFixed(2) } as CSSProperties}><i /><i /><p aria-label={name}>{all.map((x, i) => <span key={i}>{[...x].map((c) => <b key={n++}>{c}</b>)} </span>)}</p></div>
-      <div className="tr-shelf" aria-hidden="true">{kinds[cafe.kind].stand.map((d, i) => <img key={d} src={`/demo/cut/${d}.webp`} alt="" style={{ "--i": i } as CSSProperties} draggable={false} />)}</div>
-    </div>
-  );
-}
-
 /** Their sign, hanging from the beam. It gets its name while they type, and swings a little when something is painted on it. */
 export function Board({ cafe, opening }: { cafe: Cafe; opening: boolean }) {
   const name = cafe.name || "Your cafe", all = name.split(" "), long = Math.max(4.4, ...all.map(span), span(name) / (span(name) > 11 ? 2 : 1)), box = useRef<HTMLDivElement>(null);

@@ -1,6 +1,6 @@
 # CafeOS website
 
-The marketing site for CafeOS: photo-led feature blocks with small working cards, plans, sign up through WhatsApp and questions.
+The marketing site for CafeOS: one order on its way through a real cafe, everything it does on one card, the plans, and a guided demo with the visitor's own cafe in it.
 
 ## Run it
 
