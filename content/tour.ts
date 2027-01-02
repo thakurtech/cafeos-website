@@ -28,7 +28,7 @@ export const parts: Part[] = [
     { say: "People can order right here, book a table, or find the way to you.", on: "guest" },
   ] },
   { id: "order", name: "A guest orders", tab: "At the table", plan: "starter", then: "kitchen", steps: [
-    { say: "You're at table four and you scanned the code. Swipe to something nice, then tap the plus.", on: "guest", go: "/q/Table004", point: ".pm-plus||.pm-go:not(.back)", wait: 1500, done: { has: ".pm-bar" }, show: [["tap", ".pm-go:not(.back)"], ["wait", 900], ["tap", ".pm-plus"]] },
+    { say: "You're at table four and you scanned the code. Swipe to something nice, then tap the plus.", on: "guest", go: "/q/Table004", point: [".pm-go:not(.back)", ".pm-plus"], wait: 1500, done: { has: ".pm-bar" }, show: [["tap", ".pm-go:not(.back)"], ["wait", 900], ["tap", ".pm-plus"]] },
     { say: "Good taste. Now open your order.", on: "guest", point: ".pm-bar", done: { has: "dialog[open] .sl" }, show: [["tap", ".pm-bar"]] },
     { say: "Slide it across. No app to install, no waiter to find.", on: "guest", point: ".sl", done: { at: "/o/" }, show: [["slide", ".sl button"]] },
   ] },

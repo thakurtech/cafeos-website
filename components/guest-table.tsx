@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { cleanName, whatsapp } from "@/lib/logic";
-import { OrderMenu } from "./order-menu";
+import { GuestPhone } from "./guests";
 
-/** Opened by the QR code. The cafe's name comes after the # so it never reaches a server. */
+/** Opened by a QR code or a link: the guest's menu on the phone in your hand. The cafe's name comes after the # so it never reaches a server. */
 export function GuestTable() {
   const [cafe, setCafe] = useState("");
   useEffect(() => {
@@ -14,14 +14,10 @@ export function GuestTable() {
     return () => removeEventListener("hashchange", read);
   }, []);
   return (
-    <main className="guest" id="main">
-      <p className="guest-note">You are the guest now. This is a demo, so nothing is charged.</p>
-      <div className="guest-phone"><OrderMenu cafe={cafe} /></div>
-      <h1>Your guests could order like this.</h1>
-      <div className="row">
-        <a className="btn" href={whatsapp(`Hi CafeOS, I tried the table demo. I'd like it for ${cafe || "my cafe"}.`)} target="_blank" rel="noopener">Get it for {cafe || "my cafe"}</a>
-        <a className="btn line" href="/">See everything</a>
-      </div>
+    <main className="hp tb" id="main">
+      <h1 className="sr">Order from the table</h1>
+      <GuestPhone className="tb-all" cafe={cafe || undefined} />
+      <div className="tb-bar"><p>You&rsquo;re the guest. It&rsquo;s a demo, nothing is charged.</p><a href={whatsapp(`Hi CafeOS, I tried the table demo. I'd like it for ${cafe || "my cafe"}.`)} target="_blank" rel="noopener">Get it for {cafe && cafe.length < 15 ? cafe : "my cafe"}</a></div>
     </main>
   );
 }

@@ -46,8 +46,6 @@ export const sites = { title: ["Your own", "website."], text: "Guests order from
 ] };
 
 /** Samples used by the demos. */
-export const sampleMenu = [{ name: "Cold coffee", price: 150, photo: "/food/cold.webp" }, { name: "Masala chai", price: 60, photo: "/food/chai.webp" }, { name: "Bun maska", price: 80, photo: "/food/bun.webp" }];
-export const orderStages = ["The kitchen has it", "Being made", "Ready for you"];
 
 /** The short form on the contact page: one question at a time. */
 export const signUpSteps: { title: string; text: string }[] = [
