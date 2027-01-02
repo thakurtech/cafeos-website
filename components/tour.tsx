@@ -9,7 +9,7 @@ import { forget, fx, hush, ready as fetchVoice, sound, speak } from "@/lib/sound
 import { kindFrom, usable, type Found, type Mark, type Own, type Reader } from "@/lib/own-menu";
 import { FILES, frameOf, looks, openCafe, paints, readLink, slugOf, type Cafe, type Heard, type Screen, type World } from "@/lib/tour";
 import { delay, Figure, spell } from "./figure";
-import { Asks, Board, Buzz, Choices, kindOf, Leaving, mark, MenuShot, numbers, PlanSlip, SAMPLE, Snap, Stage, Sums, type Choice, type Note, type Out, type Shot, type Spot } from "./tour-stage";
+import { Asks, Buzz, Choices, kindOf, Leaving, mark, MenuShot, numbers, PlanSlip, SAMPLE, Snap, Stage, Sums, Wall, type Choice, type Note, type Out, type Shot, type Spot } from "./tour-stage";
 
 type Btn = { label: string; run?: () => void; href?: string; hot?: boolean; /** Always in the right corner. */ end?: boolean };
 type Line = { line: string; say: string; mood: Mood; does: Btn[]; beat?: number; done?: boolean };
@@ -47,7 +47,7 @@ export function Tour() {
   const put = (does: Btn[], mood?: Mood) => setLine((n) => n && { ...n, does, ...(mood && { mood }) });
 
   /* The screens */
-  const fill = (t: string) => t.replace(/\{slug\}/g, slugOf(now.current.cafe.name)).replace(/\{token\}/g, order.current.token).replace(/\{order\}/g, String(order.current.number)).replace(/\{ask\}/g, request.current).replace(/\{dish\}/g, dish.current);
+  const fill = (t: string) => t.replace(/\{slug\}/g, slugOf(now.current.cafe.name)).replace(/\{token\}/g, order.current.token).replace(/\{order\}/g, String(order.current.number)).replace(/\{ask\}/g, request.current).replace(/\{dish\}/g, dish.current).replace(/\{last\}/g, () => { const d = new Date(Date.now() + 5.5 * 36e5); d.setUTCDate(0); return d.toISOString().slice(0, 7); });
   const halt = (keep = false) => { if (reading.current) { reading.current = false; reader.current?.stopReading(); } if (!keep) { setShot(null); lines.current = []; } run.current++; clearInterval(eye.current); screens.current.guest?.unpoint(); screens.current.staff?.unpoint(); setOut(null); setForm(""); setAsking(false); setChoices(null); setPaper(null); };
   const met = async (s: Step, scr: Screen) => { const d = s.done!; if (d.leave) return left.current; if (d.at) return scr.path().includes(d.at); if (d.has) return scr.has(fill(d.has)); return (await w.current!.sql(`select 1 from orders where id = $1 and (${fill(d.sql!)})`, [order.current.id])).length > 0; };
   const opened = async () => { let slow = true; const t = setTimeout(() => { if (slow) talk(intro.slow, [], "think"); }, 7000); await Promise.all([w.current!.ready, here.guest, dressed.current]); slow = false; clearTimeout(t); setSecond(true); if (innerWidth > 760) void here.staff.then(() => { if (screens.current.staff?.path() === "/") void screens.current.staff.go("/app/kitchen"); }); };
@@ -77,7 +77,7 @@ export function Tour() {
   /** One step of one part: opens the page, says the line, points, and moves on by itself when the visitor has done it. */
   const play = async (id: string, i = 0): Promise<void> => {
     if (broken.current) return finish(); const q = now.current.choices, asks = !!q || now.current.phase === "hello"; halt(); if (id !== "outlets") apart(); if (q) setChoices(q); const me = run.current, go = () => me === run.current, part = partOf(id), s = part.steps[i]; await opened(); if (!go()) return; const show = () => { setChoices(null); setPhase("tour"); setStep({ part, i }); }; if (asks) smooth(show); else show(); setSeen((x) => (x.includes(id) ? x : [...x, id])); left.current = false;
-    if (!s.sheet && !(await ready(s, go))) return go() ? play(id, i + 2) : undefined; if (!go()) return; /* it stays behind when we don't know what goes into any of their dishes */ const scr = screens.current[frameOf(s.on)]!, last = i === part.steps.length - 1, next = () => void play(id, i + 1); if (s.see) void pause(s.go ? 1750 : 450).then(() => { if (go()) scr.scroll(fill(s.see!)); });
+    if (!s.sheet && !(await ready(s, go))) return go() ? play(id, i + 2) : undefined; if (!go()) return; /* it stays behind when we don't know what goes into any of their dishes */ const scr = screens.current[frameOf(s.on)]!, last = i === part.steps.length - 1, next = () => void play(id, i + 1); if (s.see) void pause(s.go ? 1750 : 450).then(() => { if (go()) scr.scroll(fill(s.see!)); }); if (s.auto) void pause(1000).then(() => act(s.auto!, s.on, go));
     const on1 = last ? onward(part) : [{ label: "Next", run: next, hot: true }, cost];
     if (s.sheet === "menu") return talk(s.say, [{ label: "Show me", run: () => void fetch(SAMPLE.url).then((r) => r.blob()).then((b) => { if (go()) void photo([b], true); }, () => go() && sorry(own.never, false)), hot: true }, { ...onward(part)[0], label: "Skip", hot: false }, cost]);
     talk(s.say, s.done ? [{ label: "Show me", run: () => void act(s.show ?? [], s.on, go), hot: true }, { label: "Skip", run: last ? () => put(on1) : next }, cost] : on1, s.point ? "point" : "talk"); const after = part.steps[i + 1]?.say; if (after) fetchVoice(after);
@@ -193,7 +193,7 @@ export function Tour() {
   const said = <p role="status" ref={words} key={`${line?.say}${line?.beat ?? "-"}`} className={line?.done ? "done" : undefined}>{line && spell(line)}</p>;
   const does = line && line.does.length > 0 && !form && <div className="tr-do" key={line.does.map((d) => d.label).join()}>{line.does.map((d) => d.href ? <a key={d.label} className={d.hot ? "hot" : undefined} href={d.href} target="_blank" rel="noopener">{d.label}</a> : <button type="button" key={d.label} className={d.hot ? "hot" : d.end ? "end" : undefined} onClick={() => { fx("tap"); d.run?.(); }}>{d.label}</button>)}</div>;
   return (
-    <div className={`tr${quiet ? " quiet" : ""}`} data-at={phase} data-asks={big || undefined} ref={box} style={{ "--main": p.main, "--deep": p.deep, "--page": p.page, "--mid": p.mid } as CSSProperties}>
+    <div className={`tr${quiet ? " quiet" : ""}`} data-at={phase} data-c={big || phase === "price" || at < 0 ? undefined : chapters[at].id} data-asks={big || undefined} ref={box} style={{ "--main": p.main, "--deep": p.deep, "--page": p.page, "--mid": p.mid } as CSSProperties}>
       <input ref={file} className="tr-file" type="file" accept="image/*" multiple tabIndex={-1} aria-hidden="true" onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ""; void photo(f); }} />
       <header className="tr-top">
         <a className="tr-x" href="/" aria-label="Back to the website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></a>
@@ -211,8 +211,7 @@ export function Tour() {
       </div>
       {big ? (
         <section className={`tr-hello${choices ? " pick" : ""}`} aria-label={`${guide.name}, ${guide.role.toLowerCase()}`}>
-          <div className="tr-room" aria-hidden="true" />
-          <Board cafe={cafe} opening={phase === "hello" && (scene === -1 || quiet)} />
+          <Wall cafe={cafe} opening={phase === "hello" && (scene === -1 || quiet)} />
           <div className="tr-words">{said}
             {form === "name" && <form className="tr-ask" onSubmit={named}><input name="called" aria-label="Your first name" placeholder="Your name" autoComplete="given-name" maxLength={24} enterKeyHint="go" /><button className="hot">Say hi</button></form>}
             {form === "cafe" && <form className="tr-ask" onSubmit={housed}><input name="cafe" aria-label="Your cafe's name" placeholder="Your cafe's name" autoComplete="organization" maxLength={32} enterKeyHint="go" defaultValue={cafe.name} onChange={(e) => { setCafe({ ...cafe, name: e.target.value }); fx("note", e.target.value.length); }} /><button className="hot">That&rsquo;s it</button></form>}
@@ -239,4 +238,4 @@ export function Tour() {
   );
 }
 /** On a phone the demo's own menu is enough, so the app's bar at the bottom makes room for the page. */
-function plain(d: Document) { const s = d.createElement("style"); s.textContent = "@media (max-width: 48rem) { .nav { display: none !important; } .page { padding-bottom: 2rem !important; } }"; d.head.append(s); }
+function plain(d: Document) { const s = d.createElement("style"); s.textContent = "@media (max-width: 48rem) { .nv-main { display: none !important; } .shell { --bar: 0rem !important; } }"; d.head.append(s); }
