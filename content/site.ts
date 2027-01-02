@@ -17,7 +17,7 @@ export type Status = "ready" | "building";
 
 /** The first poster: three words, and one order that runs through them. Prices are the same in every poster. */
 export const order = {
-  words: ["Ordered.", "Cooked.", "Paid."], what: "The billing and ordering system for cafes.", ask: "Tap a dish and watch one order go through.",
+  words: ["Ordered.", "Cooked.", "Paid."], what: "The billing and ordering system for cafes.", ask: "Tap a dish. Watch one order go.",
   says: ["A guest taps it on their own phone.", "The kitchen has it the same second.", "Paid by UPI, and the GST is worked out."], done: "One tap. CafeOS did the rest.", day: "Your day so far", slip: "Paid by UPI",
 };
 /** The dishes in the posters. ground: the phone's colour. wall: the colour around it. word: the big name. All three change together when a guest swipes. */
