@@ -10,7 +10,7 @@ const anton = localFont({ src: "./type/anton.woff2", variable: "--anton", weight
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "CafeOS: your cafe, your customers", template: "%s | CafeOS" },
+  title: { default: "CafeOS: billing and ordering for cafes", template: "%s | CafeOS" },
   description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "en_IN", description: site.description },
   twitter: { card: "summary_large_image" },
