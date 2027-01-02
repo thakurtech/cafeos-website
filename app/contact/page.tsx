@@ -19,7 +19,7 @@ export default function Contact() {
             <a href={`tel:+${site.phone}`}><span>Call</span><strong>{site.phoneDisplay}</strong></a>
           </div>
         </section>
-        <section className="band green">
+        <section className="band">
           <div className="wrap"><SignUp /></div>
         </section>
       </main>

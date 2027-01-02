@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { deal, cleanName, cleanPhone, isEmail, readGoogleProfile, kept, planAction, upfront, whatsapp } from "../lib/logic.ts";
-import { plans, site, spoken } from "../content/site.ts";
+import { card, dishes, lines, plans, site, spoken, stops } from "../content/site.ts";
 import { asks, chapters, devices, first, kinds, main, parts, story, tourLines } from "../content/tour.ts";
 import { unnamed } from "../content/site.ts";
 import { voiceFile } from "../lib/sound.ts";
@@ -55,6 +55,14 @@ test("the form Netlify reads has every field we send", () => {
 });
 
 test("every line the guide says has a recording", () => { for (const line of [...spoken(), ...tourLines().map(unnamed)]) assert.ok(existsSync(`public/voice/${voiceFile(line)}`), line); });
+
+test("the homepage: her lines fit beside her, and every place, dish and plan it names is there", () => {
+  for (const l of Object.values(lines)) assert.ok(l.length < 66, l); for (const s of stops) assert.ok(s.id in lines, s.id); const page = readFileSync("app/page.tsx", "utf8"); for (const [, at] of page.matchAll(/data-say="([a-z]+)"/g)) assert.ok(at in lines, at);
+  for (const d of dishes) assert.ok(existsSync(`public/demo/cut/${d.photo}.webp`), d.photo); for (const c of card) for (const [name, , plan] of c.items) assert.ok(plans.some((p) => p.name === plan), name);
+  for (const [, f] of readFileSync("app/globals.css", "utf8").matchAll(/url\((\/room\/[a-z-]+\.webp)\)/g)) { assert.ok(existsSync(`public${f}`), f); assert.ok(readFileSync(`public${f}`).length < 100_000, `${f} is too heavy`); }
+});
+
+test("the film and what goes with it are there, and light enough for a phone", () => { for (const [f, most] of [["cafe.mp4", 5_000_000], ["cafe-loop.mp4", 600_000], ["cafe.webp", 100_000], ["cafe.vtt", 2_000]] as const) { const at = `public/video/${f}`; assert.ok(existsSync(at), at); assert.ok(readFileSync(at).length < most, `${at} is too heavy`); } });
 
 test("the guided demo only names parts, screens and photos that exist", () => {
   const ids = parts.map((p) => p.id); assert.equal(new Set(ids).size, ids.length);

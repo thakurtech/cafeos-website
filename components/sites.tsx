@@ -1,38 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sites } from "@/content/site";
+import { fx } from "@/lib/sound";
 
-/** Five phones in a row, each with one design. The front one plays a film of the real page. Only that film is fetched. */
+/** A cafe's own website in five designs: one phone, and a film of the real page. Only the film that is shown is fetched. */
 export function Sites() {
-  const [at, setAt] = useState(1), [near, setNear] = useState(false), [ready, setReady] = useState(false), [still, setStill] = useState(false), stage = useRef<HTMLDivElement>(null), film = useRef<HTMLVideoElement>(null), hold = useRef<{ x: number; moved: boolean; at: number; v: number } | null>(null);
-  const go = (i: number) => { const n = Math.max(0, Math.min(sites.looks.length - 1, i)); if (n !== at) { setReady(false); setAt(n); } };
-  useEffect(() => { const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { threshold: 0.35 }); io.observe(stage.current!); return () => io.disconnect(); }, []);
+  const [at, setAt] = useState(0), [near, setNear] = useState(false), [ready, setReady] = useState(false), [still, setStill] = useState(false), phone = useRef<HTMLDivElement>(null), film = useRef<HTMLVideoElement>(null), l = sites.looks[at];
+  useEffect(() => { const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { threshold: 0.3 }); io.observe(phone.current!); return () => io.disconnect(); }, []);
   useEffect(() => { const v = film.current; if (!v) return; if (near && !still && !matchMedia("(prefers-reduced-motion: reduce)").matches) void v.play().catch(() => {}); else v.pause(); }, [near, at, still]);
-  // the phones follow the finger, then settle on the nearest one; a quick flick goes one further
-  const place = (n: number, held: boolean) => { const el = stage.current!; el.classList.toggle("held", held); el.style.setProperty("--at", String(n)); };
-  const let_go = () => { const h = hold.current; if (!h?.moved) return; const n = Math.round(h.at + Math.max(-0.6, Math.min(0.6, h.v * 1.6))); const end = Math.max(0, Math.min(sites.looks.length - 1, n)); place(end, false); go(end); };
-  const swipe = {
-    onPointerDown: (e: PointerEvent<HTMLDivElement>) => { hold.current = { x: e.clientX, moved: false, at, v: 0 }; },
-    onPointerMove: (e: PointerEvent<HTMLDivElement>) => { const h = hold.current; if (!h || !e.buttons) return; const d = e.clientX - h.x; if (!h.moved) { if (Math.abs(d) < 6) return; h.moved = true; e.currentTarget.setPointerCapture(e.pointerId); } const w = e.currentTarget.querySelector<HTMLElement>(".st-phone")!.offsetWidth * 1.1; h.x = e.clientX; h.v = h.v * 0.6 - (d / w) * 2; h.at = Math.max(-0.35, Math.min(sites.looks.length - 0.65, h.at - d / w)); place(h.at, true); },
-    onPointerUp: let_go, onPointerCancel: let_go,
-    onClickCapture: (e: React.MouseEvent) => { if (hold.current?.moved) { e.preventDefault(); e.stopPropagation(); } hold.current = null; },
-  };
   return (
-    <section className="sites" id="website" aria-labelledby="t-sites">
-      <div className="wrap"><h2 id="t-sites">{sites.title}</h2><p className="lead">{sites.text}</p></div>
-      <div className="st-stage" ref={stage} style={{ "--at": at } as CSSProperties} {...swipe}>
-        {sites.looks.map((l, i) => <button type="button" key={l.id} className="st-phone" tabIndex={-1} aria-hidden="true" aria-pressed={i === at} style={{ "--i": i } as CSSProperties} onClick={() => go(i)} onDragStart={(e) => e.preventDefault()}>
-          <img src={`/sites/${l.id}.webp`} width={540} height={1108} alt="" loading="lazy" draggable={false} />
-          {i === at && near && <video ref={film} src={`/sites/${l.id}.mp4`} muted loop playsInline preload="auto" style={{ opacity: ready ? 1 : 0 }} onPlaying={() => setReady(true)} />}
-        </button>)}
-      </div>
-      <div className="wrap">
-        <div className="st-pick" role="group" aria-label="Designs">{sites.looks.map((l, i) => <button type="button" key={l.id} aria-pressed={i === at} onClick={() => go(i)}>{l.name}</button>)}</div>
-        <button type="button" className="st-still" onClick={() => setStill(!still)}>{still ? "Play the film" : "Pause the film"}</button>
-        <p className="st-say" aria-live="polite">{sites.looks[at].line}</p>
-        <p className="note">{sites.note}</p>
-      </div>
-    </section>
+    <div className="si">
+      <div className="words" role="group" aria-label="Designs">{sites.looks.map((x, i) => <button type="button" key={x.id} aria-pressed={i === at} onClick={() => { fx("flip", i); setReady(false); setAt(i); }}>{x.name}</button>)}</div>
+      <div className="si-phone" ref={phone}><img key={l.id} src={`/sites/${l.id}.webp`} width={540} height={1108} alt={`A cafe's website in the design ${l.name}`} loading="lazy" decoding="async" />{near && <video key={`${l.id}v`} ref={film} src={`/sites/${l.id}.mp4`} muted loop playsInline preload="auto" aria-hidden="true" style={{ opacity: ready ? 1 : 0 }} onPlaying={() => setReady(true)} />}</div>
+      <p className="si-say" aria-live="polite">{l.line} <button type="button" onClick={() => setStill(!still)}>{still ? "Play the film" : "Pause"}</button></p>
+      <p className="note">{sites.note}</p>
+    </div>
   );
 }

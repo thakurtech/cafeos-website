@@ -3,7 +3,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { kinds, type Kind } from "@/content/tour";
 import { looks, makeLink, paints, type Link } from "@/lib/tour";
-import { Sign } from "./tour-stage";
 
 /** Writes the link and the message that goes with it. The details sit after the #, which browsers keep to themselves. */
 export function LinkMaker() {
@@ -13,7 +12,7 @@ export function LinkMaker() {
   const copy = async (what: string, text: string) => { try { await navigator.clipboard.writeText(text); setDid(what); } catch { prompt("Copy this", text); } };
   return (
     <>
-      <div className="mk-sign" style={{ "--main": p.main, "--deep": p.deep } as CSSProperties}><Sign cafe={{ name: v.cafe, color: v.color, look: v.look, kind: v.kind }} /></div>
+      <div className="mk-sign"><p className="board" style={{ "--main": p.main, "--deep": p.deep, "--long": Math.max(7, v.cafe.trim().length) } as CSSProperties}><i /><i /><b className={v.cafe.trim() ? "on" : ""}>{v.cafe.trim() || "Your cafe"}</b></p></div>
       <form className="mk-form" onSubmit={(e) => e.preventDefault()}>
         <h1>A demo with their name on it.</h1>
         <label className="ask">Their cafe&rsquo;s name<input value={v.cafe} maxLength={32} onChange={(e) => put({ cafe: e.target.value })} /></label>

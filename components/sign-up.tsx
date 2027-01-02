@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { callTimes, needs, plans, replyTime, signUpSteps } from "@/content/site";
 import { deal, rupees, type Pay, cleanPhone, isEmail, leadMessage, whatsapp, type Lead } from "@/lib/logic";
 import { GoogleFill } from "./google-fill";
-import { Cup } from "./order-menu";
 
 /* One question at a time. The ticket beside it fills in, and is stamped when the details reach us.
    Leads go to Netlify Forms. Field names must match public/__forms.html. */
@@ -19,7 +18,7 @@ function problems(step: number, v: Lead): Partial<Record<keyof Lead, string>> {
     if (!isEmail(v.email)) e.email = "Add an email like name@gmail.com.";
   }
   if (step === 1) {
-    if (!v.cafe.trim()) e.cafe = "Add your cafe's name. A working name is fine.";
+    if (!v.cafe.trim()) e.cafe = "Add your cafe’s name. A working name is fine.";
     if (!v.area.trim()) e.area = "Add the area or city.";
   }
   if (step === 2 && !v.needs.length) e.needs = "Pick at least one.";
@@ -94,14 +93,13 @@ export function SignUp() {
             <h2 tabIndex={-1}>Thanks, {first}.</h2>
             <p className="lead">We have your details. Our team will call <span className="nowrap">{cleanPhone(v.phone)}</span> {replyTime}, {callTimes.find((c) => c.name === v.time)?.when}.</p>
             <div className="row">
-              <a className="btn" href={`/table#${encodeURIComponent(v.cafe.trim())}`}>Try ordering as a guest</a>
+              <a className="btn" href={`/start#cafe=${encodeURIComponent(v.cafe.trim())}`}>See it with {v.cafe.trim()}</a>
               <a className="btn line" href={whatsapp(leadMessage(v, plan))} target="_blank" rel="noopener">Can&rsquo;t wait? WhatsApp us</a>
             </div>
           </div>
         ) : (
           <form onSubmit={submit} noValidate>
             <div className="su-top">
-              <Cup level={(step + 0.35) / signUpSteps.length} ready={false} />
               <p>Question {step + 1} of {signUpSteps.length}</p>
               {step > 0 && <button type="button" className="su-back" onClick={() => go(step - 1)}>Back</button>}
             </div>
@@ -160,8 +158,8 @@ export function SignUp() {
         )}
       </div>
 
-      <div className="ticket" aria-hidden="true">
-        <p className="ticket-top"><b>Setup ticket</b><span>CafeOS</span></p>
+      <div className="paper torn ticket-in" aria-hidden="true">
+        <p><b>Setup ticket</b><span>CafeOS</span></p>
         <Line label="Name" value={v.name.trim()} />
         <Line label="Cafe" value={[v.cafe.trim(), v.area.trim()].filter(Boolean).join(", ")} big />
         <Line label="First to set up" value={v.needs.join(", ")} />
