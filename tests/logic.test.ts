@@ -8,6 +8,7 @@ import { unnamed } from "../content/site.ts";
 import { voiceFile } from "../lib/sound.ts";
 import { arrange, kindFrom, pictureOf, usable, type Found, type Own } from "../lib/own-menu.ts";
 import { looks, makeLink, paints, readLink, slugOf } from "../lib/tour.ts";
+import { lines, width } from "../lib/letters.ts";
 
 test("money collected in advance", () => assert.equal(upfront(20, 15), 24985));
 
@@ -69,7 +70,11 @@ test("the menu holds every part once, and the order that plays goes through it w
   for (const c of chapters) assert.ok(c.name.length < 9, `"${c.name}" is too long for a small phone`); for (const x of story) assert.ok(x.on in devices && x.say.length < 96, x.say);
 });
 
-test("every place in the demo has its photos, and they are light", () => { for (const n of ["room", "table", "kitchen", "counter", "home", "office"]) for (const k of ["", "-wide", "-soft"]) { const f = `public/start/${n}${k}.webp`; assert.ok(existsSync(f), f); assert.ok(readFileSync(f).length < 80_000, `${f} is too heavy`); } });
+test("a long cafe name goes on the wall in lines that fit", () => {
+  assert.deepEqual(lines("Mocha House"), ["Mocha", "House"]); assert.deepEqual(lines("Chai"), ["Chai"]); assert.deepEqual(lines("The Little Corner Cafe").length, 2);
+  assert.ok(width("WIDE") > width("LIST") && width("Café") === width("Cafe"));
+});
+
 test("the demo's own files are there", () => { for (const f of ["index.html", "app.js", "app.css", "base.js", "cafe.json.gz", "pg/pglite.wasm.gz", "pg/pglite.data.gz", "pg/initdb.wasm.gz"]) assert.ok(existsSync(`public/demo/${f}`), f); });
 
 test("the demo can read a photo of a menu", () => { for (const f of ["reader.js", "worker.mjs", "engine.mjs", "find.onnx", "read.onnx", "letters.txt", "ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm.gz"]) assert.ok(existsSync(`public/demo/read/${f}`), f); const f = "public/start/menu.webp"; assert.ok(readFileSync(f).length < 80_000, `${f} is too heavy`); });

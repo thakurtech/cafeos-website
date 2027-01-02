@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { callTimes, needs, plans, replyTime, signUpSteps } from "@/content/site";
 import { deal, rupees, type Pay, cleanPhone, isEmail, leadMessage, whatsapp, type Lead } from "@/lib/logic";
 import { GoogleFill } from "./google-fill";
-import { Cup } from "./order-menu";
 
 /* One question at a time. The ticket beside it fills in, and is stamped when the details reach us.
    Leads go to Netlify Forms. Field names must match public/__forms.html. */
@@ -101,7 +100,6 @@ export function SignUp() {
         ) : (
           <form onSubmit={submit} noValidate>
             <div className="su-top">
-              <Cup level={(step + 0.35) / signUpSteps.length} ready={false} />
               <p>Question {step + 1} of {signUpSteps.length}</p>
               {step > 0 && <button type="button" className="su-back" onClick={() => go(step - 1)}>Back</button>}
             </div>

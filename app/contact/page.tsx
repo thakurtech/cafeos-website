@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Big } from "@/components/big";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SignUp } from "@/components/sign-up";
@@ -12,11 +13,11 @@ export default function Contact() {
     <>
       <Header />
       <main id="main">
-        <section className="wrap policy">
-          <h1>Talk to us.</h1>
+        <section className="pt">
+          <Big as="h1" lines={["Talk to us."]} />
           <div className="reach">
-            <a className="hot" href={whatsapp("Hi CafeOS, I have a question.")} target="_blank" rel="noopener"><span>WhatsApp</span><strong>{site.phoneDisplay}</strong></a>
-            <a href={`tel:+${site.phone}`}><span>Call</span><strong>{site.phoneDisplay}</strong></a>
+            <a className="hot" href={whatsapp("Hi CafeOS, I have a question.")} target="_blank" rel="noopener"><b>WhatsApp</b><span>{site.phoneDisplay}</span></a>
+            <a href={`tel:+${site.phone}`}><b>Call</b><span>{site.phoneDisplay}</span></a>
           </div>
         </section>
         <section className="band green">
