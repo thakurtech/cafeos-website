@@ -324,3 +324,5 @@ summary::after { content: "+"; font-weight: 500; font-size: 1.6rem; line-height:
 @media (min-width: 60rem) { .mk { grid-template-columns: 1fr 1fr; gap: 3rem; } .mk-sign { position: sticky; top: 1rem; height: calc(100svh - 8rem); } }
 /* Netlify puts its own toolbar on test links, over Anna and the buttons. It is never on the live site. */
 
+/* Anna has the bottom to herself. On test links Netlify adds a bar of its own there, which would cover her. */
+[data-netlify-deploy-id] { display: none !important; }
