@@ -18,7 +18,7 @@ export function Film() {
     const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) { loop.current?.pause(); v.current?.pause(); } else if (!still && !begun) void loop.current?.play().catch(() => {}); }, { threshold: 0.2 });
     io.observe(card.current!); return () => io.disconnect();
   }, [begun, cut]);
-  const start = () => { const f = v.current!; f.currentTime = 0; f.muted = false; loop.current?.pause(); setBegun(true); setQuiet(false); setDone(false); void f.play().catch(() => { f.muted = true; setQuiet(true); void f.play().catch(() => {}); }); };
+  const start = () => { const f = v.current!; f.currentTime = 0; f.muted = false; loop.current?.pause(); setBegun(true); setQuiet(false); setDone(false); requestAnimationFrame(() => card.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })); void f.play().catch(() => { f.muted = true; setQuiet(true); void f.play().catch(() => {}); }); };
   const go = useRef(start); useEffect(() => { go.current = start; });
   useEffect(() => { const jump = () => { card.current!.scrollIntoView({ block: "center", behavior: "instant" }); go.current(); }; addEventListener("cafeos:play", jump); return () => removeEventListener("cafeos:play", jump); }, []);
   const toggle = () => { const f = v.current!; if (!begun || f.ended) start(); else if (f.paused) void f.play(); else f.pause(); };
