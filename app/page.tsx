@@ -1,132 +1,64 @@
 import Link from "next/link";
-import { ContactBar } from "@/components/contact-bar";
-import { Day, Earnings } from "@/components/sell";
-import { Alive } from "@/components/alive";
-import { FeatureCards } from "@/components/feature-cards";
-import { Film, SeeIt } from "@/components/film";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { Yours } from "@/components/yours";
-import { FREE_MONTHS, extras, features, founder, promises, questions, steps, verdict } from "@/content/site";
-import { Pocket } from "@/components/pocket";
-import { Icon } from "@/components/icon";
-import { Versus } from "@/components/versus";
-import { Guide } from "@/components/guide";
-import { Story } from "@/components/story";
-import { Sites } from "@/components/sites";
+import "./home.css";
+import { AnnaBar } from "@/components/anna-bar";
+import { Back } from "@/components/back";
+import { Big } from "@/components/big";
+import { Film } from "@/components/film";
+import { Guests } from "@/components/guests";
+import { Logo } from "@/components/logo";
+import { OrderLine } from "@/components/order-line";
 import { Plans } from "@/components/plans";
+import { Rest } from "@/components/rest";
+import { Sites } from "@/components/sites";
+import { Today } from "@/components/today";
+import { compare, founder, questions, site, steps, verdict } from "@/content/site";
 import { whatsapp } from "@/lib/logic";
 
+/** Posters, one under the other. Each has one colour, one line in big letters and one thing to use. The look is in home.css. */
 export default function Home() {
   return (
-    <>
-      <Header />
+    <div className="hp">
+      <header className="hp-top">
+        <Link href="/"><Logo /></Link>
+        <nav aria-label="Main"><a href="#features">Features</a><a href="#plans">Prices</a><a href={whatsapp("Hi CafeOS, I'd like to know more.")} target="_blank" rel="noopener">WhatsApp</a></nav>
+      </header>
       <main id="main">
-        <Story
-          first={<>
-            <h1>Your cafe.<br />Your customers.</h1>
-            <p><b>The billing and ordering system for cafes.</b> With gift cards, coffee passes and WhatsApp offers that bring guests back.</p>
-            <div className="row"><a className="btn" href="/start">Try it with your cafe</a><SeeIt /></div>
-          </>}
-          last={<>
-            <h2>One system for your cafe.</h2>
-            <p>From ₹499 a month.</p>
-            <div className="row"><a className="btn" href="/start">Try it with your cafe</a><a className="btn line" href="/table" target="_blank" rel="noopener">Order as a guest</a></div>
-          </>}
-        />
+        <OrderLine />
+        <Guests />
+        <Today />
         <Film />
-
         <Sites />
+        <Back />
+        <Rest />
 
-        <Pocket />
+        <Plans />
 
-        <div className="feats">
-          {features.map((f) => (
-            <section className={`feat feat-${f.id}`} key={f.id} aria-labelledby={`t-${f.id}`}>
-              <div className="wrap feat-in">
-                <div className="feat-text">
-                  <p className="name">{f.name}</p>
-                  <h2 id={`t-${f.id}`}>{f.title}</h2>
-                  <p className="lead">{f.text}</p>
-                </div>
-                <FeatureCards id={f.id} />
+        <section className="po po-ask" id="questions" data-say="questions" aria-labelledby="t-ask">
+          <Big id="t-ask" lines={["Good questions."]} />
+          <div>
+            <details id="compare"><summary>How is it different from a usual POS?</summary>
+              <div className="ps">
+                <p className="ps-head" aria-hidden="true"><span>A usual POS</span><span>CafeOS</span></p>
+                {compare.map((c) => <div key={c.what}><h3>{c.what}</h3><p><span className="sr">A usual POS: </span>{c.pos}</p><p><span className="sr">CafeOS: </span>{c.us}</p></div>)}
               </div>
-            </section>
-          ))}
-        </div>
-
-        <Day />
-        <section className="band white"><Earnings /></section>
-
-        <section className="band">
-          <div className="wrap">
-            <h2>And the everyday things.</h2>
-            <dl className="extras">
-              {extras.map((e) => <div key={e.name} data-turn=""><Icon name={e.icon} puck once /><dt>{e.name}</dt><dd>{e.text}</dd></div>)}
-            </dl>
+              <p>{verdict}</p>
+            </details>
+            {questions.map((q) => <details key={q.q}><summary>{q.q}</summary><p>{q.a}</p></details>)}
           </div>
         </section>
 
-        <section className="band versus" id="compare">
-          <div className="wrap">
-            <h2>CafeOS or a usual POS?</h2>
-            <Versus />
-            <p className="verdict">{verdict}</p>
+        <section className="po po-sumit" id="signup" data-say="founder" aria-labelledby="t-founder">
+          <div className="sm-photo"><img src="/photos/founder.webp" width={1000} height={993} alt="Sumit, founder of CafeOS, smiling in a navy suit" loading="lazy" /></div>
+          <div className="sm-say">
+            <Big id="t-founder" lines={["Hi, I'm Sumit."]} />
+            {founder.text.map((t) => <p key={t}>{t}</p>)}
+            <ol>{steps.map((s) => <li key={s.name}><b>{s.name}.</b> {s.text}</li>)}</ol>
+            <p className="sm-do"><Link href="/start">Show me my cafe</Link><a href={whatsapp("Hi Sumit, I have a question about CafeOS.")} target="_blank" rel="noopener">Ask me on WhatsApp</a><a href={`tel:+${site.phone}`}>Call {site.phoneDisplay}</a></p>
           </div>
-        </section>
-
-        <section className="band">
-          <div className="wrap">
-            <h2>We build it for your cafe.</h2>
-            <ol className="steps">
-              {steps.map((s, i) => <li key={s.name}><b>{i + 1}</b><h3>{s.name}</h3><p>{s.text}</p></li>)}
-            </ol>
-          </div>
-        </section>
-
-        <section className="founder-band" aria-labelledby="t-founder">
-          <div className="wrap founder">
-            <div className="founder-photo"><img src="/photos/founder.webp" width={1000} height={993} alt="Sumit, founder of CafeOS, smiling in a navy suit" loading="lazy" /></div>
-            <div>
-              <h2 id="t-founder">{founder.title}</h2>
-              {founder.text.map((t) => <p className="lead" key={t}>{t}</p>)}
-              <p className="founder-role">{founder.name}, founder of CafeOS</p>
-              <div className="row">
-                <a className="btn" href="/start">Try it with your cafe</a>
-                <a className="btn line" href={whatsapp("Hi Sumit, I have a question about CafeOS.")} target="_blank" rel="noopener">Ask me on WhatsApp</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="band white" id="plans">
-          <div className="wrap">
-            <h2>Pay for {12 - FREE_MONTHS} months. Get 12.</h2>
-            <Plans />
-            <dl className="promises">
-              {promises.map((p) => <div key={p.name}><dt>{p.name}</dt><dd>{p.text}</dd></div>)}
-            </dl>
-            <p className="note"><Link href="/refunds">Read the refund policy</Link></p>
-          </div>
-        </section>
-
-        <section className="yours" id="signup" aria-labelledby="t-yours">
-          <Yours />
-        </section>
-
-        <section className="band white" id="questions">
-          <div className="wrap faq">
-            <h2>Good questions.</h2>
-            <div>
-              {questions.map((q) => <details key={q.q}><summary>{q.q}</summary><p>{q.a}</p></details>)}
-            </div>
-          </div>
+          <footer><nav aria-label="Footer"><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refunds">Refunds</Link><Link href="/table" target="_blank">Order as a guest</Link></nav><small>Made in India for Indian cafes. People, names and numbers in the examples are samples.</small></footer>
         </section>
       </main>
-      <Footer />
-      <ContactBar />
-      <Guide />
-      <Alive />
-    </>
+      <AnnaBar />
+    </div>
   );
 }

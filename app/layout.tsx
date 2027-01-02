@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "@fontsource-variable/rethink-sans/index.css";
 import "./globals.css";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/url";
+
+/** The big letters: Anton, only what we write in capitals, numbers and the rupee sign. lib/letters.ts holds their widths. */
+const anton = localFont({ src: "./type/anton.woff2", variable: "--anton", weight: "400", display: "block", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -16,7 +20,7 @@ export const viewport: Viewport = { themeColor: "#eef0eb" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={anton.variable}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         {children}
