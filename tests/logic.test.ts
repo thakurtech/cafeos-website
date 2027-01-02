@@ -62,6 +62,8 @@ test("the homepage: her lines fit beside her, and every place, dish and plan it 
   for (const [, f] of readFileSync("app/globals.css", "utf8").matchAll(/url\((\/room\/[a-z-]+\.webp)\)/g)) { assert.ok(existsSync(`public${f}`), f); assert.ok(readFileSync(`public${f}`).length < 100_000, `${f} is too heavy`); }
 });
 
+test("the film and what goes with it are there, and light enough for a phone", () => { for (const [f, most] of [["cafe.mp4", 5_000_000], ["cafe-loop.mp4", 600_000], ["cafe.webp", 100_000], ["cafe.vtt", 2_000]] as const) { const at = `public/video/${f}`; assert.ok(existsSync(at), at); assert.ok(readFileSync(at).length < most, `${at} is too heavy`); } });
+
 test("the guided demo only names parts, screens and photos that exist", () => {
   const ids = parts.map((p) => p.id); assert.equal(new Set(ids).size, ids.length);
   for (const id of [...Object.values(first).flat(), ...main, ...parts.flatMap((p) => p.then ?? [])]) assert.ok(ids.includes(id), id);

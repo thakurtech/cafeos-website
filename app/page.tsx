@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { AnnaBar } from "@/components/anna-bar";
 import { End } from "@/components/end";
+import { Film } from "@/components/film";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { MenuCard } from "@/components/menu-card";
 import { Plans } from "@/components/plans";
 import { Order } from "@/components/scenes";
 import { Sites } from "@/components/sites";
-import { FREE_MONTHS, compare, founder, plans, promises, questions, sites, verdict } from "@/content/site";
+import { FREE_MONTHS, compare, film, founder, plans, promises, questions, sites, verdict } from "@/content/site";
 import { rupees, whatsapp } from "@/lib/logic";
 import "./home.css";
 
@@ -22,13 +23,15 @@ export default function Home() {
             <h1>Your cafe.<br />Your customers.</h1>
             <p>The billing and ordering system for cafes. Guests order from you, pay you and come back, and we take no commission.</p>
             <a className="btn" href="/start">See it with your cafe</a>
-            <small>From {rupees(plans[0].price)} a month</small>
+            <small>From {rupees(plans[0].price)} a month. <a href="#video">Watch it in 30 seconds</a></small>
           </div>
           <a className="phone" href="/start" aria-label="A guest's menu on a phone, with a cold coffee on it. Try it yourself."><i /></a>
           <img className="cup" src="/demo/cut/cappuccino.webp" width={420} height={346} alt="" />
         </section>
 
         <Order />
+
+        <section className="sec" data-say="film" id="video" aria-labelledby="t-film"><div className="wrap side"><header><h2 id="t-film">{film.title}</h2><p className="lead">{film.text}</p></header><Film /></div></section>
 
         <section className="sec" data-say="sites" aria-labelledby="t-sites"><div className="wrap side"><header><h2 id="t-sites">{sites.title}</h2><p className="lead">{sites.text}</p></header><Sites /></div></section>
 

@@ -32,6 +32,9 @@ export const stops: { id: "table" | "kitchen" | "paid" | "home" | "night"; title
   { id: "night", title: "Your day, on one slip.", text: "What sold, when it was busy, and what you took." },
 ];
 
+/** The film on the homepage: the real app, filmed in our sample cafe. The film itself is in public/video. */
+export const film = { title: "See it in action.", text: "The real app in half a minute, in our sample cafe.", play: "Play with sound" };
+
 /** Five real designs of a cafe's own website. Films of them are in public/sites. The phone is in components/sites.tsx. */
 export const sites = { title: "Your own website comes with it.", text: "Guests order from it, book a table and find you. Pick one of five designs.", note: "Real CafeOS websites. Meridian Cafe is a sample.", looks: [
   { id: "bold", name: "Poster", line: "Huge letters in your colour." },
@@ -154,12 +157,13 @@ export const guide = {
   askMore: "Ask away. If I don't know, a real person on WhatsApp will.",
 };
 /** What she says on the homepage, in her bar at the bottom, one line for each place. Keep them under 66 letters, so they fit beside her on a small phone. */
-export const lines: Record<(typeof stops)[number]["id"] | "sites" | "card" | "compare" | "plans" | "founder" | "questions" | "end", string> = {
+export const lines: Record<(typeof stops)[number]["id"] | "film" | "sites" | "card" | "compare" | "plans" | "founder" | "questions" | "end", string> = {
   table: "I'm Anna. Table four is hungry. Swipe, then tap the plus.",
   kitchen: "Nobody ran, and nobody shouted. Tap Start, then Ready.",
   paid: "When the money is in your account, one tap. We never touch it.",
   home: "A few weeks later. One more stamp and the card is full. Go on.",
   night: "Keep it, or send it to your partner. This one is my favourite.",
+  film: "This is the real app, in half a minute. I come in at the end.",
   sites: "They all take orders. Tap a name to try another design.",
   card: "This is everything, on one card. Tap a word to turn it over.",
   compare: "How we compare. The honest bit is in there too.",

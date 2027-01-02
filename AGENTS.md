@@ -27,7 +27,7 @@ The product itself is a separate repo: `thakurtech/cafe-os`.
 | A demo link with a cafe's name on it, for the team | `/start/link` (not listed anywhere), `components/link-maker.tsx`, `makeLink` and `readLink` in `lib/tour.ts` |
 | The short form, now on the contact page only (questions in `content/site.ts`) | `components/sign-up.tsx`, fields in `public/__forms.html` |
 | Google button in the sign up | `components/google-fill.tsx` |
-| Video, playing inside the page | `components/film.tsx`. The owner asked for it embedded: never open it in a window or full screen. Call it "See it in action", never an ad. `public/video/launch-wide.mp4` and `launch-tall.mp4` are the film for computers and phones, `-loop.mp4` their silent previews, `launch.vtt` the captions. `ad.mp4` and `cafeos.mp4` are older films, kept because their links were shared |
+| The film, playing inside the page | `components/film.tsx`, words in `film` in `content/site.ts`. The owner asked for it embedded: never open it in a window or full screen. Call it "See it in action", never an ad. `public/video/cafe.mp4` is the film (30 seconds, tall, with Anna's voice), `cafe-loop.mp4` the silent part that runs until someone taps, `cafe.vtt` the captions. It is the real app, filmed frame by frame in the demo's sample cafe: `scripts/film/` in the app's repo makes it. When the app looks different, film it again. `ad.mp4` and `cafeos.mp4` are older films, kept because their links were shared |
 | The founder's photo (a real person: do not alter the face) | `public/photos/founder.webp` |
 | The picture people see when the link is shared | `app/opengraph-image.jpg`, its words in `app/opengraph-image.alt.txt` |
 | Colours, letters, buttons, paper, the plain pages | `app/globals.css`. The homepage's own look: `app/home.css`. Letters: `app/type/anek.woff2` (Anek Latin, free to use, `OFL.txt`) |
@@ -88,7 +88,7 @@ The owner chose this look from two pictures (Jan 2027): a real cafe. It is the s
 - One family of letters, Anek Latin, from narrow to very wide. Headlines are wide and heavy, three lines at most on a phone. One orange for what to do next, and nothing else is orange.
 - Bright by day, lamps on in the evening, by the visitor's own clock. Everything must be readable in both: text over a photo needs the soft wash in the room's `::after`, and 4.5 to 1 against what is behind it.
 - The homepage is one order on its way through the cafe. Each of the five places fills the screen and slides over the one before. What the visitor picks at the table is what the kitchen cooks and what gets paid, but nothing has to be tapped.
-- After that only what an owner asks: the website, everything on one card, the comparison, the prices, who is behind it, questions. It is half as long as the page before it. Keep it that way: something new takes the place of something old.
+- After that only what an owner asks: the film of the real app, the website, everything on one card, the comparison, the prices, who is behind it, questions. It is half as long as the page before it. Keep it that way: something new takes the place of something old.
 - `--bar` is the room Anna's bar takes at the bottom. Nothing to tap may be under it.
 - An answer to a tap starts at once and is over in about half a second. Only `translate`, `scale`, `rotate` and `opacity` move. With less motion asked for, nothing moves and everything still works.
 - From 64rem the words stand on the left and the cafe on the right. Below that, also on a tablet held upright, it is the phone's order.
